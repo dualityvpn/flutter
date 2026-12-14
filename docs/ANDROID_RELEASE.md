@@ -236,6 +236,13 @@ Increase the rollout in Play Console as confidence grows.
 
 ---
 
+## Checking the APK before the CDN
+
+A run of `deploy-google-play.yml` by hand has `build_only` ticked by default: it builds and signs
+the APK, keeps it on the run for seven days (artifact `apk-to-check`) and uploads nothing. Install
+and check that APK, then run again with `build_only` cleared to put it on the CDN. A tag always
+uploads.
+
 ## Releasing both
 
 One tag publishes the APK and the Windows zip on the CDN at once:

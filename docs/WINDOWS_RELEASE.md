@@ -66,6 +66,9 @@ environment, as the APK release.
    ```
 
    Or: Actions > Build and Deploy Windows > Run workflow, on the default branch.
+   A run by hand has `build_only` ticked by default: it builds the zip, keeps it on the run for
+   seven days (artifact `zip-to-check`) and uploads nothing. Check that zip, then run again with
+   `build_only` cleared to put it on the CDN. A tag always uploads.
 
 ## Releasing both
 
