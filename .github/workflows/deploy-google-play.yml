@@ -14,6 +14,11 @@ on:
       - 'android-v*'
       - 'v[0-9]*'
   workflow_dispatch:
+    inputs:
+      build_only:
+        description: "Build only: keep the file on this run for checking, upload nothing to the CDN"
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -213,7 +218,18 @@ jobs:
           flutter pub get
           flutter build apk --flavor prod -t lib/main.dart --dart-define-from-file=env/prod.json --release
 
+      # A manual run with build_only (the default) stops here: the APK stays on the run for
+      # seven days, to install and check before a run without build_only puts it on the CDN.
+      - name: Keep the APK on the run for checking
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_only }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: apk-to-check
+          path: build/app/outputs/flutter-apk/app-prod-release.apk
+          retention-days: 7
+
       - name: Upload APK to DigitalOcean Spaces (versioned)
+        if: ${{ github.event_name == 'push' || !inputs.build_only }}
         uses: BetaHuhn/do-spaces-action@47f34d70b97cced8e8dbb50e2ecfaaf4381593a7 # v2.0.146
         with:
           access_key: ${{ secrets.DO_SPACES_ACCESS_KEY }}
@@ -224,6 +240,7 @@ jobs:
           out_dir: android/duality-${{ steps.version.outputs.VERSION }}.apk
 
       - name: Upload APK to DigitalOcean Spaces (latest)
+        if: ${{ github.event_name == 'push' || !inputs.build_only }}
         uses: BetaHuhn/do-spaces-action@47f34d70b97cced8e8dbb50e2ecfaaf4381593a7 # v2.0.146
         with:
           access_key: ${{ secrets.DO_SPACES_ACCESS_KEY }}
@@ -238,6 +255,7 @@ jobs:
       # secret DIGITALOCEAN_ACCESS_TOKEN (a DigitalOcean API token that may purge the
       # CDN); without it the step says so and the old behaviour remains.
       - name: Purge the CDN cache for the APK
+        if: ${{ github.event_name == 'push' || !inputs.build_only }}
         env:
           DO_TOKEN: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
           CDN_ORIGIN: ${{ secrets.DO_SPACES_BUCKET }}.${{ secrets.DO_SPACES_REGION }}.digitaloceanspaces.com

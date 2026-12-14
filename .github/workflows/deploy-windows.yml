@@ -13,6 +13,11 @@ on:
       - 'windows-v*'
       - 'v[0-9]*'
   workflow_dispatch:
+    inputs:
+      build_only:
+        description: "Build only: keep the file on this run for checking, upload nothing to the CDN"
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -210,7 +215,20 @@ jobs:
 
       # The same layout as the APK: the versioned file under windows/, the stable name at the
       # root of the Space (the APK's stable name is app-prod-release.apk at the root).
+      # A manual run with build_only (the default) stops here: the zip stays on the run for
+      # seven days, to check before a run without build_only puts it on the CDN.
+      - name: Keep the zip on the run for checking
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_only }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: zip-to-check
+          path: |
+            dist/${{ steps.package.outputs.name }}
+            dist/${{ steps.package.outputs.name }}.sha256
+          retention-days: 7
+
       - name: Upload to DigitalOcean Spaces (versioned)
+        if: ${{ github.event_name == 'push' || !inputs.build_only }}
         uses: BetaHuhn/do-spaces-action@47f34d70b97cced8e8dbb50e2ecfaaf4381593a7 # v2.0.146
         with:
           access_key: ${{ secrets.DO_SPACES_ACCESS_KEY }}
@@ -221,6 +239,7 @@ jobs:
           out_dir: windows
 
       - name: Upload the checksum to DigitalOcean Spaces (versioned)
+        if: ${{ github.event_name == 'push' || !inputs.build_only }}
         uses: BetaHuhn/do-spaces-action@47f34d70b97cced8e8dbb50e2ecfaaf4381593a7 # v2.0.146
         with:
           access_key: ${{ secrets.DO_SPACES_ACCESS_KEY }}
@@ -231,6 +250,7 @@ jobs:
           out_dir: windows
 
       - name: Upload to DigitalOcean Spaces (latest)
+        if: ${{ github.event_name == 'push' || !inputs.build_only }}
         uses: BetaHuhn/do-spaces-action@47f34d70b97cced8e8dbb50e2ecfaaf4381593a7 # v2.0.146
         with:
           access_key: ${{ secrets.DO_SPACES_ACCESS_KEY }}
@@ -243,6 +263,7 @@ jobs:
       # The CDN keeps a file for an hour; without the purge the site serves the previous zip
       # until then. Needs DIGITALOCEAN_ACCESS_TOKEN, as the APK release.
       - name: Purge the CDN cache for the stable name
+        if: ${{ github.event_name == 'push' || !inputs.build_only }}
         env:
           DO_TOKEN: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
           CDN_ORIGIN: ${{ secrets.DO_SPACES_BUCKET }}.${{ secrets.DO_SPACES_REGION }}.digitaloceanspaces.com
@@ -260,6 +281,7 @@ jobs:
           echo "purged the stable names from the CDN cache"
 
       - name: Public URLs
+        if: ${{ github.event_name == 'push' || !inputs.build_only }}
         env:
           ORIGIN: https://${{ secrets.DO_SPACES_BUCKET }}.${{ secrets.DO_SPACES_REGION }}.digitaloceanspaces.com
           NAME: ${{ steps.package.outputs.name }}
