@@ -2,9 +2,9 @@
 #
 #   powershell -ExecutionPolicy Bypass -File scripts/make_windows_icon.ps1 [-Source <png>] [-Target <ico>]
 #
-# The source defaults to the launcher icon that scripts/fetch.sh puts in place for Android
+# The source defaults to the launcher icon that deps/fetch.sh puts in place for Android
 # (android/app/src/main/ic_launcher-playstore.png): the real artwork from the private assets, or
-# its stand-in from placeholders/. The committed app_icon.ico is made from the stand-in; the
+# its stand-in from deps/placeholders/. The committed app_icon.ico is made from the stand-in; the
 # release workflow (deploy-windows.yml) makes it from the real icon before the build and does
 # not commit it. Uses only .NET (System.Drawing), which every Windows has: each size is drawn
 # with high-quality scaling and stored as PNG inside the .ico (Windows Vista and later).

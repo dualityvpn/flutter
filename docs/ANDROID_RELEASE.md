@@ -6,7 +6,7 @@ production is a separate, human-gated promotion of an already-tested build.**
 
 - Workflow: [`.github/workflows/android-release.yml`](../.github/workflows/android-release.yml)
 - Publish helper: [`.github/scripts/play_publish.py`](../.github/scripts/play_publish.py)
-- Package: the application id of `android/identity.properties`, which `scripts/fetch.sh` takes
+- Package: the application id of `android/identity.properties`, which `deps/fetch.sh` takes
   from the private assets (README, "Inputs that are not in the repository")
 - Service account: the one whose key is in the secret `PLAY_SERVICE_ACCOUNT_JSON`
 
@@ -17,7 +17,7 @@ production is a separate, human-gated promotion of an already-tested build.**
 Same command as `make aab-prod`:
 
 ```bash
-flutter build appbundle --flavor prod --dart-define-from-file env/prod.json --release
+flutter build appbundle --flavor prod --dart-define-from-file deps/env/prod.json --release
 ```
 
 Output: `build/app/outputs/bundle/prodRelease/app-prod-release.aab`.
@@ -25,15 +25,15 @@ Output: `build/app/outputs/bundle/prodRelease/app-prod-release.aab`.
 Signing uses `android/key.properties` + `android/app/upload-keystore.jks` (both
 gitignored). CI recreates them from secrets on every run.
 
-`env/prod.json` (the build-time values, backend addresses included) and
+`deps/env/prod.json` (the build-time values, backend addresses included) and
 `android/app/google-services.json` (the Firebase project) are gitignored too.
 Right after the checkout CI checks that the secrets it needs are set (step
-*"Check required secrets"*) and writes both files (step *"Write env/prod.json
+*"Check required secrets"*) and writes both files (step *"Write deps/env/prod.json
 and google-services.json from secrets"*). The job fails there when a secret is
 empty, is not valid JSON, when `ENV_PROD_JSON` does not have exactly the keys
-of `env/example.json`, or when `website_url`, `appsflyer_one_link_domain` or
+of `deps/env/example.json`, or when `website_url`, `appsflyer_one_link_domain` or
 `appsflyer_one_link_id` in it is empty. `deploy-google-play.yml` (the APK for the CDN) has the
-same steps. `env/example.json` and `android/app/google-services.example.json`
+same steps. `deps/env/example.json` and `android/app/google-services.example.json`
 are committed.
 
 The App Link hosts and the OneLink id in the manifest need no separate input:
@@ -86,7 +86,7 @@ reads these secrets:
 | `KEYSTORE_KEY_PASSWORD`     | key password (likely already set)                                     |
 | `KEYSTORE_KEY_ALIAS`        | key alias (likely already set)                                        |
 | `PLAY_SERVICE_ACCOUNT_JSON` | **raw JSON** of the Play service account (new secret)                 |
-| `ENV_PROD_JSON`             | the whole `env/prod.json`, **raw JSON** (not base64)                  |
+| `ENV_PROD_JSON`             | the whole `deps/env/prod.json`, **raw JSON** (not base64)                  |
 | `GOOGLE_SERVICES_JSON`      | the whole `android/app/google-services.json`, **raw JSON**            |
 | `DO_SPACES_BUCKET`          | name of the Space the APK is uploaded to (`deploy-google-play.yml`)   |
 | `DO_SPACES_REGION`          | region of that Space (`deploy-google-play.yml`)                       |
@@ -117,12 +117,12 @@ the `prod` environment, which `android-release.yml`, `deploy-google-play.yml`
 and `deploy-windows.yml` all declare):
 
 ```bash
-gh secret set ENV_PROD_JSON --env prod --repo <owner>/<repository> < env/prod.json
+gh secret set ENV_PROD_JSON --env prod --repo <owner>/<repository> < deps/env/prod.json
 ```
 
-Set it again whenever a value in `env/prod.json` changes, and before merging a
+Set it again whenever a value in `deps/env/prod.json` changes, and before merging a
 change that adds or renames a key: the workflows refuse an `ENV_PROD_JSON` whose
-keys differ from `env/example.json`.
+keys differ from `deps/env/example.json`.
 
 **Firebase project file, storage and assets addresses** — the same way:
 
@@ -137,7 +137,7 @@ They are secrets, not variables, because the log of a run in a public repository
 is public and prints variables.
 
  No workflow builds the
-`dev` flavour, so `env/dev.json` needs no secret; if one is added later, the
+`dev` flavour, so `deps/env/dev.json` needs no secret; if one is added later, the
 name is `ENV_DEV_JSON`.
 
 ### 2. `production` environment (the approval gate)
@@ -159,7 +159,7 @@ before the first production promotion.**
 ## Gitignored build inputs
 
 The build needs files that are **not committed** (see `.gitignore`), all listed
-in `downloads.lock`:
+in `deps/downloads.lock`:
 
 - `android/xray/libXray/libxray.aar` (~91 MB) — custom libxray (xray-core +
   tun2socks), referenced by `android/app/build.gradle.kts`, from a release of
@@ -172,12 +172,12 @@ in `downloads.lock`:
 - `lib/generated/product_config.dart`, the product constants, generated from
   `catalog/` by the generator of the `config` submodule.
 
-Both workflows run `sh scripts/fetch.sh --require-real` in the *"Fetch what the
+Both workflows run `sh deps/fetch.sh --require-real` in the *"Fetch what the
 build downloads"* step, then check out `config` (a public repository, no token) and
 run `bash scripts/generate_l10n.sh --constants --require-real` in the
 *"Generate the product constants from the catalogue"* step; Gradle runs that
 script again before compiling Dart and refuses the stand-in in a release build. The public files are pinned by SHA-256 in
-`downloads.lock`; a new `libxray.aar` or geo release means a new URL and
+`deps/downloads.lock`; a new `libxray.aar` or geo release means a new URL and
 checksum there.
 
 ---
@@ -308,8 +308,8 @@ GitHub CI, no cloud secrets. It reuses the pieces that already work locally:
 
 - **Signing**: `android/key.properties` + `android/app/upload-keystore.jks`
   (present locally, gitignored).
-- **Build-time values**: `env/prod.json` (present locally, gitignored; the keys
-  are in `env/example.json`).
+- **Build-time values**: `deps/env/prod.json` (present locally, gitignored; the keys
+  are in `deps/env/example.json`).
 - **Firebase project**: `android/app/google-services.json` (present locally,
   gitignored).
 - **Google Play toolkit**: `../Services` (the operator's Play publishing toolkit, a separate
@@ -345,12 +345,12 @@ make release-android
      **patch-bump** of the current name (e.g. `1.1.19` → `1.1.20`).
    - Commits `chore(release): <name>+<code>`. It **does not push** unless you
      pass `PUSH=1` (local-first — push when you're ready).
-3. Puts the files of `downloads.lock` in place (`scripts/fetch.sh
+3. Puts the files of `deps/downloads.lock` in place (`deps/fetch.sh
    --require-real`): the geo databases, `libxray.aar`, the real artwork and the
    product catalogue; it stops when the private assets repository is not
    available (README, "What a build downloads"). Then generates
    `lib/generated/product_config.dart` from the catalogue with the `config`
-   submodule (`scripts/generate_l10n.sh --constants --require-real`). Copies `env/prod.json` and
+   submodule (`scripts/generate_l10n.sh --constants --require-real`). Copies `deps/env/prod.json` and
    `android/app/google-services.json` from the main checkout (`MAIN_CHECKOUT`,
    by default the first worktree of the repository) when they are missing, and
    stops when either is in neither place.
@@ -363,13 +363,13 @@ make release-android
 
 A prod build compiles fine **without** the routing databases but ships a
 **broken VPN** (this happened once). The script therefore **fails loudly** if,
-after `scripts/fetch.sh`, any of these is missing or empty:
+after `deps/fetch.sh`, any of these is missing or empty:
 
 - `android/app/src/main/assets/geo/geoip.dat`,
   `android/app/src/main/assets/geo/geosite.dat`
 - `android/xray/libXray/libxray.aar`
 
-`scripts/fetch.sh` downloads any of them that is missing, so this gate trips
+`deps/fetch.sh` downloads any of them that is missing, so this gate trips
 only when the download fails; the build is then aborted before it starts.
 
 ### versionCode auto strategy
@@ -413,7 +413,7 @@ make promote-production VERSION_CODE=28 ROLLOUT=0.1 # type "yes" when prompted
 
 - `SERVICES_DIR` — path to the Play toolkit (default: sibling `../Services`).
 - `MAIN_CHECKOUT` — checkout that holds the gitignored binaries,
-  `env/prod.json` and `android/app/google-services.json` to copy from.
+  `deps/env/prod.json` and `android/app/google-services.json` to copy from.
 - `VERSION_NAME`, `PUSH`, `VERSION_CODE`, `ROLLOUT` — as documented above.
 - `NOTES_LANG` / `NOTES_TEXT` — release notes for the internal upload.
 

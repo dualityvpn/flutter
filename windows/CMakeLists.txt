@@ -88,8 +88,8 @@ if(PLUGIN_BUNDLED_LIBRARIES)
 endif()
 
 # The tunnel: Xray-core for Windows (xray.exe, wintun.dll, the geo databases and the
-# licences), unpacked into windows/tunnel/ by scripts/fetch.sh from the pinned release in
-# downloads.lock (FETCH_TARGET=windows). Nothing of it is in the repository. The app starts
+# licences), unpacked into windows/tunnel/ by deps/fetch.sh from the pinned release in
+# deps/downloads.lock (FETCH_TARGET=windows). Nothing of it is in the repository. The app starts
 # xray.exe from the folder of duality.exe (lib/core/services/vpn/windows/).
 set(TUNNEL_DIR "${CMAKE_CURRENT_SOURCE_DIR}/tunnel")
 set(TUNNEL_FILES
@@ -102,7 +102,7 @@ set(TUNNEL_FILES
 )
 foreach(tunnel_file ${TUNNEL_FILES})
   if(NOT EXISTS "${tunnel_file}")
-    message(FATAL_ERROR "${tunnel_file} is missing. Run: FETCH_TARGET=windows sh scripts/fetch.sh (README, \"Windows\").")
+    message(FATAL_ERROR "${tunnel_file} is missing. Run: FETCH_TARGET=windows sh deps/fetch.sh (README, \"Windows\").")
   endif()
 endforeach()
 install(FILES "${TUNNEL_DIR}/xray.exe" "${TUNNEL_DIR}/wintun.dll"

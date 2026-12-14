@@ -27,6 +27,6 @@ dependencies {
     compileOnly(files("libXray/libxray.aar"))
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
 }
-// libxray.aar is put in place by scripts/fetch.sh (the app's fetchDownloads task); this module
+// libxray.aar is put in place by deps/fetch.sh (the app's fetchDownloads task); this module
 // compiles against it, so that task runs first.
 tasks.named("preBuild") { dependsOn(":app:fetchDownloads") }

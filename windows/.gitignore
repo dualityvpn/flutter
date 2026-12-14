@@ -16,5 +16,5 @@ x86/
 # but keep track of directories ending in .cache
 !*.[Cc]ache/
 
-# The tunnel binaries: unpacked by scripts/fetch.sh (FETCH_TARGET=windows) from downloads.lock.
+# The tunnel binaries: unpacked by deps/fetch.sh (FETCH_TARGET=windows) from deps/downloads.lock.
 /tunnel/

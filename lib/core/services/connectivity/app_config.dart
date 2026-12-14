@@ -27,7 +27,7 @@ class AppConfig extends Equatable {
   Map<String, dynamic> toJson() => _$AppConfigToJson(this);
 
   /// The configuration compiled into the build. Every address comes from the
-  /// build-time values (`--dart-define-from-file`, keys in `env/example.json`);
+  /// build-time values (`--dart-define-from-file`, keys in `deps/env/example.json`);
   /// the code holds no host.
   factory AppConfig.defaultForEnvironment() => AppConfig.fromBuildValues(
         environment: EnvironmentConstants.environment,

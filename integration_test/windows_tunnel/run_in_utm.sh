@@ -2,11 +2,11 @@
 # Runs the Windows tunnel test in a Windows virtual machine of UTM from a Mac, through the
 # QEMU guest agent (utmctl exec runs as SYSTEM, with administrator rights):
 #
-#   UTM_VM=Windows UTM_FLUTTER='C:\path\to\flutter\bin' tools/windows_tunnel_test/run_in_utm.sh [run.ps1 arguments]
+#   UTM_VM=Windows UTM_FLUTTER='C:\path\to\flutter\bin' integration_test/windows_tunnel/run_in_utm.sh [run.ps1 arguments]
 #   e.g. ... run_in_utm.sh -HoldMinutes 1 -Cycles 3
 #
 # It copies the files of the working tree (tracked and new, not the ignored ones) to
-# C:\src\duality-windows in the guest, runs tools\windows_tunnel_test\run.ps1 there and copies
+# C:\src\duality-windows in the guest, runs integration_test\windows_tunnel\run.ps1 there and copies
 # the report and the logs back to build/windows-tunnel-test/. The guest needs Flutter,
 # Visual Studio with the C++ desktop workload and Git for Windows. FIREBASE_CPP_SDK_DIR in
 # UTM_ENV (PowerShell, e.g. "$env:FIREBASE_CPP_SDK_DIR='C:\src\firebase_cpp_sdk_windows'")
@@ -39,7 +39,7 @@ try {
     New-Item -ItemType Directory -Force '$GUEST_DIR' | Out-Null
     Expand-Archive -Force 'C:\Users\Public\duality-tunnel-src.zip' '$GUEST_DIR'
     Set-Location '$GUEST_DIR'
-    powershell -ExecutionPolicy Bypass -File tools\windows_tunnel_test\run.ps1 -Work '$WORK' $*
+    powershell -ExecutionPolicy Bypass -File integration_test\windows_tunnel\run.ps1 -Work '$WORK' $*
     Set-Content 'C:\Users\Public\duality-tunnel-exit.txt' \$LASTEXITCODE
 } finally {
     Compress-Archive -Force -Path '$WORK\*' -DestinationPath 'C:\Users\Public\duality-tunnel-result.zip' -ErrorAction SilentlyContinue

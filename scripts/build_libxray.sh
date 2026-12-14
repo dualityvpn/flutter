@@ -5,8 +5,8 @@
 #   scripts/build_libxray.sh        (or `make libxray`)
 #
 # Output: android/xray/libXray/libxray.aar, the path Gradle reads. The file is not committed.
-# It replaces the pinned build that scripts/fetch.sh puts there; the next fetch (Gradle runs it
-# before every build) restores the pinned one unless the libxray.aar sha256 in downloads.lock is
+# It replaces the pinned build that deps/fetch.sh puts there; the next fetch (Gradle runs it
+# before every build) restores the pinned one unless the libxray.aar sha256 in deps/downloads.lock is
 # changed to that of the new file.
 #
 # Needs Go, gomobile and gobind on PATH, and an Android SDK with the NDK (ANDROID_HOME or

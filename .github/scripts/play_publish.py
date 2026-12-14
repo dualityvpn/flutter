@@ -35,7 +35,7 @@ Subcommands:
 Credentials: a service-account JSON. Path is taken from --credentials or the
 GOOGLEPLAY_CREDENTIALS_PATH env var (matching the Services toolkit).
 Package name defaults to the application id of android/identity.properties
-(put in place by scripts/fetch.sh; override via GOOGLEPLAY_PACKAGE_NAME or --package).
+(put in place by deps/fetch.sh; override via GOOGLEPLAY_PACKAGE_NAME or --package).
 """
 import argparse
 import os

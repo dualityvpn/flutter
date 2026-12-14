@@ -5,7 +5,7 @@ import 'package:duality/features/service_plan/domain/entities/connection_status.
 /// its state. One implementation per platform; `TunnelPlatformModule` picks it.
 ///
 /// This file and the Windows implementation import no Flutter library, so the Windows
-/// tunnel test (tools/windows_tunnel_test) runs them in a plain Dart process too.
+/// tunnel test (integration_test/windows_tunnel) runs them in a plain Dart process too.
 abstract interface class TunnelPlatform {
   /// Starts the tunnel with the configuration from the backend. Completes when the
   /// platform accepted the request; [statusChanges] reports when the tunnel is up.

@@ -11,7 +11,7 @@
 ///   3. Logout: register a fresh throwaway account → dashboard → open the
 ///      drawer/profile → "Log out" → back on the WelcomePage.
 ///
-/// Runs on the prod flavor + env/prod.json. The persistent E2E account does
+/// Runs on the prod flavor + deps/env/prod.json. The persistent E2E account does
 /// not exist on prod (it was created on the test API), so logged-in sections
 /// register a fresh plus-addressed throwaway account.
 ///

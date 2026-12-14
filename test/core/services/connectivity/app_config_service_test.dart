@@ -7,7 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   group('AppConfigServiceImpl', () {
-    // The configuration a build gets from its env file (see env/example.json).
+    // The configuration a build gets from its env file (see deps/env/example.json).
     final defaultConfig = AppConfig.fromBuildValues(
       environment: 'dev',
       touchEndpoint: 'https://api.example.com',

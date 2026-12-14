@@ -1,5 +1,5 @@
-# What a build of this repository takes from outside it. scripts/fetch.sh (`make fetch`, and
-# Gradle before every build) puts each block in place. Format: see the top of scripts/fetch.sh.
+# What a build of this repository takes from outside it. deps/fetch.sh (`make fetch`, and
+# Gradle before every build) puts each block in place. Format: see the top of deps/fetch.sh.
 
 [geoip.dat]
 what    = IP ranges by country, for routing rules
@@ -28,7 +28,7 @@ to      = android/xray/libXray/libxray.aar
 # Illustrations and launcher icon: the operator's private assets repository. The artwork is
 # licensed from a third party; the licence does not allow redistribution. Also the product
 # catalogue (catalog/), from which scripts/generate_l10n.sh generates product_config.dart.
-# Without access the stand-ins from placeholders/ are copied, product_config.dart among them.
+# Without access the stand-ins from deps/placeholders/ are copied, product_config.dart among them.
 [private assets]
 platform = android
 tag      = v31

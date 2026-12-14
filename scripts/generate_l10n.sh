@@ -16,12 +16,12 @@
 # Product constants (both modes):
 #   - lib/generated/product_config.dart (product ids, trials, data pack sizes, device counts,
 #     referral rewards, paywall placements), from the product catalogue in catalog/. Not in git.
-#   - placeholders/lib/generated/product_config.dart: the stand-in of that file, from the example
+#   - deps/placeholders/lib/generated/product_config.dart: the stand-in of that file, from the example
 #     catalogue of the config repository. In git.
-#   The catalogue (products.json, plans.json, paywalls.json) is the operator's: scripts/fetch.sh
+#   The catalogue (products.json, plans.json, paywalls.json) is the operator's: deps/fetch.sh
 #   copies it into catalog/ from the private assets repository. Without access to it there is no
-#   catalog/ and product_config.dart is the stand-in, which scripts/fetch.sh copies from
-#   placeholders/ (as it does the artwork) and this script copies too when it is missing. A
+#   catalog/ and product_config.dart is the stand-in, which deps/fetch.sh copies from
+#   deps/placeholders/ (as it does the artwork) and this script copies too when it is missing. A
 #   catalog/ left from an earlier fetch is used until it is deleted.
 #   In --constants mode, without Python 3.10+ or the config checkout, the file in place is kept
 #   (the stand-in when there is none), with a warning; with --require-real that fails.
@@ -41,7 +41,7 @@ L10N_DIR="$ROOT/lib/l10n"
 CATALOG_DIR="$ROOT/catalog"
 CONSTANTS="product_config.dart"
 CONSTANTS_DEST="$ROOT/lib/generated/$CONSTANTS"
-STAND_IN="$ROOT/placeholders/lib/generated/$CONSTANTS"
+STAND_IN="$ROOT/deps/placeholders/lib/generated/$CONSTANTS"
 
 CONSTANTS_ONLY=0
 REQUIRE_REAL=0
@@ -90,7 +90,7 @@ without_generator() {
 }
 
 if [ "$REQUIRE_REAL" = 1 ] && ! has_catalog; then
-  fail "catalog/ does not hold the product catalogue; run scripts/fetch.sh --require-real first (it needs the private assets)"
+  fail "catalog/ does not hold the product catalogue; run deps/fetch.sh --require-real first (it needs the private assets)"
 fi
 
 [ -f "$CONFIG_DIR/duality_config/tools/generate.py" ] \

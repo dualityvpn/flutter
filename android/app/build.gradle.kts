@@ -24,7 +24,7 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
 
-// The application id the app is published under is not in the repository: scripts/fetch.sh puts
+// The application id the app is published under is not in the repository: deps/fetch.sh puts
 // android/identity.properties in place from the private assets (README, "What a build
 // downloads"). A checkout without it builds with the stand-in android/identity.example.properties
 // (com.example.duality); a release build is refused then.
@@ -41,7 +41,7 @@ val publishedApplicationId: String = identity.getProperty("applicationId")
     ?: throw GradleException("android/identity.properties has no applicationId")
 val exampleApplicationId: String = loadIdentity(identityExampleFile).getProperty("applicationId")
 
-// The build-time values (`--dart-define-from-file env/<env>.json`) as Flutter hands them
+// The build-time values (`--dart-define-from-file deps/env/<env>.json`) as Flutter hands them
 // to Gradle: the `dart-defines` property, comma-separated base64 of `key=value`.
 val dartDefines: Map<String, String> = (project.findProperty("dart-defines") as String?)
     .orEmpty()
@@ -62,18 +62,18 @@ if (!googleServicesFile.exists()) {
     googleServicesExampleFile.copyTo(googleServicesFile)
 }
 
-// What the build takes from outside the repository is listed in downloads.lock (README, "What a
+// What the build takes from outside the repository is listed in deps/downloads.lock (README, "What a
 // build downloads"): the geo databases, the tunnel library and the artwork (the real files, or
-// the stand-ins from placeholders/). scripts/fetch.sh puts them in place and uses no network
+// the stand-ins from deps/placeholders/). deps/fetch.sh puts them in place and uses no network
 // when they already are. It runs before preBuild (the launcher icon is an Android resource,
 // the .aar a dependency) and before Flutter bundles assets/ (compileFlutterBuild<Variant>,
 // which does not depend on preBuild). A release build refuses the stand-ins.
 val fetchDownloads by tasks.registering(Exec::class) {
     workingDir = rootProject.projectDir.parentFile
-    commandLine("sh", "scripts/fetch.sh")
+    commandLine("sh", "deps/fetch.sh")
 }
 // The product constants lib/generated/product_config.dart are generated from the product
-// catalogue that scripts/fetch.sh put in catalog/, or are the stand-in from placeholders/ (README,
+// catalogue that deps/fetch.sh put in catalog/, or are the stand-in from deps/placeholders/ (README,
 // "Strings and product constants"). Dart is compiled in compileFlutterBuild<Variant>, after this.
 // A release build refuses the stand-in.
 val generateProductConfig by tasks.registering(Exec::class) {
