@@ -1,0 +1,139 @@
+# The Windows build (README, "Windows"). Started by hand only (Actions > Windows > Run workflow):
+# hosted Windows runners are billed, so no push or pull request starts it.
+#
+# It needs no secret: the artwork is the stand-ins from placeholders/ and the build-time values
+# are env/example.json (example hosts, a fake Firebase project), so the app starts but cannot
+# sign in to a real backend. The tunnel binaries come from the pinned Xray-core release in
+# downloads.lock. The artefact is the folder of duality.exe, unsigned, kept for 7 days.
+#
+# `tunnel_test` also runs the tunnel test of tools/windows_tunnel_test (a local Xray server,
+# no outside server) on the runner, which has administrator rights.
+
+name: Windows
+
+on:
+  workflow_dispatch:
+    inputs:
+      tunnel_test:
+        description: Also run the tunnel test (tools/windows_tunnel_test), about 25 minutes
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Visual Studio 2022: the pinned Flutter does not find the 2026 edition on windows-latest.
+    runs-on: windows-2022
+    name: Build, test, package
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      # The Windows runner image has no unzip, which flutter-action needs to unpack the SDK.
+      - name: Install unzip
+        shell: pwsh
+        run: choco install unzip --no-progress -y
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          # The same pin as main.yml.
+          flutter-version: 3.35.3
+          cache: true
+
+      # Git Bash runs the script; FETCH_TARGET=windows adds the Xray-core release for Windows
+      # (windows/tunnel), which windows/CMakeLists.txt installs next to duality.exe.
+      - name: Fetch what the build downloads
+        run: FETCH_TARGET=windows sh scripts/fetch.sh
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Generate localizations (intl_utils)
+        run: dart run intl_utils:generate
+
+      - name: Generate code (build_runner)
+        run: dart run build_runner build --delete-conflicting-outputs
+
+      - name: Test
+        run: flutter test
+
+      - name: Build
+        run: flutter build windows --release --dart-define-from-file env/example.json
+
+      - name: Check the bundle
+        run: |
+          bundle=build/windows/x64/runner/Release
+          for file in duality.exe xray.exe wintun.dll geoip.dat geosite.dat LICENSE-xray-core.txt LICENSE-wintun.txt; do
+            test -f "$bundle/$file" || { echo "missing: $bundle/$file"; exit 1; }
+          done
+
+      - name: Package
+        shell: pwsh
+        run: Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath duality-windows-x64.zip
+
+      - name: Upload
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: duality-windows-x64-${{ github.sha }}
+          path: duality-windows-x64.zip
+          retention-days: 7
+
+  tunnel-test:
+    if: ${{ inputs.tunnel_test }}
+    needs: build
+    # Visual Studio 2022: the pinned Flutter does not find the 2026 edition on windows-latest.
+    runs-on: windows-2022
+    name: Windows tunnel test
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      # The Windows runner image has no unzip, which flutter-action needs to unpack the SDK.
+      - name: Install unzip
+        shell: pwsh
+        run: choco install unzip --no-progress -y
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          flutter-version: 3.35.3
+          cache: true
+
+      - name: Fetch what the build downloads
+        shell: bash
+        run: FETCH_TARGET=windows sh scripts/fetch.sh
+
+      - name: Tunnel test
+        shell: pwsh
+        run: tools/windows_tunnel_test/run.ps1 -Work "$env:RUNNER_TEMP\tunnel-test"
+
+      # run.ps1 restores the network itself; this makes sure of it when the job was cut short.
+      - name: Restore the network
+        if: always()
+        shell: pwsh
+        run: |
+          Get-NetAdapter -IncludeHidden | Where-Object Status -eq 'Disabled' | Enable-NetAdapter -Confirm:$false -ErrorAction SilentlyContinue
+          Get-Process xray -ErrorAction SilentlyContinue | Stop-Process -Force
+
+      - name: Upload the report and logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: windows-tunnel-test-${{ github.sha }}
+          path: ${{ runner.temp }}/tunnel-test
+          retention-days: 7

@@ -1,0 +1,463 @@
+{
+  "@@locale": "tr",
+  "accountChangePassword": "Şifreyi değiştir",
+  "accountDeleteAlertDescription": "Hesabınızı silmek istediğinize emin misiniz?",
+  "accountDeleteAlertTitle": "Hesabı sil",
+  "accountDeleteAccount": "Hesabı sil",
+  "accountLogoutAlertButtonsLogout": "Çıkış yap",
+  "accountLogoutAlertTitle": "Çıkış yapmak istiyor musunuz?",
+  "accountNotVerified": "Hesap doğrulanmadı",
+  "accountRestoreAlertTitle": "Satın almalar başarıyla geri yüklendi",
+  "accountRestorePurchases": "Satın almaları geri yükle",
+  "accountSubscriptionButtonPremium": "Premium'u dene",
+  "accountSubscriptionDescriptionNextReset": "Sonraki sıfırlama",
+  "accountSubscriptionDescriptionPackage": "Paket",
+  "accountSubscriptionDescriptionRemaining": "Kalan",
+  "accountSubscriptionDescriptionRenewalDate": "Yenileme tarihi",
+  "accountSubscriptionDescriptionStatus": "Durum",
+  "accountSubscriptionDescriptionSubscriptionPlan": "Abonelik planı",
+  "accountSubscriptionSubscriptionTypeBasic": "Temel",
+  "accountSubscriptionSubscriptionTypeFree": "Ücretsiz",
+  "accountTitle": "Hesabım",
+  "accountYourCurrentPassword": "Mevcut şifreniz",
+  "accountYourNewEmail": "Yeni e-posta adresiniz",
+  "biometricButtonTitleLogout": "Tamamen çıkış yap",
+  "changeEmailAlertEmailHadChangedTitle": "E-posta adresiniz başarıyla değiştirildi",
+  "changeEmailTitle": "E-postayı değiştir",
+  "changeLanguageArabic": "Arapça",
+  "changeLanguageArmenian": "Ermenice",
+  "changeLanguageEnglish": "İngilizce",
+  "changeLanguageFrench": "Fransızca",
+  "changeLanguageGerman": "Almanca",
+  "changeLanguageGreek": "Yunanca",
+  "changeLanguageHindi": "Hintçe",
+  "changeLanguageIndonesian": "Endonezce",
+  "changeLanguageItalian": "İtalyanca",
+  "changeLanguageJapanese": "Japonca",
+  "changeLanguageKazakh": "Kazakça",
+  "changeLanguageKyrgyz": "Kırgızca",
+  "changeLanguagePolish": "Lehçe",
+  "changeLanguagePortuguese": "Portekizce",
+  "changeLanguageRestartRequiredMessage": "%@ dilini uygulamak için uygulamanın yeniden başlatılması gerekir. Şimdi yeniden başlatmak ister misiniz?",
+  "changeLanguageRestartRequiredRestartNow": "Şimdi yeniden başlat",
+  "changeLanguageRestartRequiredTitle": "Yeniden başlatma gerekli",
+  "changeLanguageRomanian": "Rumence",
+  "changeLanguageRussian": "Rusça",
+  "changeLanguageSpanish": "İspanyolca",
+  "changeLanguageTitle": "Dil",
+  "changeLanguageTurkish": "Türkçe",
+  "changeLanguageUkrainian": "Ukraynaca",
+  "changeLanguageUzbek": "Özbekçe",
+  "changeLanguageVietnamese": "Vietnamca",
+  "changePasswordAlertPasswordHadChangedTitle": "Şifreniz başarıyla değiştirildi",
+  "changePasswordNewPassword": "Yeni şifre",
+  "changePasswordRepeatPassword": "Yeni şifreyi tekrar girin",
+  "changePasswordTitle": "Şifreyi değiştir",
+  "clientVersionAlertTitle": "Uygulama sürümünüz güncel değil.\nLütfen güncelleyin.",
+  "codeDescription": "Kupon anahtarı, bir arkadaşınızın davet kodu ya da promosyon kodu: size geldiği gibi yazın.",
+  "codeErrorActiveSubscription": "Zaten aktif bir aboneliğiniz var. Kodu saklayın: mevcut aboneliğiniz bittiğinde kullanabilirsiniz.",
+  "codeErrorAlreadyRedeemed": "Bu kod daha önce kullanılmış.",
+  "codeErrorAlreadyUsed": "Hesabınız bu bonusu zaten aldı.",
+  "codeErrorExpired": "Bu kodun süresi dolmuş veya kullanım hakkı kalmamış.",
+  "codeErrorNotFound": "Bu kodu bulamadık. Kontrol edip tekrar deneyin.",
+  "codeErrorOwnCode": "Bu sizin kendi davet kodunuz. Arkadaşlarınızla paylaşın.",
+  "codeErrorTooManyAttempts": "Çok fazla deneme yapıldı. Daha sonra tekrar deneyin.",
+  "codeErrorUnavailable": "Bu kod şu anda kullanılamıyor. Kod geçerliliğini koruyor: destek ekibine yazın, yardımcı olalım.",
+  "codeErrorUnlimitedTraffic": "Planınızda zaten sınırsız trafik var, bu kod bir şey eklemez.",
+  "codePlaceholder": "Kodunuz",
+  "codeRedeem": "Kullan",
+  "codeReferralApplied": "Kod uygulandı. Bonus trafik hesabınıza eklendi.",
+  "codeTitle": "Kod girin",
+  "codeVoucherRedeemed": "Kod kullanıldı: {plan}, {date} tarihine kadar geçerli.",
+  "@codeVoucherRedeemed": {
+    "description": "Answer to a redeemed voucher key. %1$@ = the plan's name (Common.Premium or Account.Subscription.SubscriptionType.Basic), %2$@ = the access_until date, formatted by the app.",
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "commonApple": "Apple",
+  "commonCancel": "İptal",
+  "commonConnected": "Bağlandı",
+  "commonContinue": "Devam et",
+  "commonDecline": "Reddet",
+  "commonDelete": "Sil",
+  "commonDisconnected": "Bağlantı kesildi",
+  "commonDone": "Tamam",
+  "commonEmail": "E-posta",
+  "commonGB": "GB",
+  "commonGoogle": "Google",
+  "commonMB": "MB",
+  "commonPremium": "Premium",
+  "commonRetry": "Tekrar dene",
+  "commonUpdate": "Güncelle",
+  "customRoutingFirstStepDescription": "Kural oluştururken alanları adım adım doldurmanızı öneririz — adı ve ana sunucuyla başlayın, ardından sırayla devam edin",
+  "customRoutingFirstStepTitle": "Adım adım",
+  "customRoutingAddAnotherButtonTitle": "Bir tane daha ekle",
+  "customRoutingAllcountry": "Tüm ülkeler",
+  "customRoutingBypassDescription": "VPN üzerinden yönlendirilmemesi gereken ülkeleri seçin",
+  "customRoutingBypassTitle": "Atla",
+  "customRoutingCreateButtonTitle": "Oluştur",
+  "customRoutingDirectionDescription": "«Yön» özelliğiyle, yönlendirme için belirli ülkeleri ve sunucuları seçebilirsiniz",
+  "customRoutingDirectionTitle": "Yön",
+  "customRoutingDirectionToastDescription": "Hedef ülkeyi ve atanmış ağ geçidini seçerek kendi coğrafi kurallarınızı oluşturun",
+  "customRoutingExclusionToastDescription": "«Atla» özelliğiyle, trafiği VPN'i atlayıp doğrudan giden ülkeleri seçebilirsiniz",
+  "customRoutingMainServerDescription": "Varsayılan ağ geçidi sunucusunu seçin",
+  "customRoutingMainServerExcludeAllTitle": "Tümünü hariç tut",
+  "customRoutingMainServerTitle": "Ana sunucu",
+  "customRoutingMainServerToastDescription": "Varsayılan sunucu seçiminiz, veri aktarımları için birincil bağlantıyı belirler.",
+  "customRoutingNamePlaceholder": "Kural adını girin",
+  "customRoutingNameTitle": "Ad",
+  "customRoutingRule": "Kural",
+  "customRoutingSaveButtonTitle": "Değişiklikleri kaydet",
+  "customRoutingSelectedCountry": "Ülke seç",
+  "customRoutingSelectedServer": "Sunucu seç",
+  "customRoutingSettingsButton": "Ayarlar",
+  "customRoutingTitle": "Kural oluşturma",
+  "dashboardButtonTitleChange": "Değiştir",
+  "dashboardButtonTitleConnect": "Bağlan",
+  "dashboardButtonTitleConnecting": "Bağlanıyor",
+  "dashboardButtonTitleDisconnect": "Bağlantıyı kes",
+  "dashboardButtonTitleDisconnecting": "Bağlantı kesiliyor",
+  "dashboardButtonTitleSettings": "Geçerli kural ayarları",
+  "dashboardButtonTitleTryItNow": "Şimdi dene",
+  "dashboardConnectedInformationMBS": "Mb/sn",
+  "dashboardConnectedInformationMs": "Ms",
+  "dashboardConnectedInformationPing": "Ping",
+  "dashboardConnectedInformationPingMs": "{ping} ms",
+  "@dashboardConnectedInformationPingMs": {
+    "description": "Native ICU string; the app fills the placeholders at runtime.",
+    "placeholders": {
+      "ping": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardConnectedInformationSpeed": "Hız",
+  "dashboardConnectedInformationSpeedKbps": "{speed} Kb/sn",
+  "@dashboardConnectedInformationSpeedKbps": {
+    "description": "Native ICU string; the app fills the placeholders at runtime.",
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardLimitExhaustedButtonTitle": "Hemen yükselt",
+  "dashboardLimitExhaustedDescription": "Ücretsiz trafiğiniz bitti. Bir sonraki sıfırlamada yenilenir ya da trafik sınırı olmayan Premium'a geçin.",
+  "dashboardLimitExhaustedTitle": "Limit doldu",
+  "dashboardTrafficAvailable": "Kullanılabilir",
+  "dashboardTrafficNextReset": "Sonraki sıfırlama",
+  "dashboardTrafficNextResetDays": "Gün",
+  "dashboardTrafficNextResetToday": "Sıfırlama bugün",
+  "dashboardTrafficNextResetInDays": "Sonraki sıfırlama {count} {count, plural, one {gün} other {gün}} sonra",
+  "@dashboardTrafficNextResetInDays": {
+    "description": "Native ICU string; the app fills the placeholders at runtime.",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "dashboardTrafficNextResetInHours": "Sonraki sıfırlama {count} {count, plural, one {saat} other {saat}} sonra",
+  "@dashboardTrafficNextResetInHours": {
+    "description": "Native ICU string; the app fills the placeholders at runtime.",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "dashboardTrafficUsed": "Kullanılan",
+  "dashboardWelcomeTitle": "Duality VPN'e hoş geldiniz",
+  "debugAppVersion": "Uygulama sürümü",
+  "debugBuildNumber": "Derleme numarası",
+  "errorsEmptySecureStorage": "Nesne güvenli depolamada bulunamadı",
+  "errorsEmptyServerList": "Kullanılabilir sunucu bulunamadı",
+  "errorsNoVpnPrivacyPolicy": "VPN gizlilik politikası yok",
+  "errorsTrafficNotAvailable": "VPN trafiği kullanılamıyor",
+  "fieldsEmailTitle": "E-postanız",
+  "fieldsPasswordTitle": "Şifreniz",
+  "fieldsPasswordConfirmTitle": "Şifreyi tekrar girin",
+  "fieldsErrorsEmailIsEmpty": "Lütfen e-posta adresinizi girin",
+  "fieldsErrorsEmailRegexFailed": "Lütfen geçerli bir e-posta adresi girin",
+  "fieldsErrorsPasswordIsEmpty": "Lütfen şifrenizi girin",
+  "fieldsErrorsPasswordPasswordsDontMatch": "Şifreler eşleşmiyor. Lütfen tekrar girin",
+  "fieldsErrorsPasswordTooLong": "Şifre çok uzun",
+  "fieldsErrorsPasswordTooLowPrivacy": "Şifre en az 8 karakter olmalıdır",
+  "menuExit": "Çıkış",
+  "navigationBack": "Geri",
+  "networkCustomRoutingDescription": "Hangi trafiğin VPN'den geçeceğini seçin",
+  "networkCustomRoutingTitle": "Özel yönlendirme",
+  "networkRoutingDescription": "Etkinleştirildiğinde, bulunduğunuz ülkedeki internet trafiği VPN üzerinden yönlendirilmez. Böylece yerel hizmetler daha hızlı çalışabilir, uluslararası trafik ise VPN ile korunmaya devam eder. Yerel içerik ve hizmetlere VPN'e uğramadan doğrudan erişilir.",
+  "networkRoutingTitle": "Bulunduğum ülkedeki trafiği VPN dışında tut",
+  "networkTitle": "Ağ",
+  "networkErrorTitle": "Bağlantı hatası",
+  "networkErrorInvalidResponse": "Geçersiz sunucu yanıtı",
+  "networkErrorNoInternet": "İnternet bağlantısı yok.",
+  "networkErrorSslError": "Sunucu bağlantı hatası, lütfen VPN bağlantısını kesin",
+  "networkErrorTimeout": "İsteğin tamamlanması çok uzun sürdü. Lütfen internet bağlantınızı kontrol edip tekrar deneyin",
+  "networkErrorUnauthorized": "Bu işlem yalnızca oturum açmış kullanıcılar içindir",
+  "networkErrorUnknown": "Bir şeyler ters gitti",
+  "notificationMessageServerNoSelected": "Lütfen bir sunucu seçin",
+  "notificationRecommendationTitle": "Bildirimleri açmanızı önemle tavsiye ederiz, çünkü:",
+  "notificationSwitchDescription": "Veri kullanımı, bağlantı durumu ve önemli güvenlik uyarıları hakkında zamanında güncellemeler alın.",
+  "notificationSwitchTitle": "Trafik durumunuz hakkında\nbilgi sahibi olun",
+  "notificationTitle": "Duality VPN",
+  "paywallCTASubscribe": "Abone olun",
+  "paywallCTATrial": "Ücretsiz deneyin",
+  "paywallFeature1": "Dünya genelinde sunucular",
+  "paywallFeature2": "Trafik sınırı yok",
+  "paywallFeature3": "{premiumDevices} cihaza kadar",
+  "@paywallFeature3": {
+    "description": "%1$@ = maxDevices from plans.premium (marketing metadata, not backend-enforced).",
+    "placeholders": {
+      "premiumDevices": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallFeature4": "Ülkeye göre akıllı yönlendirme",
+  "paywallOnboardingTitle": "Duality Premium'a geçin",
+  "paywallPlanMonthly": "Aylık",
+  "paywallPlanPerMonth": "aylık",
+  "paywallPlanPerYear": "yıllık",
+  "paywallPlanSave": "{percent} tasarruf",
+  "@paywallPlanSave": {
+    "description": "Badge on the yearly plan. %1$@ = the saving against twelve monthly payments, formatted by the app (e.g. 45%).",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallPlanYearly": "Yıllık",
+  "paywallPrivacy": "Gizlilik Politikası",
+  "paywallRenewal": "Otomatik olarak yenilenir. İstediğiniz zaman Ayarlar'dan iptal edin.",
+  "paywallRestore": "Satın almaları geri yükle",
+  "paywallSubtitle": "Bir plan seçin. İstediğiniz zaman iptal edin.",
+  "paywallTerms": "Kullanım Koşulları",
+  "paywallTrafficOutTitle": "Ücretsiz trafiğiniz bitti",
+  "paywallTrialLine": "{duration} ücretsiz, ardından {period} {price}",
+  "@paywallTrialLine": {
+    "description": "%1$@ = trial length from the store offer (e.g. 7 days), %2$@ = billed price of the product, %3$@ = Paywall.Plan.PerYear or Paywall.Plan.PerMonth. Empty when the product has no trial in this store.",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallBuilderCTATrial": "{days} gün ücretsiz",
+  "@paywallBuilderCTATrial": {
+    "description": "Purchase button of the Adapty paywall when the selected plan has a free trial. %1$@ = trial length in days, from products.json (the paywall's plans share one length). The wording holds for 5 to 20 days in every locale.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "policyAcceptanceButtonAccept": "Kabul et",
+  "policyAcceptanceErrorDescription": "Hizmeti kullanmaya devam etmek için tüm politikaları kabul etmeniz gerekir.",
+  "policyAcceptanceErrorTitle": "Politikalar kabul edilmedi",
+  "policyAcceptanceSuccessSubtitle": "Politikalarımızı kabul ettiğiniz için teşekkürler. Hizmeti kullanmaya devam edebilirsiniz.",
+  "policyAcceptanceSuccessTitle": "Tüm politikalar kabul edildi",
+  "policyAcceptanceVpnTitle": "VPN gizlilik politikasını kabul et",
+  "recoverAccountPrompt": "E-posta adresinizi girin, şifrenizi sıfırlamak için bir bağlantı gönderelim",
+  "recoverAccountResendButton": "Tekrar gönder",
+  "recoverAccountResendPrompt": "E-postayı almadınız mı?",
+  "recoverAccountSuccessTitle": "Şifrenizi değiştirebileceğiniz bir bağlantı göndereceğiz.",
+  "recoverAccountTitleButton": "Şifreyi sıfırla",
+  "recoverAccountWelcome": "Şifreyi sıfırla",
+  "referralFreeGB": "Ücretsiz {amount} GB",
+  "@referralFreeGB": {
+    "description": "%1$@ = referral reward GB from plans.referral.rewardGb (15).",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "referralFreeTitle": "Uygulamayı önerin ve kazanın",
+  "referralInvitedTitle": "Davet ettiğiniz",
+  "referralQRDescription": "Arkadaşınızı davet etmek için taratın",
+  "referralQRGenerationFailed": "QR kodu oluşturulamadı",
+  "referralQRLinkCopied": "Bağlantı kopyalandı",
+  "referralQRReferralLink": "Davet bağlantınız",
+  "referralQRShare": "Paylaş",
+  "referralQRTitle": "QR kodunu paylaş",
+  "referralQRUnavailable": "QR kodu kullanılamıyor",
+  "referralShareInvitationTitle": "Duality VPN davetiyesi",
+  "referralShareShareLink": "Bağlantıyı paylaş",
+  "referralShareShareQR": "QR kodunu paylaş",
+  "referralShareSubject": "Duality VPN'i deneyin",
+  "referralShareTitle": "Paylaşılacak bağlantılar",
+  "referralSubtitle": "Duality VPN'i arkadaşlarınızla paylaşın: kayıt olduklarında ikiniz de ücretsiz trafik kazanırsınız.",
+  "referralTitle": "Arkadaşını davet et",
+  "routerComputer": "Router bilgisayardan kurulur. Bağlantıyı kendinize gönderin ve orada açın.",
+  "routerDescription": "VPN'i router'ınıza bir kez kurduğunuzda, televizyonlar ve oyun konsolları dahil evdeki tüm cihazlar VPN üzerinden bağlanır.",
+  "routerOpenGuide": "Kılavuzu aç",
+  "routerSendLink": "Bağlantıyı kendime gönder",
+  "routerSupported": "Şimdilik OpenWrt çalıştıran router'larla çalışır.",
+  "routerTitle": "Router kurulumu",
+  "routingCustomRoutingTailorVPNGiftDescription": "Şimdi bildirimleri açarsanız",
+  "routingCustomRoutingTailorVPNGiftTitle": "{amount} GB hediye",
+  "@routingCustomRoutingTailorVPNGiftTitle": {
+    "description": "%1$@ = free welcome gift GB from plans.free.welcomeGb (1).",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "routingCustomRoutingTailorVPNInstantlyDescription": "VPN aniden kesilirse, anında bildirim alırsınız",
+  "routingCustomRoutingTailorVPNInstantlyTitle": "Kesintilerden anında haberdar olun",
+  "routingCustomRoutingTailorVPNMonitorTrafficDescription": "Kalan trafiğinizi her zaman bilirsiniz",
+  "routingCustomRoutingTailorVPNMonitorTrafficTitle": "Trafiği izle",
+  "routingCustomRoutingTailorVPNUpdatesDescription": "Hiçbir güvenlik yamasını veya yeni özelliği kaçırmayın",
+  "routingCustomRoutingTailorVPNUpdatesTitle": "Önemli güncellemeleri alın",
+  "routingCustomRoutingCreateNewRule": "Yeni oluştur",
+  "routingCustomRoutingYourRulesBypass": "Atla:",
+  "routingCustomRoutingYourRulesDirection": "Yön:",
+  "routingCustomRoutingYourRulesMainServer": "Ana sunucu:",
+  "routingEmptyList": "Liste boş",
+  "routingEmptyStateFeature1Description": "Belirli ülkeler için VPN'i atlayın ve yerel içeriğe doğrudan erişin",
+  "routingEmptyStateFeature1Title": "Ülkeleri hariç tut",
+  "routingEmptyStateFeature2Description": "Daha iyi erişim için belirli ülkeleri seçtiğiniz sunucular üzerinden yönlendirin",
+  "routingEmptyStateFeature2Title": "Yönlendirilmiş trafik",
+  "routingEmptyStateFeature3Description": "Farklı ihtiyaçlar için sınırsız özel yönlendirme yapılandırması oluşturun",
+  "routingEmptyStateFeature3Title": "Birden çok kural",
+  "routingEmptyStateFeature4Description": "VPN trafiğinizin her hedef için nasıl yönlendirileceğini yönetin",
+  "routingEmptyStateFeature4Title": "Tam kontrol",
+  "routingUnnamedRule": "Adsız kural",
+  "routingRoutingTitle": "Yönlendirme",
+  "routingOnboardingButtonTitle": "Yeni kural oluştur",
+  "routingOnboardingDirectTrafficDescription": "Sık kullandığınız kaynaklara kendi ülkeniz üzerinden daha hızlı erişin",
+  "routingOnboardingExcludeCountriesDescription": "Seçilen ülkelerden gelen yerel trafik VPN tünelinin dışına çıkar",
+  "routingOnboardingExcludeEverythingDescription": "Hangi yönlerin VPN'i kullanacağını seçin",
+  "routingOnboardingExcludeEverythingTitle": "Her şeyi hariç tut",
+  "selectedServerUpgradeButtonTitle": "Premium'a yükselt",
+  "settingsAboutSection": "Hakkında",
+  "settingsKillSwitchDescription": "VPN açıkken, bağlantı kopsa bile VPN dışındaki tüm trafiği engeller. Yerel ağınızdaki cihazlara erişmeye devam edebilirsiniz.",
+  "settingsKillSwitchSystemDescription": "Android, VPN dışındaki trafiği yalnızca sistemin VPN ayarlarında Duality VPN için \"Her zaman açık VPN\" ve \"VPN'siz bağlantıları engelle\" açıksa engeller.",
+  "settingsKillSwitchTitle": "Kill switch",
+  "settingsNew": "Yeni",
+  "settingsNotifications": "Bildirimler",
+  "settingsPrivacyPolicy": "Gizlilik Politikası",
+  "settingsProfileSection": "Profil ayarları",
+  "settingsRateUs": "Bize puan ver",
+  "settingsSelectServer": "Sunucu seç",
+  "settingsSubscriptions": "Abonelikler",
+  "settingsTermsOfService": "Kullanım Koşulları",
+  "settingsTitle": "Ayarlar",
+  "sigInContinue": "Şununla devam et",
+  "sigInOr": "Veya",
+  "signInForgotPassword": "Şifrenizi mi unuttunuz?",
+  "signInNoAccountPrompt": "Hesabınız yok mu?",
+  "signInNoAccountSignUp": "Kayıt ol",
+  "signInTitleButton": "Giriş yap",
+  "signInWelcome": "Tekrar hoş geldiniz",
+  "signInWelcomeSubtitle": "Duality VPN'e giriş yapın",
+  "signUpAccountPrompt": "Zaten hesabınız var mı?",
+  "signUpAccountSignIn": "Giriş yap",
+  "signUpRegistrationBandwidth": "{arg1}'nı kabul ediyorum: bu veriler hizmeti ve ağı iyileştirmek için toplanır.",
+  "@signUpRegistrationBandwidth": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "signUpRegistrationBandwidthPolicy": "Bant Genişliği Toplama Politikası",
+  "signUpRegistrationPrivacy": "{arg1}'nı kabul ediyorum.",
+  "@signUpRegistrationPrivacy": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "signUpRegistrationPrivacyPolicy": "Gizlilik Politikası",
+  "signUpRegistrationToC": "{arg1}'nı kabul ediyorum: hizmeti kullandığım ülkenin yasalarını çiğnemeyeceğim ve hizmetin ücretini ödeyeceğim.",
+  "@signUpRegistrationToC": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "signUpRegistrationWelcome": "Kayıt",
+  "signUpSubtitle": "Duality VPN'i kullanmak için hesap oluşturun.",
+  "signUpTitleButton": "Kayıt ol",
+  "signUpWelcome": "Hoş geldiniz",
+  "signUpWithApple": "Apple ile kayıt ol",
+  "signUpWithEmail": "E-posta ile kayıt ol",
+  "signUpWithGoogle": "Google ile kayıt ol",
+  "subscriptionsBasicDescription": "Dünya genelinde sunuculara erişim",
+  "subscriptionsBasicDescription2": "Sınırsız hız",
+  "subscriptionsBasicDescription3": "1 sunucuda sınırlı sayıda kullanıcı",
+  "subscriptionsFeatureNoLogs": "Kayıt tutulmaz",
+  "subscriptionsFeatureUpTo": "{count} cihaza kadar",
+  "@subscriptionsFeatureUpTo": {
+    "description": "%1$@ = maxDevices from plans (marketing metadata, not backend-enforced).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "subscriptionsFreeActiveUntil": "Son geçerlilik tarihi:",
+  "subscriptionsFreeLifetimeSubscription": "Ömür boyu abonelik:",
+  "subscriptionsFreeRenewalDate": "Yenileme tarihi:",
+  "subscriptionsMonthlyLabel": "aylık",
+  "subscriptionsPackageUnlimited": "Sınırsız",
+  "@subscriptionsPackageUnlimited": {
+    "description": "Basic monthly data grant. Paid tiers are unlimited (plans.basic bandwidthModel=unlimited)."
+  },
+  "subscriptionsPremiumDescription": "Tüm Temel özellikler",
+  "subscriptionsPremiumDescription3": "GeoIP yönlendirme",
+  "subscriptionsPurchasePending": "Satın alma işleminiz işleniyor. Ödeme onaylanır onaylanmaz etkinleştirilecek.",
+  "subscriptionsRenewalTerms": "{price} ({period}), otomatik yenilenir. İstediğiniz zaman Ayarlar'dan iptal edin.",
+  "@subscriptionsRenewalTerms": {
+    "description": "%1$@ = billed price of the selected subscription, %2$@ = Subscriptions.Monthly.label or Subscriptions.Yearly.label.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "subscriptionsSegmentMonthly": "Aylık",
+  "subscriptionsSegmentYearly": "Yıllık",
+  "subscriptionsSubscriptionsTitle": "Abonelik",
+  "subscriptionsYearlyLabel": "yıllık",
+  "subscriptionsButtonTitle": "Satın al",
+  "subscriptionsTitle": "Planlar",
+  "vpnErrorConfigurationVerificationFailed": "Dahili bir hata nedeniyle şu anda hizmet veremiyoruz.",
+  "vpnErrorExplicitlyCancelled": "İşlem iptal edildi.",
+  "vpnErrorFileWritingDenied": "Dosya yazma izni reddedildi.",
+  "windowActionCloseNoButtonTitle": "Hayır",
+  "windowActionCloseTitle": "Duality VPN'den çıkmak istediğinize emin misiniz? VPN bağlantısı sonlandırılacak.",
+  "windowActionCloseYesButtonTitle": "Evet",
+  "subscriptionErrorInvalidProduct": "Ürün bilgisi geçersiz.",
+  "subscriptionErrorNetwork": "Ağ hatası oluştu. Lütfen bağlantınızı kontrol edin.",
+  "@subscriptionErrorNetwork": {
+    "description": "Subscription error messages"
+  },
+  "subscriptionErrorPaymentFailed": "Ödeme başarısız. Lütfen tekrar deneyin.",
+  "subscriptionErrorProductFetchFailed": "Ürün bilgisi alınamadı.",
+  "subscriptionErrorRestorePurchasesFailed": "Önceki satın almalar geri yüklenemedi.",
+  "subscriptionErrorServer": "Sunucu hatası oluştu. Lütfen daha sonra tekrar deneyin.",
+  "subscriptionErrorValidationFailed": "Doğrulama başarısız. Lütfen bilgilerinizi kontrol edin."
+}

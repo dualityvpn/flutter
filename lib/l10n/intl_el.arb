@@ -1,0 +1,463 @@
+{
+  "@@locale": "el",
+  "accountChangePassword": "Αλλαγή κωδικού",
+  "accountDeleteAlertDescription": "Θέλετε πραγματικά να διαγράψετε τον λογαριασμό σας;",
+  "accountDeleteAlertTitle": "Διαγραφή λογαριασμού",
+  "accountDeleteAccount": "Διαγραφή λογαριασμού",
+  "accountLogoutAlertButtonsLogout": "Αποσύνδεση",
+  "accountLogoutAlertTitle": "Αποσύνδεση από τον λογαριασμό;",
+  "accountNotVerified": "Ο λογαριασμός δεν έχει επαληθευτεί",
+  "accountRestoreAlertTitle": "Οι αγορές επαναφέρθηκαν με επιτυχία",
+  "accountRestorePurchases": "Επαναφορά αγορών",
+  "accountSubscriptionButtonPremium": "Δοκιμή Premium",
+  "accountSubscriptionDescriptionNextReset": "Επόμενη επαναφορά",
+  "accountSubscriptionDescriptionPackage": "Πακέτο",
+  "accountSubscriptionDescriptionRemaining": "Υπόλοιπο",
+  "accountSubscriptionDescriptionRenewalDate": "Ημερομηνία ανανέωσης",
+  "accountSubscriptionDescriptionStatus": "Κατάσταση",
+  "accountSubscriptionDescriptionSubscriptionPlan": "Πρόγραμμα συνδρομής",
+  "accountSubscriptionSubscriptionTypeBasic": "Βασικό",
+  "accountSubscriptionSubscriptionTypeFree": "Δωρεάν",
+  "accountTitle": "Ο λογαριασμός μου",
+  "accountYourCurrentPassword": "Τρέχων κωδικός",
+  "accountYourNewEmail": "Νέο e-mail",
+  "biometricButtonTitleLogout": "Πλήρης αποσύνδεση",
+  "changeEmailAlertEmailHadChangedTitle": "Η διεύθυνση e-mail σας άλλαξε με επιτυχία",
+  "changeEmailTitle": "Αλλαγή e-mail",
+  "changeLanguageArabic": "Αραβικά",
+  "changeLanguageArmenian": "Αρμενικά",
+  "changeLanguageEnglish": "Αγγλικά",
+  "changeLanguageFrench": "Γαλλικά",
+  "changeLanguageGerman": "Γερμανικά",
+  "changeLanguageGreek": "Ελληνικά",
+  "changeLanguageHindi": "Χίντι",
+  "changeLanguageIndonesian": "Ινδονησιακά",
+  "changeLanguageItalian": "Ιταλικά",
+  "changeLanguageJapanese": "Ιαπωνικά",
+  "changeLanguageKazakh": "Καζακικά",
+  "changeLanguageKyrgyz": "Κιργιζικά",
+  "changeLanguagePolish": "Πολωνικά",
+  "changeLanguagePortuguese": "Πορτογαλικά",
+  "changeLanguageRestartRequiredMessage": "Για να εφαρμοστεί η γλώσσα %@, η εφαρμογή χρειάζεται επανεκκίνηση. Επανεκκίνηση τώρα;",
+  "changeLanguageRestartRequiredRestartNow": "Επανεκκίνηση τώρα",
+  "changeLanguageRestartRequiredTitle": "Απαιτείται επανεκκίνηση",
+  "changeLanguageRomanian": "Ρουμανικά",
+  "changeLanguageRussian": "Ρωσικά",
+  "changeLanguageSpanish": "Ισπανικά",
+  "changeLanguageTitle": "Γλώσσα",
+  "changeLanguageTurkish": "Τουρκικά",
+  "changeLanguageUkrainian": "Ουκρανικά",
+  "changeLanguageUzbek": "Ουζμπεκικά",
+  "changeLanguageVietnamese": "Βιετναμέζικα",
+  "changePasswordAlertPasswordHadChangedTitle": "Ο κωδικός σας άλλαξε με επιτυχία",
+  "changePasswordNewPassword": "Νέος κωδικός",
+  "changePasswordRepeatPassword": "Επαναλάβετε νέο κωδικό",
+  "changePasswordTitle": "Αλλαγή κωδικού",
+  "clientVersionAlertTitle": "Αυτή η έκδοση της εφαρμογής είναι παλιά. \nΕνημερώστε την εφαρμογή.",
+  "codeDescription": "Κλειδί κουπονιού, κωδικός σύστασης από φίλο ή κωδικός προσφοράς: πληκτρολογήστε τον όπως τον λάβατε.",
+  "codeErrorActiveSubscription": "Έχετε ήδη ενεργή συνδρομή. Κρατήστε τον κωδικό: μπορείτε να τον εξαργυρώσετε όταν λήξει η τρέχουσα συνδρομή σας.",
+  "codeErrorAlreadyRedeemed": "Αυτός ο κωδικός έχει ήδη εξαργυρωθεί.",
+  "codeErrorAlreadyUsed": "Ο λογαριασμός σας έχει ήδη λάβει αυτό το μπόνους.",
+  "codeErrorExpired": "Αυτός ο κωδικός έχει λήξει ή έχει εξαντλήσει τις χρήσεις του.",
+  "codeErrorNotFound": "Δεν βρήκαμε αυτόν τον κωδικό. Ελέγξτε τον και δοκιμάστε ξανά.",
+  "codeErrorOwnCode": "Αυτός είναι ο δικός σας κωδικός σύστασης. Μοιραστείτε τον με φίλους.",
+  "codeErrorTooManyAttempts": "Πάρα πολλές προσπάθειες. Δοκιμάστε ξανά αργότερα.",
+  "codeErrorUnavailable": "Αυτός ο κωδικός δεν μπορεί να εξαργυρωθεί αυτή τη στιγμή. Παραμένει έγκυρος: επικοινωνήστε με την υποστήριξη και θα σας βοηθήσουμε.",
+  "codeErrorUnlimitedTraffic": "Το πρόγραμμά σας έχει ήδη απεριόριστη κίνηση, οπότε αυτός ο κωδικός δεν προσθέτει κάτι.",
+  "codePlaceholder": "Ο κωδικός σας",
+  "codeRedeem": "Εξαργύρωση",
+  "codeReferralApplied": "Ο κωδικός εφαρμόστηκε. Η επιπλέον κίνηση προστέθηκε στον λογαριασμό σας.",
+  "codeTitle": "Εισαγωγή κωδικού",
+  "codeVoucherRedeemed": "Ο κωδικός εξαργυρώθηκε: {plan} έως {date}.",
+  "@codeVoucherRedeemed": {
+    "description": "Answer to a redeemed voucher key. %1$@ = the plan's name (Common.Premium or Account.Subscription.SubscriptionType.Basic), %2$@ = the access_until date, formatted by the app.",
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "commonApple": "Apple",
+  "commonCancel": "Ακύρωση",
+  "commonConnected": "Συνδεδεμένο",
+  "commonContinue": "Συνέχεια",
+  "commonDecline": "Απόρριψη",
+  "commonDelete": "Διαγραφή",
+  "commonDisconnected": "Αποσυνδεδεμένο",
+  "commonDone": "Τέλος",
+  "commonEmail": "E-mail",
+  "commonGB": "GB",
+  "commonGoogle": "Google",
+  "commonMB": "MB",
+  "commonPremium": "Premium",
+  "commonRetry": "Επανάληψη",
+  "commonUpdate": "Ενημέρωση",
+  "customRoutingFirstStepDescription": "Συνιστούμε να συμπληρώνετε τα πεδία βήμα προς βήμα κατά τη δημιουργία κανόνα — ξεκινήστε με το όνομα και τον κύριο διακομιστή και συνεχίστε σταδιακά",
+  "customRoutingFirstStepTitle": "Βήμα προς βήμα",
+  "customRoutingAddAnotherButtonTitle": "Προσθήκη ακόμη ενός",
+  "customRoutingAllcountry": "Όλες οι χώρες",
+  "customRoutingBypassDescription": "Επιλέξτε χώρες των οποίων η κίνηση δεν θα δρομολογηθεί μέσω VPN",
+  "customRoutingBypassTitle": "Παράκαμψη",
+  "customRoutingCreateButtonTitle": "Δημιουργία",
+  "customRoutingDirectionDescription": "Με τη λειτουργία «Κατεύθυνση», μπορείτε να επιλέξετε συγκεκριμένες χώρες και διακομιστές για τη δρομολόγησή τους",
+  "customRoutingDirectionTitle": "Κατεύθυνση",
+  "customRoutingDirectionToastDescription": "Δημιουργήστε δικούς σας κανόνες: επιλέξτε χώρα και διακομιστή για αυτήν",
+  "customRoutingExclusionToastDescription": "Με τη λειτουργία «Παράκαμψη», μπορείτε να επιλέξετε χώρες των οποίων η κίνηση θα παρακάμψει το VPN και θα πάει απευθείας",
+  "customRoutingMainServerDescription": "Επιλέξτε τον κύριο διακομιστή",
+  "customRoutingMainServerExcludeAllTitle": "Εξαίρεση όλων",
+  "customRoutingMainServerTitle": "Κύριος διακομιστής",
+  "customRoutingMainServerToastDescription": "Από τον κύριο διακομιστή περνούν τα δεδομένα σας από προεπιλογή.",
+  "customRoutingNamePlaceholder": "Εισαγάγετε όνομα κανόνα",
+  "customRoutingNameTitle": "Όνομα",
+  "customRoutingRule": "Κανόνας",
+  "customRoutingSaveButtonTitle": "Αποθήκευση αλλαγών",
+  "customRoutingSelectedCountry": "Επιλέξτε χώρα",
+  "customRoutingSelectedServer": "Επιλέξτε διακομιστή",
+  "customRoutingSettingsButton": "Ρυθμίσεις",
+  "customRoutingTitle": "Δημιουργία κανόνα",
+  "dashboardButtonTitleChange": "Αλλαγή",
+  "dashboardButtonTitleConnect": "Σύνδεση",
+  "dashboardButtonTitleConnecting": "Σύνδεση…",
+  "dashboardButtonTitleDisconnect": "Αποσύνδεση",
+  "dashboardButtonTitleDisconnecting": "Αποσύνδεση…",
+  "dashboardButtonTitleSettings": "Ρυθμίσεις του τρέχοντος κανόνα",
+  "dashboardButtonTitleTryItNow": "Δοκιμάστε",
+  "dashboardConnectedInformationMBS": "Mb/s",
+  "dashboardConnectedInformationMs": "ms",
+  "dashboardConnectedInformationPing": "Ping",
+  "dashboardConnectedInformationPingMs": "{ping} ms",
+  "@dashboardConnectedInformationPingMs": {
+    "description": "Native ICU string; the app fills the placeholders at runtime.",
+    "placeholders": {
+      "ping": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardConnectedInformationSpeed": "Ταχύτητα",
+  "dashboardConnectedInformationSpeedKbps": "{speed} Kb/s",
+  "@dashboardConnectedInformationSpeedKbps": {
+    "description": "Native ICU string; the app fills the placeholders at runtime.",
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardLimitExhaustedButtonTitle": "Αναβάθμιση σε Premium",
+  "dashboardLimitExhaustedDescription": "Η δωρεάν κίνηση εξαντλήθηκε. Θα ανανεωθεί στην επόμενη επαναφορά, ή αποκτήστε Premium χωρίς όριο κίνησης.",
+  "dashboardLimitExhaustedTitle": "Το όριο εξαντλήθηκε",
+  "dashboardTrafficAvailable": "Διαθέσιμα",
+  "dashboardTrafficNextReset": "Επόμενη επαναφορά σε",
+  "dashboardTrafficNextResetDays": "ημέρες",
+  "dashboardTrafficNextResetToday": "Επόμενη επαναφορά σήμερα",
+  "dashboardTrafficNextResetInDays": "Επόμενη επαναφορά σε {count} {count, plural, one {ημέρα} other {ημέρες}}",
+  "@dashboardTrafficNextResetInDays": {
+    "description": "Native ICU string; the app fills the placeholders at runtime.",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "dashboardTrafficNextResetInHours": "Επόμενη επαναφορά σε {count} {count, plural, one {ώρα} other {ώρες}}",
+  "@dashboardTrafficNextResetInHours": {
+    "description": "Native ICU string; the app fills the placeholders at runtime.",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "dashboardTrafficUsed": "Χρησιμοποιήθηκε",
+  "dashboardWelcomeTitle": "Καλώς ήρθατε στο Duality VPN",
+  "debugAppVersion": "Έκδοση εφαρμογής",
+  "debugBuildNumber": "Αριθμός build",
+  "errorsEmptySecureStorage": "Το αντικείμενο δεν βρέθηκε στον ασφαλή χώρο αποθήκευσης",
+  "errorsEmptyServerList": "Δεν βρέθηκαν διαθέσιμοι διακομιστές",
+  "errorsNoVpnPrivacyPolicy": "Δεν υπάρχει πολιτική απορρήτου VPN",
+  "errorsTrafficNotAvailable": "Η κίνηση VPN δεν είναι διαθέσιμη",
+  "fieldsEmailTitle": "Το e-mail σας",
+  "fieldsPasswordTitle": "Ο κωδικός σας",
+  "fieldsPasswordConfirmTitle": "Επαναλάβετε τον κωδικό",
+  "fieldsErrorsEmailIsEmpty": "Το e-mail δεν μπορεί να είναι κενό",
+  "fieldsErrorsEmailRegexFailed": "Εισαγάγετε έγκυρη διεύθυνση e-mail",
+  "fieldsErrorsPasswordIsEmpty": "Ο κωδικός δεν μπορεί να είναι κενός",
+  "fieldsErrorsPasswordPasswordsDontMatch": "Οι κωδικοί δεν ταιριάζουν",
+  "fieldsErrorsPasswordTooLong": "Ο κωδικός είναι πολύ μεγάλος",
+  "fieldsErrorsPasswordTooLowPrivacy": "Ο κωδικός πρέπει να έχει τουλάχιστον 8 χαρακτήρες",
+  "menuExit": "Έξοδος",
+  "navigationBack": "Πίσω",
+  "networkCustomRoutingDescription": "Επιλέξτε ποια κίνηση περνά από το VPN",
+  "networkCustomRoutingTitle": "Προσαρμοσμένη δρομολόγηση",
+  "networkRoutingDescription": "Όταν είναι ενεργό, η κίνηση εντός της χώρας όπου βρίσκεστε πηγαίνει απευθείας, χωρίς VPN. Οι τοπικές υπηρεσίες ανοίγουν πιο γρήγορα, ενώ η διεθνής κίνηση συνεχίζει να προστατεύεται από το VPN.",
+  "networkRoutingTitle": "Χωρίς VPN για την κίνηση εντός της χώρας μου",
+  "networkTitle": "Δίκτυο",
+  "networkErrorTitle": "Σφάλμα σύνδεσης",
+  "networkErrorInvalidResponse": "Μη έγκυρη απόκριση διακομιστή",
+  "networkErrorNoInternet": "Δεν υπάρχει σύνδεση στο διαδίκτυο.",
+  "networkErrorSslError": "Σφάλμα σύνδεσης με τον διακομιστή. Απενεργοποιήστε το VPN",
+  "networkErrorTimeout": "Το αίτημα διήρκεσε πολύ. Ελέγξτε τη σύνδεσή σας και προσπαθήστε ξανά",
+  "networkErrorUnauthorized": "Η λειτουργία είναι διαθέσιμη μόνο σε συνδεδεμένους χρήστες",
+  "networkErrorUnknown": "Κάτι πήγε στραβά",
+  "notificationMessageServerNoSelected": "Παρακαλώ επιλέξτε διακομιστή",
+  "notificationRecommendationTitle": "Σας συνιστούμε ανεπιφύλακτα να ενεργοποιήσετε τις ειδοποιήσεις επειδή:",
+  "notificationSwitchDescription": "Ειδοποιήσεις για τη χρήση κίνησης, την κατάσταση σύνδεσης και σημαντικά θέματα ασφαλείας.",
+  "notificationSwitchTitle": "Μείνετε ενήμεροι για την\nκατάσταση της κίνησής σας",
+  "notificationTitle": "Duality VPN",
+  "paywallCTASubscribe": "Συνδρομή",
+  "paywallCTATrial": "Δοκιμάστε δωρεάν",
+  "paywallFeature1": "Διακομιστές σε όλο τον κόσμο",
+  "paywallFeature2": "Χωρίς όριο κίνησης",
+  "paywallFeature3": "Έως {premiumDevices} συσκευές",
+  "@paywallFeature3": {
+    "description": "%1$@ = maxDevices from plans.premium (marketing metadata, not backend-enforced).",
+    "placeholders": {
+      "premiumDevices": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallFeature4": "Έξυπνη δρομολόγηση ανά χώρα",
+  "paywallOnboardingTitle": "Αποκτήστε το Duality Premium",
+  "paywallPlanMonthly": "Μηνιαίο",
+  "paywallPlanPerMonth": "ανά μήνα",
+  "paywallPlanPerYear": "ανά έτος",
+  "paywallPlanSave": "Εξοικονόμηση {percent}",
+  "@paywallPlanSave": {
+    "description": "Badge on the yearly plan. %1$@ = the saving against twelve monthly payments, formatted by the app (e.g. 45%).",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallPlanYearly": "Ετήσιο",
+  "paywallPrivacy": "Πολιτική απορρήτου",
+  "paywallRenewal": "Ανανεώνεται αυτόματα. Ακυρώστε οποτεδήποτε από τις Ρυθμίσεις.",
+  "paywallRestore": "Επαναφορά αγορών",
+  "paywallSubtitle": "Επιλέξτε πρόγραμμα. Ακυρώστε οποτεδήποτε.",
+  "paywallTerms": "Όροι χρήσης",
+  "paywallTrafficOutTitle": "Η δωρεάν κίνηση εξαντλήθηκε",
+  "paywallTrialLine": "{duration} δωρεάν, μετά {price} {period}",
+  "@paywallTrialLine": {
+    "description": "%1$@ = trial length from the store offer (e.g. 7 days), %2$@ = billed price of the product, %3$@ = Paywall.Plan.PerYear or Paywall.Plan.PerMonth. Empty when the product has no trial in this store.",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallBuilderCTATrial": "{days} ημέρες δωρεάν",
+  "@paywallBuilderCTATrial": {
+    "description": "Purchase button of the Adapty paywall when the selected plan has a free trial. %1$@ = trial length in days, from products.json (the paywall's plans share one length). The wording holds for 5 to 20 days in every locale.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "policyAcceptanceButtonAccept": "Αποδοχή",
+  "policyAcceptanceErrorDescription": "Πρέπει να αποδεχτείτε όλες τις πολιτικές για να συνεχίσετε.",
+  "policyAcceptanceErrorTitle": "Οι πολιτικές δεν έγιναν αποδεκτές",
+  "policyAcceptanceSuccessSubtitle": "Ευχαριστούμε. Μπορείτε να συνεχίσετε να χρησιμοποιείτε την υπηρεσία.",
+  "policyAcceptanceSuccessTitle": "Όλες οι πολιτικές έγιναν αποδεκτές",
+  "policyAcceptanceVpnTitle": "Αποδοχή πολιτικής απορρήτου VPN",
+  "recoverAccountPrompt": "Εισαγάγετε τη διεύθυνση e-mail σας και θα σας στείλουμε σύνδεσμο για επαναφορά του κωδικού σας",
+  "recoverAccountResendButton": "Επαναποστολή e-mail",
+  "recoverAccountResendPrompt": "Δεν λάβατε το e-mail;",
+  "recoverAccountSuccessTitle": "Θα σας στείλουμε σύνδεσμο όπου μπορείτε να αλλάξετε τον κωδικό σας.",
+  "recoverAccountTitleButton": "Επαναφορά κωδικού",
+  "recoverAccountWelcome": "Επαναφορά κωδικού",
+  "referralFreeGB": "{amount} GB δωρεάν",
+  "@referralFreeGB": {
+    "description": "%1$@ = referral reward GB from plans.referral.rewardGb (15).",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "referralFreeTitle": "Συστήστε την εφαρμογή και κερδίστε",
+  "referralInvitedTitle": "Έχετε προσκαλέσει",
+  "referralQRDescription": "Σαρώστε για πρόσκληση φίλου",
+  "referralQRGenerationFailed": "Αποτυχία δημιουργίας κωδικού QR",
+  "referralQRLinkCopied": "Ο σύνδεσμος αντιγράφηκε",
+  "referralQRReferralLink": "Ο σύνδεσμος πρόσκλησής σας",
+  "referralQRShare": "Κοινοποίηση",
+  "referralQRTitle": "Κοινοποίηση κωδικού QR",
+  "referralQRUnavailable": "Ο κωδικός QR δεν είναι διαθέσιμος",
+  "referralShareInvitationTitle": "Πρόσκληση στο Duality VPN",
+  "referralShareShareLink": "Κοινοποίηση συνδέσμου",
+  "referralShareShareQR": "Κοινοποίηση QR",
+  "referralShareSubject": "Δοκιμάστε το Duality VPN",
+  "referralShareTitle": "Σύνδεσμοι για κοινή χρήση",
+  "referralSubtitle": "Μοιραστείτε το Duality VPN με φίλους και θα λάβετε δωρεάν κίνηση και οι δύο όταν εγγραφούν.",
+  "referralTitle": "Πρόσκληση φίλου",
+  "routerComputer": "Το router ρυθμίζεται από υπολογιστή. Στείλτε στον εαυτό σας τον σύνδεσμο και ανοίξτε τον εκεί.",
+  "routerDescription": "Ρυθμίστε το VPN μία φορά στο router σας και όλες οι συσκευές του σπιτιού θα το χρησιμοποιούν, μαζί με τις τηλεοράσεις και τις κονσόλες παιχνιδιών.",
+  "routerOpenGuide": "Άνοιγμα οδηγού",
+  "routerSendLink": "Αποστολή συνδέσμου στον εαυτό μου",
+  "routerSupported": "Προς το παρόν λειτουργεί με routers που έχουν OpenWrt.",
+  "routerTitle": "Ρύθμιση router",
+  "routingCustomRoutingTailorVPNGiftDescription": "Αν ενεργοποιήσετε τις ειδοποιήσεις τώρα",
+  "routingCustomRoutingTailorVPNGiftTitle": "{amount} GB δώρο",
+  "@routingCustomRoutingTailorVPNGiftTitle": {
+    "description": "%1$@ = free welcome gift GB from plans.free.welcomeGb (1).",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "routingCustomRoutingTailorVPNInstantlyDescription": "Αν το VPN αποσυνδεθεί ξαφνικά, θα λάβετε άμεση ειδοποίηση",
+  "routingCustomRoutingTailorVPNInstantlyTitle": "Άμεση ειδοποίηση για διακοπές",
+  "routingCustomRoutingTailorVPNMonitorTrafficDescription": "Θα γνωρίζετε πάντα πόση κίνηση απομένει",
+  "routingCustomRoutingTailorVPNMonitorTrafficTitle": "Παρακολούθηση κίνησης",
+  "routingCustomRoutingTailorVPNUpdatesDescription": "Δεν θα χάσετε ενημερώσεις ασφαλείας ή νέες λειτουργίες",
+  "routingCustomRoutingTailorVPNUpdatesTitle": "Λάβετε κρίσιμες ενημερώσεις",
+  "routingCustomRoutingCreateNewRule": "Δημιουργία νέου",
+  "routingCustomRoutingYourRulesBypass": "Παράκαμψη:",
+  "routingCustomRoutingYourRulesDirection": "Κατεύθυνση:",
+  "routingCustomRoutingYourRulesMainServer": "Κύριος διακομιστής:",
+  "routingEmptyList": "Η λίστα είναι κενή",
+  "routingEmptyStateFeature1Description": "Η κίνηση προς επιλεγμένες χώρες πηγαίνει απευθείας, χωρίς VPN",
+  "routingEmptyStateFeature1Title": "Εξαίρεση χωρών",
+  "routingEmptyStateFeature2Description": "Η κίνηση προς επιλεγμένες χώρες περνά από διακομιστές της επιλογής σας",
+  "routingEmptyStateFeature2Title": "Κατεύθυνση κίνησης",
+  "routingEmptyStateFeature3Description": "Δημιουργήστε όσους κανόνες χρειάζεστε για διαφορετικές ανάγκες",
+  "routingEmptyStateFeature3Title": "Πολλαπλοί κανόνες",
+  "routingEmptyStateFeature4Description": "Διαχειριστείτε πώς δρομολογείται η κίνηση VPN για κάθε προορισμό",
+  "routingEmptyStateFeature4Title": "Πλήρης έλεγχος",
+  "routingUnnamedRule": "Κανόνας χωρίς όνομα",
+  "routingRoutingTitle": "Δρομολόγηση",
+  "routingOnboardingButtonTitle": "Δημιουργία νέου κανόνα",
+  "routingOnboardingDirectTrafficDescription": "Κατευθύνετε την κίνηση προς τους αγαπημένους σας ιστότοπους μέσω της χώρας σας",
+  "routingOnboardingExcludeCountriesDescription": "Η τοπική κίνηση από επιλεγμένες χώρες θα περνά έξω από τη σήραγγα VPN",
+  "routingOnboardingExcludeEverythingDescription": "Προσαρμόστε ποιες κατευθύνσεις χρησιμοποιούν VPN",
+  "routingOnboardingExcludeEverythingTitle": "Εξαίρεση όλων",
+  "selectedServerUpgradeButtonTitle": "Αναβάθμιση σε Premium",
+  "settingsAboutSection": "Σχετικά",
+  "settingsKillSwitchDescription": "Μπλοκάρει όλη την κίνηση εκτός VPN όσο το VPN είναι ενεργό, ακόμη κι αν η σύνδεση διακοπεί. Οι συσκευές του τοπικού σας δικτύου παραμένουν προσβάσιμες.",
+  "settingsKillSwitchSystemDescription": "Το Android μπλοκάρει την κίνηση εκτός VPN μόνο αν ενεργοποιήσετε τα «VPN μόνιμα ενεργό» και «Αποκλεισμός συνδέσεων χωρίς VPN» για το Duality VPN στις ρυθμίσεις VPN του συστήματος.",
+  "settingsKillSwitchTitle": "Kill switch",
+  "settingsNew": "Νέο",
+  "settingsNotifications": "Ειδοποιήσεις",
+  "settingsPrivacyPolicy": "Πολιτική απορρήτου",
+  "settingsProfileSection": "Ρυθμίσεις προφίλ",
+  "settingsRateUs": "Αξιολογήστε μας",
+  "settingsSelectServer": "Επιλέξτε διακομιστή",
+  "settingsSubscriptions": "Συνδρομές",
+  "settingsTermsOfService": "Όροι χρήσης",
+  "settingsTitle": "Ρυθμίσεις",
+  "sigInContinue": "Συνεχίστε με",
+  "sigInOr": "Ή",
+  "signInForgotPassword": "Ξεχάσατε τον κωδικό;",
+  "signInNoAccountPrompt": "Δεν έχετε λογαριασμό;",
+  "signInNoAccountSignUp": "Εγγραφή",
+  "signInTitleButton": "Σύνδεση",
+  "signInWelcome": "Καλώς ήρθατε ξανά",
+  "signInWelcomeSubtitle": "Συνδεθείτε στο Duality VPN",
+  "signUpAccountPrompt": "Έχετε ήδη λογαριασμό;",
+  "signUpAccountSignIn": "Σύνδεση",
+  "signUpRegistrationBandwidth": "Αποδέχομαι την {arg1}: τα δεδομένα εύρους ζώνης συλλέγονται για τη βελτίωση της υπηρεσίας και του δικτύου.",
+  "@signUpRegistrationBandwidth": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "signUpRegistrationBandwidthPolicy": "Πολιτική συλλογής εύρους ζώνης",
+  "signUpRegistrationPrivacy": "Αποδέχομαι την {arg1}.",
+  "@signUpRegistrationPrivacy": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "signUpRegistrationPrivacyPolicy": "Πολιτική απορρήτου",
+  "signUpRegistrationToC": "Αποδέχομαι το έγγραφο «{arg1}»: δεν θα παραβιάζω τους νόμους της χώρας όπου χρησιμοποιώ την υπηρεσία και θα πληρώνω για αυτήν.",
+  "@signUpRegistrationToC": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "signUpRegistrationWelcome": "Εγγραφή",
+  "signUpSubtitle": "Δημιουργήστε λογαριασμό για να χρησιμοποιήσετε το Duality VPN.",
+  "signUpTitleButton": "Εγγραφή",
+  "signUpWelcome": "Καλώς ήρθατε",
+  "signUpWithApple": "Εγγραφή με Apple",
+  "signUpWithEmail": "Εγγραφή με e-mail",
+  "signUpWithGoogle": "Εγγραφή με Google",
+  "subscriptionsBasicDescription": "Διακομιστές σε όλο τον κόσμο",
+  "subscriptionsBasicDescription2": "Απεριόριστη ταχύτητα",
+  "subscriptionsBasicDescription3": "Περιορισμένος αριθμός χρηστών σε 1 διακομιστή",
+  "subscriptionsFeatureNoLogs": "Χωρίς αρχεία καταγραφής",
+  "subscriptionsFeatureUpTo": "Έως {count} συσκευές",
+  "@subscriptionsFeatureUpTo": {
+    "description": "%1$@ = maxDevices from plans (marketing metadata, not backend-enforced).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "subscriptionsFreeActiveUntil": "Ενεργό έως:",
+  "subscriptionsFreeLifetimeSubscription": "Συνδρομή εφ' όρου ζωής:",
+  "subscriptionsFreeRenewalDate": "Ημερομηνία ανανέωσης:",
+  "subscriptionsMonthlyLabel": "ανά μήνα",
+  "subscriptionsPackageUnlimited": "Απεριόριστο",
+  "@subscriptionsPackageUnlimited": {
+    "description": "Basic monthly data grant. Paid tiers are unlimited (plans.basic bandwidthModel=unlimited)."
+  },
+  "subscriptionsPremiumDescription": "Όλα όσα έχει το Βασικό",
+  "subscriptionsPremiumDescription3": "Δρομολόγηση GeoIP",
+  "subscriptionsPurchasePending": "Η αγορά σας βρίσκεται σε επεξεργασία. Θα ενεργοποιηθεί μόλις επιβεβαιωθεί η πληρωμή.",
+  "subscriptionsRenewalTerms": "{price} {period}, ανανεώνεται αυτόματα. Ακυρώστε οποτεδήποτε από τις Ρυθμίσεις.",
+  "@subscriptionsRenewalTerms": {
+    "description": "%1$@ = billed price of the selected subscription, %2$@ = Subscriptions.Monthly.label or Subscriptions.Yearly.label.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "subscriptionsSegmentMonthly": "Μηνιαίο",
+  "subscriptionsSegmentYearly": "Ετήσιο",
+  "subscriptionsSubscriptionsTitle": "Συνδρομή",
+  "subscriptionsYearlyLabel": "ανά έτος",
+  "subscriptionsButtonTitle": "Αγορά",
+  "subscriptionsTitle": "Προγράμματα",
+  "vpnErrorConfigurationVerificationFailed": "Η υπηρεσία δεν είναι διαθέσιμη προσωρινά λόγω εσωτερικού σφάλματος.",
+  "vpnErrorExplicitlyCancelled": "Η λειτουργία ακυρώθηκε.",
+  "vpnErrorFileWritingDenied": "Η άδεια εγγραφής αρχείου απορρίφθηκε.",
+  "windowActionCloseNoButtonTitle": "Όχι",
+  "windowActionCloseTitle": "Θέλετε πραγματικά να βγείτε από το Duality VPN; Η σύνδεση VPN θα τερματιστεί.",
+  "windowActionCloseYesButtonTitle": "Ναι",
+  "subscriptionErrorInvalidProduct": "Οι πληροφορίες προϊόντος δεν είναι έγκυρες.",
+  "subscriptionErrorNetwork": "Παρουσιάστηκε σφάλμα δικτύου. Ελέγξτε τη σύνδεσή σας.",
+  "@subscriptionErrorNetwork": {
+    "description": "Subscription error messages"
+  },
+  "subscriptionErrorPaymentFailed": "Η πληρωμή απέτυχε. Παρακαλώ προσπαθήστε ξανά.",
+  "subscriptionErrorProductFetchFailed": "Δεν είναι δυνατή η λήψη πληροφοριών προϊόντος.",
+  "subscriptionErrorRestorePurchasesFailed": "Αποτυχία επαναφοράς προηγούμενων αγορών.",
+  "subscriptionErrorServer": "Παρουσιάστηκε σφάλμα διακομιστή. Παρακαλώ προσπαθήστε αργότερα.",
+  "subscriptionErrorValidationFailed": "Η επικύρωση απέτυχε. Επαληθεύστε τα στοιχεία σας."
+}

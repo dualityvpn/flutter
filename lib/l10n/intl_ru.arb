@@ -1,0 +1,463 @@
+{
+  "@@locale": "ru",
+  "accountChangePassword": "Изменить пароль",
+  "accountDeleteAlertDescription": "Вы действительно хотите удалить свой аккаунт?",
+  "accountDeleteAlertTitle": "Удалить аккаунт",
+  "accountDeleteAccount": "Удалить аккаунт",
+  "accountLogoutAlertButtonsLogout": "Выйти",
+  "accountLogoutAlertTitle": "Выйти из аккаунта?",
+  "accountNotVerified": "Аккаунт не подтвержден",
+  "accountRestoreAlertTitle": "Покупки успешно восстановлены",
+  "accountRestorePurchases": "Восстановить покупки",
+  "accountSubscriptionButtonPremium": "Попробовать Premium",
+  "accountSubscriptionDescriptionNextReset": "Следующий сброс",
+  "accountSubscriptionDescriptionPackage": "Пакет",
+  "accountSubscriptionDescriptionRemaining": "Осталось",
+  "accountSubscriptionDescriptionRenewalDate": "Дата продления",
+  "accountSubscriptionDescriptionStatus": "Статус",
+  "accountSubscriptionDescriptionSubscriptionPlan": "Тариф",
+  "accountSubscriptionSubscriptionTypeBasic": "Базовый",
+  "accountSubscriptionSubscriptionTypeFree": "Бесплатный",
+  "accountTitle": "Мой аккаунт",
+  "accountYourCurrentPassword": "Ваш текущий пароль",
+  "accountYourNewEmail": "Ваша новая электронная почта",
+  "biometricButtonTitleLogout": "Выйти полностью",
+  "changeEmailAlertEmailHadChangedTitle": "Ваш адрес электронной почты успешно изменен",
+  "changeEmailTitle": "Изменить электронную почту",
+  "changeLanguageArabic": "Арабский",
+  "changeLanguageArmenian": "Армянский",
+  "changeLanguageEnglish": "Английский",
+  "changeLanguageFrench": "Французский",
+  "changeLanguageGerman": "Немецкий",
+  "changeLanguageGreek": "Греческий",
+  "changeLanguageHindi": "Хинди",
+  "changeLanguageIndonesian": "Индонезийский",
+  "changeLanguageItalian": "Итальянский",
+  "changeLanguageJapanese": "Японский",
+  "changeLanguageKazakh": "Казахский",
+  "changeLanguageKyrgyz": "Киргизский",
+  "changeLanguagePolish": "Польский",
+  "changeLanguagePortuguese": "Португальский",
+  "changeLanguageRestartRequiredMessage": "Чтобы применить язык %@, нужно перезапустить приложение. Перезапустить сейчас?",
+  "changeLanguageRestartRequiredRestartNow": "Перезапустить сейчас",
+  "changeLanguageRestartRequiredTitle": "Требуется перезапуск",
+  "changeLanguageRomanian": "Румынский",
+  "changeLanguageRussian": "Русский",
+  "changeLanguageSpanish": "Испанский",
+  "changeLanguageTitle": "Язык",
+  "changeLanguageTurkish": "Турецкий",
+  "changeLanguageUkrainian": "Украинский",
+  "changeLanguageUzbek": "Узбекский",
+  "changeLanguageVietnamese": "Вьетнамский",
+  "changePasswordAlertPasswordHadChangedTitle": "Ваш пароль успешно изменен",
+  "changePasswordNewPassword": "Новый пароль",
+  "changePasswordRepeatPassword": "Повторите новый пароль",
+  "changePasswordTitle": "Изменить пароль",
+  "clientVersionAlertTitle": "Эта версия приложения устарела. \nОбновите приложение.",
+  "codeDescription": "Ключ ваучера, реферальный код друга или промокод: введите его так, как получили.",
+  "codeErrorActiveSubscription": "У вас уже есть активная подписка. Сохраните код: его можно будет активировать, когда текущая подписка закончится.",
+  "codeErrorAlreadyRedeemed": "Этот код уже активирован.",
+  "codeErrorAlreadyUsed": "Ваш аккаунт уже получил этот бонус.",
+  "codeErrorExpired": "Срок действия кода истёк, или его уже использовали максимальное число раз.",
+  "codeErrorNotFound": "Такой код не найден. Проверьте его и попробуйте ещё раз.",
+  "codeErrorOwnCode": "Это ваш собственный реферальный код. Поделитесь им с друзьями.",
+  "codeErrorTooManyAttempts": "Слишком много попыток. Попробуйте позже.",
+  "codeErrorUnavailable": "Сейчас этот код нельзя активировать. Он остаётся действительным: напишите в поддержку, и мы поможем.",
+  "codeErrorUnlimitedTraffic": "В вашем тарифе уже безлимитный трафик, так что этот код ничего не добавит.",
+  "codePlaceholder": "Ваш код",
+  "codeRedeem": "Активировать",
+  "codeReferralApplied": "Код применён. Бонусный трафик начислен на ваш аккаунт.",
+  "codeTitle": "Ввести код",
+  "codeVoucherRedeemed": "Код активирован: {plan} до {date}.",
+  "@codeVoucherRedeemed": {
+    "description": "Answer to a redeemed voucher key. %1$@ = the plan's name (Common.Premium or Account.Subscription.SubscriptionType.Basic), %2$@ = the access_until date, formatted by the app.",
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "commonApple": "Apple",
+  "commonCancel": "Отмена",
+  "commonConnected": "Подключено",
+  "commonContinue": "Продолжить",
+  "commonDecline": "Отклонить",
+  "commonDelete": "Удалить",
+  "commonDisconnected": "Отключено",
+  "commonDone": "Готово",
+  "commonEmail": "Электронная почта",
+  "commonGB": "ГБ",
+  "commonGoogle": "Google",
+  "commonMB": "МБ",
+  "commonPremium": "Premium",
+  "commonRetry": "Повторить",
+  "commonUpdate": "Обновить",
+  "customRoutingFirstStepDescription": "Мы рекомендуем заполнять поля последовательно при создании правила — начните с названия и основного сервера, затем продолжайте поэтапно",
+  "customRoutingFirstStepTitle": "Шаг за шагом",
+  "customRoutingAddAnotherButtonTitle": "Добавить ещё",
+  "customRoutingAllcountry": "Все страны",
+  "customRoutingBypassDescription": "Выберите страны, трафик которых пойдёт мимо VPN",
+  "customRoutingBypassTitle": "Обход",
+  "customRoutingCreateButtonTitle": "Создать",
+  "customRoutingDirectionDescription": "Используя функцию «Направление», вы можете выбрать конкретные страны и серверы для их маршрутизации",
+  "customRoutingDirectionTitle": "Направление",
+  "customRoutingDirectionToastDescription": "Создайте свои правила: выберите страну и сервер для неё",
+  "customRoutingExclusionToastDescription": "Используя функцию «Обход», вы можете выбрать страны, трафик которых будет обходить VPN и идти напрямую",
+  "customRoutingMainServerDescription": "Выберите основной сервер",
+  "customRoutingMainServerExcludeAllTitle": "Исключить все",
+  "customRoutingMainServerTitle": "Основной сервер",
+  "customRoutingMainServerToastDescription": "Через основной сервер по умолчанию идут ваши данные.",
+  "customRoutingNamePlaceholder": "Введите название правила",
+  "customRoutingNameTitle": "Название",
+  "customRoutingRule": "Правило",
+  "customRoutingSaveButtonTitle": "Сохранить изменения",
+  "customRoutingSelectedCountry": "Выберите страну",
+  "customRoutingSelectedServer": "Выберите сервер",
+  "customRoutingSettingsButton": "Настройки",
+  "customRoutingTitle": "Создание правила",
+  "dashboardButtonTitleChange": "Изменить",
+  "dashboardButtonTitleConnect": "Подключить",
+  "dashboardButtonTitleConnecting": "Подключение",
+  "dashboardButtonTitleDisconnect": "Отключить",
+  "dashboardButtonTitleDisconnecting": "Отключение",
+  "dashboardButtonTitleSettings": "Настройки текущего правила",
+  "dashboardButtonTitleTryItNow": "Попробовать",
+  "dashboardConnectedInformationMBS": "Мб/с",
+  "dashboardConnectedInformationMs": "мс",
+  "dashboardConnectedInformationPing": "Пинг",
+  "dashboardConnectedInformationPingMs": "{ping} мс",
+  "@dashboardConnectedInformationPingMs": {
+    "description": "Native ICU string; the app fills the placeholders at runtime.",
+    "placeholders": {
+      "ping": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardConnectedInformationSpeed": "Скорость",
+  "dashboardConnectedInformationSpeedKbps": "{speed} Кб/с",
+  "@dashboardConnectedInformationSpeedKbps": {
+    "description": "Native ICU string; the app fills the placeholders at runtime.",
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardLimitExhaustedButtonTitle": "Перейти на Premium",
+  "dashboardLimitExhaustedDescription": "Бесплатный трафик закончился. Он снова появится после следующего сброса, а в Premium лимита трафика нет.",
+  "dashboardLimitExhaustedTitle": "Лимит исчерпан",
+  "dashboardTrafficAvailable": "Доступно",
+  "dashboardTrafficNextReset": "Следующий сброс через",
+  "dashboardTrafficNextResetDays": "дней",
+  "dashboardTrafficNextResetToday": "Следующий сброс сегодня",
+  "dashboardTrafficNextResetInDays": "Следующий сброс через {count} {count, plural, one {день} few {дня} many {дней} other {дня}}",
+  "@dashboardTrafficNextResetInDays": {
+    "description": "Native ICU string; the app fills the placeholders at runtime.",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "dashboardTrafficNextResetInHours": "Следующий сброс через {count} {count, plural, one {час} few {часа} many {часов} other {часа}}",
+  "@dashboardTrafficNextResetInHours": {
+    "description": "Native ICU string; the app fills the placeholders at runtime.",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "dashboardTrafficUsed": "Использовано",
+  "dashboardWelcomeTitle": "Добро пожаловать в Duality VPN",
+  "debugAppVersion": "Версия приложения",
+  "debugBuildNumber": "Номер сборки",
+  "errorsEmptySecureStorage": "Объект не найден в защищенном хранилище",
+  "errorsEmptyServerList": "Доступные серверы не найдены",
+  "errorsNoVpnPrivacyPolicy": "Нет политики конфиденциальности VPN",
+  "errorsTrafficNotAvailable": "VPN-трафик недоступен",
+  "fieldsEmailTitle": "Ваша электронная почта",
+  "fieldsPasswordTitle": "Ваш пароль",
+  "fieldsPasswordConfirmTitle": "Повторите пароль",
+  "fieldsErrorsEmailIsEmpty": "Пожалуйста, введите свой адрес электронной почты",
+  "fieldsErrorsEmailRegexFailed": "Пожалуйста, введите корректный адрес электронной почты",
+  "fieldsErrorsPasswordIsEmpty": "Пожалуйста, введите свой пароль",
+  "fieldsErrorsPasswordPasswordsDontMatch": "Пароли не совпадают. Пожалуйста, введите заново",
+  "fieldsErrorsPasswordTooLong": "Пароль слишком длинный",
+  "fieldsErrorsPasswordTooLowPrivacy": "Пароль должен содержать не менее 8 символов",
+  "menuExit": "Выйти",
+  "navigationBack": "Назад",
+  "networkCustomRoutingDescription": "Выберите, какой трафик идёт через VPN",
+  "networkCustomRoutingTitle": "Пользовательская маршрутизация",
+  "networkRoutingDescription": "Когда опция включена, трафик внутри страны, где вы находитесь, идёт напрямую, минуя VPN. Местные сайты и сервисы открываются быстрее, а международный трафик по-прежнему защищён VPN.",
+  "networkRoutingTitle": "Не направлять через VPN трафик внутри моей страны",
+  "networkTitle": "Сеть",
+  "networkErrorTitle": "Ошибка подключения",
+  "networkErrorInvalidResponse": "Неверный ответ сервера",
+  "networkErrorNoInternet": "Нет подключения к интернету.",
+  "networkErrorSslError": "Ошибка подключения к серверу. Отключите VPN",
+  "networkErrorTimeout": "Запрос выполнялся слишком долго. Пожалуйста, проверьте подключение к интернету и попробуйте снова",
+  "networkErrorUnauthorized": "Доступно только после входа в аккаунт",
+  "networkErrorUnknown": "Что-то пошло не так",
+  "notificationMessageServerNoSelected": "Пожалуйста, выберите сервер",
+  "notificationRecommendationTitle": "Мы настоятельно рекомендуем включить уведомления, потому что:",
+  "notificationSwitchDescription": "Уведомления о расходе трафика, состоянии подключения и важных событиях безопасности.",
+  "notificationSwitchTitle": "Следите за состоянием\nсвоего трафика",
+  "notificationTitle": "Duality VPN",
+  "paywallCTASubscribe": "Оформить подписку",
+  "paywallCTATrial": "Попробовать бесплатно",
+  "paywallFeature1": "Серверы по всему миру",
+  "paywallFeature2": "Без лимита трафика",
+  "paywallFeature3": "До {premiumDevices} устройств",
+  "@paywallFeature3": {
+    "description": "%1$@ = maxDevices from plans.premium (marketing metadata, not backend-enforced).",
+    "placeholders": {
+      "premiumDevices": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallFeature4": "Умная маршрутизация по странам",
+  "paywallOnboardingTitle": "Оформите Duality Premium",
+  "paywallPlanMonthly": "Месяц",
+  "paywallPlanPerMonth": "в месяц",
+  "paywallPlanPerYear": "в год",
+  "paywallPlanSave": "Экономия {percent}",
+  "@paywallPlanSave": {
+    "description": "Badge on the yearly plan. %1$@ = the saving against twelve monthly payments, formatted by the app (e.g. 45%).",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallPlanYearly": "Год",
+  "paywallPrivacy": "Политика конфиденциальности",
+  "paywallRenewal": "Подписка продлевается автоматически. Отменить можно в любой момент в Настройках.",
+  "paywallRestore": "Восстановить покупки",
+  "paywallSubtitle": "Выберите тариф. Отменить можно в любой момент.",
+  "paywallTerms": "Условия использования",
+  "paywallTrafficOutTitle": "Бесплатный трафик закончился",
+  "paywallTrialLine": "{duration} бесплатно, затем {price} {period}",
+  "@paywallTrialLine": {
+    "description": "%1$@ = trial length from the store offer (e.g. 7 days), %2$@ = billed price of the product, %3$@ = Paywall.Plan.PerYear or Paywall.Plan.PerMonth. Empty when the product has no trial in this store.",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallBuilderCTATrial": "{days} дней бесплатно",
+  "@paywallBuilderCTATrial": {
+    "description": "Purchase button of the Adapty paywall when the selected plan has a free trial. %1$@ = trial length in days, from products.json (the paywall's plans share one length). The wording holds for 5 to 20 days in every locale.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "policyAcceptanceButtonAccept": "Принять",
+  "policyAcceptanceErrorDescription": "Чтобы пользоваться сервисом, примите все документы.",
+  "policyAcceptanceErrorTitle": "Документы не приняты",
+  "policyAcceptanceSuccessSubtitle": "Спасибо, что приняли документы. Теперь можно пользоваться сервисом.",
+  "policyAcceptanceSuccessTitle": "Все документы приняты",
+  "policyAcceptanceVpnTitle": "Принять политику конфиденциальности VPN",
+  "recoverAccountPrompt": "Введите адрес электронной почты, и мы отправим вам ссылку для сброса пароля",
+  "recoverAccountResendButton": "Отправить повторно",
+  "recoverAccountResendPrompt": "Не получили письмо?",
+  "recoverAccountSuccessTitle": "Мы отправим вам ссылку, где вы сможете изменить свой пароль.",
+  "recoverAccountTitleButton": "Сбросить пароль",
+  "recoverAccountWelcome": "Сброс пароля",
+  "referralFreeGB": "{amount} ГБ бесплатно",
+  "@referralFreeGB": {
+    "description": "%1$@ = referral reward GB from plans.referral.rewardGb (15).",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "referralFreeTitle": "Рекомендуйте приложение и получите",
+  "referralInvitedTitle": "Вы пригласили",
+  "referralQRDescription": "Отсканируйте, чтобы пригласить друга",
+  "referralQRGenerationFailed": "Не удалось создать QR-код",
+  "referralQRLinkCopied": "Ссылка скопирована",
+  "referralQRReferralLink": "Ваша реферальная ссылка",
+  "referralQRShare": "Поделиться",
+  "referralQRTitle": "Поделиться QR-кодом",
+  "referralQRUnavailable": "QR-код недоступен",
+  "referralShareInvitationTitle": "Приглашение в Duality VPN",
+  "referralShareShareLink": "Поделиться ссылкой",
+  "referralShareShareQR": "Поделиться QR",
+  "referralShareSubject": "Попробовать Duality VPN",
+  "referralShareTitle": "Ссылки для приглашения",
+  "referralSubtitle": "Поделитесь Duality VPN с друзьями, и вы оба получите бесплатный трафик, когда они зарегистрируются.",
+  "referralTitle": "Пригласить друга",
+  "routerComputer": "Роутер настраивается с компьютера. Отправьте себе ссылку и откройте её там.",
+  "routerDescription": "Настройте VPN на роутере один раз, и все устройства дома будут работать через него, включая телевизоры и игровые приставки.",
+  "routerOpenGuide": "Открыть инструкцию",
+  "routerSendLink": "Отправить ссылку себе",
+  "routerSupported": "Пока поддерживаются роутеры с OpenWrt.",
+  "routerTitle": "Настроить роутер",
+  "routingCustomRoutingTailorVPNGiftDescription": "Если вы включите уведомления прямо сейчас",
+  "routingCustomRoutingTailorVPNGiftTitle": "{amount} ГБ в подарок",
+  "@routingCustomRoutingTailorVPNGiftTitle": {
+    "description": "%1$@ = free welcome gift GB from plans.free.welcomeGb (1).",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "routingCustomRoutingTailorVPNInstantlyDescription": "Если VPN внезапно отключится, вы получите немедленное уведомление",
+  "routingCustomRoutingTailorVPNInstantlyTitle": "Мгновенно узнавайте о сбоях",
+  "routingCustomRoutingTailorVPNMonitorTrafficDescription": "Вы всегда будете знать, сколько трафика осталось",
+  "routingCustomRoutingTailorVPNMonitorTrafficTitle": "Контроль трафика",
+  "routingCustomRoutingTailorVPNUpdatesDescription": "Не пропустите обновления безопасности или новые функции",
+  "routingCustomRoutingTailorVPNUpdatesTitle": "Получайте критические обновления",
+  "routingCustomRoutingCreateNewRule": "Создать новое",
+  "routingCustomRoutingYourRulesBypass": "Обход:",
+  "routingCustomRoutingYourRulesDirection": "Направление:",
+  "routingCustomRoutingYourRulesMainServer": "Основной сервер:",
+  "routingEmptyList": "Список пуст",
+  "routingEmptyStateFeature1Description": "Трафик выбранных стран идёт напрямую, мимо VPN",
+  "routingEmptyStateFeature1Title": "Исключить страны",
+  "routingEmptyStateFeature2Description": "Трафик выбранных стран идёт через серверы, которые вы укажете",
+  "routingEmptyStateFeature2Title": "Направить трафик",
+  "routingEmptyStateFeature3Description": "Создавайте сколько угодно правил под разные задачи",
+  "routingEmptyStateFeature3Title": "Несколько правил",
+  "routingEmptyStateFeature4Description": "Управляйте маршрутизацией вашего VPN-трафика для каждого направления",
+  "routingEmptyStateFeature4Title": "Полный контроль",
+  "routingUnnamedRule": "Правило без названия",
+  "routingRoutingTitle": "Маршрутизация",
+  "routingOnboardingButtonTitle": "Создать новое правило",
+  "routingOnboardingDirectTrafficDescription": "Направляйте трафик к нужным сайтам через свою страну",
+  "routingOnboardingExcludeCountriesDescription": "Локальный трафик из выбранных стран будет идти вне VPN-туннеля",
+  "routingOnboardingExcludeEverythingDescription": "Настройте, какие направления используют VPN",
+  "routingOnboardingExcludeEverythingTitle": "Исключить все",
+  "selectedServerUpgradeButtonTitle": "Перейти на Premium",
+  "settingsAboutSection": "О приложении",
+  "settingsKillSwitchDescription": "Блокирует весь трафик мимо VPN, пока VPN включён, в том числе при обрыве соединения. Устройства в локальной сети остаются доступны.",
+  "settingsKillSwitchSystemDescription": "Android блокирует трафик мимо VPN, только если в системных настройках VPN для Duality VPN включены «Постоянная VPN» и «Блокировать соединения без VPN».",
+  "settingsKillSwitchTitle": "Kill switch",
+  "settingsNew": "Новое",
+  "settingsNotifications": "Уведомления",
+  "settingsPrivacyPolicy": "Политика конфиденциальности",
+  "settingsProfileSection": "Настройки профиля",
+  "settingsRateUs": "Оценить приложение",
+  "settingsSelectServer": "Выбрать сервер",
+  "settingsSubscriptions": "Подписки",
+  "settingsTermsOfService": "Условия использования",
+  "settingsTitle": "Настройки",
+  "sigInContinue": "Продолжить с",
+  "sigInOr": "Или",
+  "signInForgotPassword": "Забыли пароль?",
+  "signInNoAccountPrompt": "Нет аккаунта?",
+  "signInNoAccountSignUp": "Зарегистрироваться",
+  "signInTitleButton": "Войти",
+  "signInWelcome": "С возвращением",
+  "signInWelcomeSubtitle": "Вход в Duality VPN",
+  "signUpAccountPrompt": "Уже есть аккаунт?",
+  "signUpAccountSignIn": "Войти",
+  "signUpRegistrationBandwidth": "Я принимаю документ «{arg1}»: эти данные собираются, чтобы улучшать сервис и сеть.",
+  "@signUpRegistrationBandwidth": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "signUpRegistrationBandwidthPolicy": "Политика сбора данных о пропускной способности",
+  "signUpRegistrationPrivacy": "Я принимаю документ «{arg1}».",
+  "@signUpRegistrationPrivacy": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "signUpRegistrationPrivacyPolicy": "Политика конфиденциальности",
+  "signUpRegistrationToC": "Я принимаю {arg1} и обязуюсь не нарушать законы страны, где пользуюсь сервисом, и оплачивать его.",
+  "@signUpRegistrationToC": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "signUpRegistrationWelcome": "Регистрация",
+  "signUpSubtitle": "Создайте аккаунт, чтобы пользоваться Duality VPN.",
+  "signUpTitleButton": "Зарегистрироваться",
+  "signUpWelcome": "Добро пожаловать",
+  "signUpWithApple": "Регистрация с Apple",
+  "signUpWithEmail": "Регистрация по эл. почте",
+  "signUpWithGoogle": "Регистрация через Google",
+  "subscriptionsBasicDescription": "Серверы по всему миру",
+  "subscriptionsBasicDescription2": "Неограниченная скорость",
+  "subscriptionsBasicDescription3": "Ограниченное количество пользователей на 1 сервер",
+  "subscriptionsFeatureNoLogs": "Без логов",
+  "subscriptionsFeatureUpTo": "До {count} устройств",
+  "@subscriptionsFeatureUpTo": {
+    "description": "%1$@ = maxDevices from plans (marketing metadata, not backend-enforced).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "subscriptionsFreeActiveUntil": "Действует до:",
+  "subscriptionsFreeLifetimeSubscription": "Пожизненная подписка:",
+  "subscriptionsFreeRenewalDate": "Дата продления:",
+  "subscriptionsMonthlyLabel": "в месяц",
+  "subscriptionsPackageUnlimited": "Безлимитно",
+  "@subscriptionsPackageUnlimited": {
+    "description": "Basic monthly data grant. Paid tiers are unlimited (plans.basic bandwidthModel=unlimited)."
+  },
+  "subscriptionsPremiumDescription": "Всё, что есть в Базовом",
+  "subscriptionsPremiumDescription3": "Маршрутизация по GeoIP",
+  "subscriptionsPurchasePending": "Ваша покупка обрабатывается. Она будет активирована, как только платёж подтвердится.",
+  "subscriptionsRenewalTerms": "{price} {period}, продлевается автоматически. Отменить можно в любой момент в Настройках.",
+  "@subscriptionsRenewalTerms": {
+    "description": "%1$@ = billed price of the selected subscription, %2$@ = Subscriptions.Monthly.label or Subscriptions.Yearly.label.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "subscriptionsSegmentMonthly": "Месячная",
+  "subscriptionsSegmentYearly": "Годовая",
+  "subscriptionsSubscriptionsTitle": "Подписка",
+  "subscriptionsYearlyLabel": "в год",
+  "subscriptionsButtonTitle": "Купить",
+  "subscriptionsTitle": "Тарифы",
+  "vpnErrorConfigurationVerificationFailed": "Сервис временно недоступен из-за внутренней ошибки.",
+  "vpnErrorExplicitlyCancelled": "Операция отменена.",
+  "vpnErrorFileWritingDenied": "Отказано в разрешении на запись файла.",
+  "windowActionCloseNoButtonTitle": "Нет",
+  "windowActionCloseTitle": "Вы действительно хотите выйти из Duality VPN? VPN-соединение будет прервано.",
+  "windowActionCloseYesButtonTitle": "Да",
+  "subscriptionErrorInvalidProduct": "Информация о продукте недействительна.",
+  "subscriptionErrorNetwork": "Произошла ошибка сети. Пожалуйста, проверьте соединение.",
+  "@subscriptionErrorNetwork": {
+    "description": "Subscription error messages"
+  },
+  "subscriptionErrorPaymentFailed": "Платеж не прошел. Пожалуйста, попробуйте снова.",
+  "subscriptionErrorProductFetchFailed": "Не удалось получить информацию о продукте.",
+  "subscriptionErrorRestorePurchasesFailed": "Не удалось восстановить предыдущие покупки.",
+  "subscriptionErrorServer": "Произошла ошибка сервера. Пожалуйста, попробуйте позже.",
+  "subscriptionErrorValidationFailed": "Проверка не пройдена. Проверьте введённые данные."
+}

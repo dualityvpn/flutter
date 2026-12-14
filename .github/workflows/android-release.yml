@@ -1,0 +1,426 @@
+name: Android Release (Google Play)
+
+# CI/CD for Duality Android releases to Google Play.
+#
+# Safety model (mirrors the iOS approach: auto to internal, production gated):
+#   * build-and-internal   — builds a signed prod AAB and publishes it to the
+#                            INTERNAL testing track only. Safe to run on demand.
+#   * promote-production    — a SEPARATE, manually-dispatched, environment-gated
+#                            job that PROMOTES an already-tested internal
+#                            versionCode to PRODUCTION with a staged rollout.
+#                            It never builds and never uploads a bundle.
+#
+# The two jobs live in one file but are selected by the `action` dispatch input,
+# so production can NEVER be reached automatically.
+#
+# ── One-time GitHub configuration the repo owner must do ──────────────────────
+#   Secrets of the environment `prod` (Settings ▸ Environments ▸ prod), which
+#   build-and-internal declares, like deploy-google-play.yml and deploy-windows.yml;
+#   its deployment-branch rule admits only the default branch and the release tags:
+#     KEYSTORE_BASE64            base64 of android/app/upload-keystore.jks
+#     KEYSTORE_STORE_PASSWORD    keystore store password
+#     KEYSTORE_KEY_PASSWORD      key password
+#     KEYSTORE_KEY_ALIAS         key alias
+#     PLAY_SERVICE_ACCOUNT_JSON  raw JSON of the Play service account
+#     ENV_PROD_JSON              the whole env/prod.json (build-time values; the
+#                                file is not in the repository, its keys are in
+#                                env/example.json)
+#     GOOGLE_SERVICES_JSON       the whole android/app/google-services.json
+#     ASSETS_REPO_URL            https URL of the private assets repository,
+#                                including a read-only token
+#   Environment (Settings ▸ Environments): create an environment named
+#     `production` and add a REQUIRED REVIEWERS protection rule. The
+#     promote-production job below references it, so promotion pauses for human
+#     approval before anything touches the production track. It needs its own
+#     PLAY_SERVICE_ACCOUNT_JSON and ASSETS_REPO_URL (the only secrets it reads).
+#
+# Where it may run: a manual run of the workflow file on the default branch, or on a release
+# tag `android-v*`. A run started from any other branch stops before any step (the `if:` of
+# each job), so a workflow file on another branch never reaches the signing secrets through
+# this file. The dispatch inputs reach the scripts only through `env:` and are validated first.
+#
+# See docs/ANDROID_RELEASE.md for the full runbook.
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "What to do"
+        required: true
+        default: build-internal
+        type: choice
+        options:
+          - build-internal
+          - promote-production
+      versionName:
+        description: "versionName override (e.g. 1.1.20). Blank = use pubspec."
+        required: false
+        type: string
+      versionCode:
+        description: "versionCode: a number, or 'auto' to use Play max + 1."
+        required: false
+        default: auto
+        type: string
+      track:
+        description: "Track for build-internal (keep 'internal')."
+        required: false
+        default: internal
+        type: choice
+        options:
+          - internal
+          - alpha
+          - beta
+      promoteVersionCode:
+        description: "promote-production: the internal versionCode to promote."
+        required: false
+        type: string
+      rolloutFraction:
+        description: "promote-production: staged rollout fraction (0.0-1.0)."
+        required: false
+        default: "0.1"
+        type: string
+
+permissions:
+  contents: read
+
+# One release at a time, whatever ref it was started from; a second run waits.
+concurrency:
+  group: android-release
+  cancel-in-progress: false
+
+env:
+  FLUTTER_VERSION: "3.35.7"
+  JAVA_VERSION: "17"
+
+jobs:
+  # ───────────────────────────────────────────────────────────────────────────
+  # Build a signed prod AAB and publish to the INTERNAL track. Safe / automatic.
+  # ───────────────────────────────────────────────────────────────────────────
+  build-and-internal:
+    if: >-
+      inputs.action == 'build-internal' && (
+        github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        || startsWith(github.ref, 'refs/tags/android-v'))
+    runs-on: ubuntu-latest
+    # The signing key, the build-time values and the Play account are secrets of this environment
+    # only, so no workflow on another branch can read them (docs/ANDROID_RELEASE.md).
+    environment: prod
+    timeout-minutes: 60
+    steps:
+      # No submodules here: the strings (lib/l10n/*.arb) are committed; the
+      # product constants are generated after the fetch step, which checks out
+      # `config` (a public repository, no token).
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      # The free-text inputs are checked before anything else runs; later steps read them
+      # from the environment, never spliced into a script.
+      - name: Validate inputs
+        env:
+          VERSION_NAME: ${{ inputs.versionName }}
+          VERSION_CODE: ${{ inputs.versionCode }}
+        run: |
+          set -euo pipefail
+          if [ -n "$VERSION_NAME" ] && ! printf '%s' "$VERSION_NAME" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::versionName must be blank or look like 1.2.3."
+            exit 1
+          fi
+          case "$VERSION_CODE" in
+            '' | auto) ;;
+            *[!0-9]*) echo "::error::versionCode must be a number or auto."; exit 1 ;;
+          esac
+
+      # Nothing of the project's configuration is in the repository: the build-time
+      # values, the Firebase project file and the address of the private assets repository
+      # come from the secrets of the `prod` environment (docs/ANDROID_RELEASE.md, "GitHub Actions secrets").
+      - name: Check required secrets
+        env:
+          ENV_PROD_JSON: ${{ secrets.ENV_PROD_JSON }}
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+          ASSETS_REPO_URL: ${{ secrets.ASSETS_REPO_URL }}
+        run: |
+          missing=0
+          for name in ENV_PROD_JSON GOOGLE_SERVICES_JSON ASSETS_REPO_URL; do
+            if [ -z "${!name}" ]; then
+              echo "::error::The secret $name is empty (docs/ANDROID_RELEASE.md, GitHub Actions secrets)."
+              missing=1
+            fi
+          done
+          exit $missing
+
+      # Everything the build takes from outside the repository is listed in downloads.lock:
+      # the geo databases and the tunnel library (public files, checked by SHA-256) and the
+      # artwork and the product catalogue (README, "What a build downloads"). ASSETS_REPO_URL is an https URL of the
+      # private assets repository with a read-only token; the script clones the tag named in
+      # downloads.lock into .assets-cache/ and copies the files in. The Gradle build runs the
+      # same script again and finds everything in place. The URL is never echoed.
+      - name: Fetch what the build downloads
+        env:
+          ASSETS_REPO_URL: ${{ secrets.ASSETS_REPO_URL }}
+        run: sh scripts/fetch.sh --require-real
+
+      # The product constants (lib/generated/product_config.dart) are generated from the
+      # catalogue the step above put in catalog/, by the generator of the `config` submodule
+      # (README, "Strings and product constants"). The config repository is public, so the
+      # submodule is checked out without a token. The Gradle build runs the generator again and
+      # finds the file up to date.
+      - name: Generate the product constants from the catalogue
+        run: |
+          set -euo pipefail
+          GIT_TERMINAL_PROMPT=0 git submodule update --init config
+          bash scripts/generate_l10n.sh --constants --require-real
+
+      # ENV_PROD_JSON holds the whole env/prod.json (keys: env/example.json),
+      # GOOGLE_SERVICES_JSON the whole android/app/google-services.json.
+      - name: Write env/prod.json and google-services.json from secrets
+        env:
+          ENV_PROD_JSON: ${{ secrets.ENV_PROD_JSON }}
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          set -euo pipefail
+          mkdir -p env
+          printf '%s' "$ENV_PROD_JSON" > env/prod.json
+          printf '%s' "$GOOGLE_SERVICES_JSON" > android/app/google-services.json
+          for pair in ENV_PROD_JSON:env/prod.json GOOGLE_SERVICES_JSON:android/app/google-services.json; do
+            if ! python3 -c 'import json, sys; json.load(open(sys.argv[1]))' "${pair#*:}" 2>/dev/null; then
+              echo "::error::The secret ${pair%%:*} is not valid JSON."
+              exit 1
+            fi
+          done
+          # A build with the keys of an older env file would have no backend address.
+          python3 - <<'PY'
+          import json, sys
+          have = set(json.load(open("env/prod.json")))
+          want = set(json.load(open("env/example.json")))
+          if have != want:
+              print("::error::ENV_PROD_JSON does not have the keys of env/example.json. "
+                    f"Missing: {sorted(want - have)}. Unknown: {sorted(have - want)}.")
+              sys.exit(1)
+          # The App Links of AndroidManifest.xml take their hosts and path prefix from these
+          # (android/app/build.gradle.kts); without them the release claims example hosts.
+          values = json.load(open("env/prod.json"))
+          empty = [k for k in ("website_url", "appsflyer_one_link_domain", "appsflyer_one_link_id") if not values[k]]
+          if empty:
+              print(f"::error::ENV_PROD_JSON has empty values for {empty}.")
+              sys.exit(1)
+          PY
+
+      # The runner starts with about 14 GB free; the release build (Gradle caches,
+      # NDK, a 91 MB native library, four ABIs) needs more and died with
+      # "No space left on device". These preinstalled toolchains are not used here.
+      - name: Free disk space
+        run: |
+          df -h / | tail -1
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift \
+            /usr/local/share/boost /opt/hostedtoolcache/CodeQL /usr/local/lib/node_modules
+          sudo docker image prune --all --force >/dev/null 2>&1 || true
+          df -h / | tail -1
+
+      - name: Setup Java 17
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          distribution: "zulu"
+          java-version: ${{ env.JAVA_VERSION }}
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: "stable"
+          cache: true
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3.2.2
+        with:
+          packages: 'platform-tools'  # the default list names 'tools', which no longer exists
+
+      - name: Setup Python (for Play upload)
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.11"
+
+      - name: Install Google Play API client
+        run: pip install "google-api-python-client>=2.0.0" "google-auth>=2.0.0" "google-auth-oauthlib>=1.0.0"
+
+      - name: Restore keystore from secrets
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_STORE_PASSWORD: ${{ secrets.KEYSTORE_STORE_PASSWORD }}
+          KEYSTORE_KEY_PASSWORD: ${{ secrets.KEYSTORE_KEY_PASSWORD }}
+          KEYSTORE_KEY_ALIAS: ${{ secrets.KEYSTORE_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > android/app/upload-keystore.jks
+          {
+            echo "storePassword=$KEYSTORE_STORE_PASSWORD"
+            echo "keyPassword=$KEYSTORE_KEY_PASSWORD"
+            echo "keyAlias=$KEYSTORE_KEY_ALIAS"
+            echo "storeFile=upload-keystore.jks"
+          } > android/key.properties
+
+      - name: Flutter pub get
+        run: flutter pub get
+
+      - name: Generate localizations (intl_utils)
+        run: dart run intl_utils:generate
+
+      - name: Generate code (freezed, json_serializable)
+        run: dart run build_runner build --delete-conflicting-outputs
+
+      - name: Write Play service-account credentials
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          printf '%s' "$PLAY_SERVICE_ACCOUNT_JSON" > "${RUNNER_TEMP}/play-sa.json"
+          echo "GOOGLEPLAY_CREDENTIALS_PATH=${RUNNER_TEMP}/play-sa.json" >> "$GITHUB_ENV"
+
+      # ── versionCode strategy ────────────────────────────────────────────────
+      # Play requires a strictly increasing versionCode. 'auto' reads the current
+      # max across all tracks and uses max+1 so releases never collide.
+      - name: Resolve versionCode
+        id: vc
+        env:
+          VERSION_CODE: ${{ inputs.versionCode }}
+        run: |
+          set -euo pipefail
+          if [ -z "$VERSION_CODE" ] || [ "$VERSION_CODE" = "auto" ]; then
+            python3 .github/scripts/play_publish.py read
+            # play_publish.py wrote MAX / NEXT to $GITHUB_OUTPUT of THIS step.
+          else
+            echo "MAX=manual" >> "$GITHUB_OUTPUT"
+            echo "NEXT=$VERSION_CODE" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build signed prod AAB
+        env:
+          BUILD_NUMBER: ${{ steps.vc.outputs.NEXT }}
+          VERSION_NAME: ${{ inputs.versionName }}
+        run: |
+          set -euo pipefail
+          set -- --build-number="$BUILD_NUMBER"
+          if [ -n "$VERSION_NAME" ]; then
+            set -- "$@" --build-name="$VERSION_NAME"
+          fi
+          echo "Building AAB with $*"
+          flutter build appbundle \
+            --flavor prod \
+            --dart-define-from-file env/prod.json \
+            --release \
+            "$@"
+
+      # The signed bundle is not uploaded as a workflow artifact: the artifacts of a public
+      # repository can be downloaded by anyone, and the copy that counts is the one in Play,
+      # which promote-production promotes by its versionCode.
+      - name: Publish AAB to internal track
+        env:
+          TRACK: ${{ inputs.track }}
+        run: |
+          python3 .github/scripts/play_publish.py upload \
+            --aab build/app/outputs/bundle/prodRelease/app-prod-release.aab \
+            --track "$TRACK" \
+            --status completed
+
+      - name: Summary
+        env:
+          VERSION_CODE: ${{ steps.vc.outputs.NEXT }}
+          TRACK: ${{ inputs.track }}
+        run: |
+          {
+            echo "### Android internal release"
+            echo ""
+            echo "- versionCode: \`$VERSION_CODE\`"
+            echo "- track: \`$TRACK\`"
+            echo ""
+            echo "Test on the internal track, then run this workflow again with"
+            echo "**action = promote-production** and this versionCode to promote"
+            echo "to production (staged rollout, requires reviewer approval)."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # ───────────────────────────────────────────────────────────────────────────
+  # GATED production promotion. Manual-only, environment-protected, no build.
+  # Promotes an EXISTING (already internally-tested) versionCode to production
+  # with a staged rollout. NEVER builds, NEVER uploads a bundle.
+  #
+  # The `environment: production` line makes GitHub pause this job for the
+  # required-reviewers rule the owner configured on that environment. Do NOT
+  # remove it — it is the human gate in front of production.
+  # ───────────────────────────────────────────────────────────────────────────
+  promote-production:
+    if: >-
+      inputs.action == 'promote-production' && (
+        github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        || startsWith(github.ref, 'refs/tags/android-v'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Validate inputs
+        env:
+          PROMOTE_VERSION_CODE: ${{ inputs.promoteVersionCode }}
+          ROLLOUT_FRACTION: ${{ inputs.rolloutFraction }}
+        run: |
+          set -euo pipefail
+          case "$PROMOTE_VERSION_CODE" in
+            '') echo "::error::promoteVersionCode is required for promote-production."; exit 1 ;;
+            *[!0-9]*) echo "::error::promoteVersionCode must be a number."; exit 1 ;;
+          esac
+          if ! printf '%s' "$ROLLOUT_FRACTION" | grep -Eq '^(0(\.[0-9]+)?|1(\.0+)?)$'; then
+            echo "::error::rolloutFraction must be a number from 0 to 1, such as 0.1."
+            exit 1
+          fi
+
+      - name: Setup Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.11"
+
+      # play_publish.py takes the application id from android/identity.properties, which comes
+      # from the private assets like the build's other files (README, "What a build downloads").
+      - name: Fetch the application id from the private assets
+        env:
+          ASSETS_REPO_URL: ${{ secrets.ASSETS_REPO_URL }}
+          FETCH_ONLY: assets
+        run: sh scripts/fetch.sh --require-real
+
+      - name: Install Google Play API client
+        run: pip install "google-api-python-client>=2.0.0" "google-auth>=2.0.0" "google-auth-oauthlib>=1.0.0"
+
+      - name: Write Play service-account credentials
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          printf '%s' "$PLAY_SERVICE_ACCOUNT_JSON" > "${RUNNER_TEMP}/play-sa.json"
+          echo "GOOGLEPLAY_CREDENTIALS_PATH=${RUNNER_TEMP}/play-sa.json" >> "$GITHUB_ENV"
+
+      - name: Promote existing versionCode to production (staged rollout)
+        env:
+          PROMOTE_VERSION_CODE: ${{ inputs.promoteVersionCode }}
+          ROLLOUT_FRACTION: ${{ inputs.rolloutFraction }}
+        run: |
+          python3 .github/scripts/play_publish.py promote \
+            --version-code "$PROMOTE_VERSION_CODE" \
+            --from-track internal \
+            --track production \
+            --allow-production \
+            --rollout "$ROLLOUT_FRACTION"
+
+      - name: Summary
+        env:
+          PROMOTE_VERSION_CODE: ${{ inputs.promoteVersionCode }}
+          ROLLOUT_FRACTION: ${{ inputs.rolloutFraction }}
+        run: |
+          {
+            echo "### Android production promotion"
+            echo ""
+            echo "- versionCode: \`$PROMOTE_VERSION_CODE\`"
+            echo "- rollout: \`$ROLLOUT_FRACTION\`"
+            echo ""
+            echo "Increase the rollout fraction in Play Console as confidence grows."
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,463 @@
+{
+  "@@locale": "vi",
+  "accountChangePassword": "Đổi mật khẩu",
+  "accountDeleteAlertDescription": "Bạn có chắc chắn muốn xóa tài khoản?",
+  "accountDeleteAlertTitle": "Xóa tài khoản",
+  "accountDeleteAccount": "Xóa tài khoản",
+  "accountLogoutAlertButtonsLogout": "Đăng xuất",
+  "accountLogoutAlertTitle": "Đăng xuất?",
+  "accountNotVerified": "Tài khoản chưa được xác minh",
+  "accountRestoreAlertTitle": "Đã khôi phục giao dịch mua",
+  "accountRestorePurchases": "Khôi phục giao dịch mua",
+  "accountSubscriptionButtonPremium": "Dùng thử Premium",
+  "accountSubscriptionDescriptionNextReset": "Lần đặt lại tiếp theo",
+  "accountSubscriptionDescriptionPackage": "Gói",
+  "accountSubscriptionDescriptionRemaining": "Còn lại",
+  "accountSubscriptionDescriptionRenewalDate": "Ngày gia hạn",
+  "accountSubscriptionDescriptionStatus": "Trạng thái",
+  "accountSubscriptionDescriptionSubscriptionPlan": "Gói đăng ký",
+  "accountSubscriptionSubscriptionTypeBasic": "Basic",
+  "accountSubscriptionSubscriptionTypeFree": "Miễn phí",
+  "accountTitle": "Tài khoản của tôi",
+  "accountYourCurrentPassword": "Mật khẩu hiện tại",
+  "accountYourNewEmail": "E-mail mới của bạn",
+  "biometricButtonTitleLogout": "Đăng xuất hoàn toàn",
+  "changeEmailAlertEmailHadChangedTitle": "Địa chỉ e-mail đã được đổi thành công",
+  "changeEmailTitle": "Đổi e-mail",
+  "changeLanguageArabic": "Tiếng Ả Rập",
+  "changeLanguageArmenian": "Tiếng Armenia",
+  "changeLanguageEnglish": "Tiếng Anh",
+  "changeLanguageFrench": "Tiếng Pháp",
+  "changeLanguageGerman": "Tiếng Đức",
+  "changeLanguageGreek": "Tiếng Hy Lạp",
+  "changeLanguageHindi": "Tiếng Hindi",
+  "changeLanguageIndonesian": "Tiếng Indonesia",
+  "changeLanguageItalian": "Tiếng Ý",
+  "changeLanguageJapanese": "Tiếng Nhật",
+  "changeLanguageKazakh": "Tiếng Kazakh",
+  "changeLanguageKyrgyz": "Tiếng Kyrgyz",
+  "changeLanguagePolish": "Tiếng Ba Lan",
+  "changeLanguagePortuguese": "Tiếng Bồ Đào Nha",
+  "changeLanguageRestartRequiredMessage": "Để chuyển sang %@, ứng dụng cần khởi động lại. Khởi động lại ngay?",
+  "changeLanguageRestartRequiredRestartNow": "Khởi động lại ngay",
+  "changeLanguageRestartRequiredTitle": "Cần khởi động lại",
+  "changeLanguageRomanian": "Tiếng Romania",
+  "changeLanguageRussian": "Tiếng Nga",
+  "changeLanguageSpanish": "Tiếng Tây Ban Nha",
+  "changeLanguageTitle": "Ngôn ngữ",
+  "changeLanguageTurkish": "Tiếng Thổ Nhĩ Kỳ",
+  "changeLanguageUkrainian": "Tiếng Ukraine",
+  "changeLanguageUzbek": "Tiếng Uzbek",
+  "changeLanguageVietnamese": "Tiếng Việt",
+  "changePasswordAlertPasswordHadChangedTitle": "Mật khẩu đã được đổi thành công",
+  "changePasswordNewPassword": "Mật khẩu mới",
+  "changePasswordRepeatPassword": "Nhập lại mật khẩu mới",
+  "changePasswordTitle": "Đổi mật khẩu",
+  "clientVersionAlertTitle": "Phiên bản ứng dụng của bạn đã cũ.\nVui lòng cập nhật.",
+  "codeDescription": "Mã voucher, mã giới thiệu của bạn bè hoặc mã khuyến mãi: nhập đúng như bạn nhận được.",
+  "codeErrorActiveSubscription": "Bạn đang có gói đăng ký còn hiệu lực. Hãy giữ mã này: bạn có thể đổi khi gói hiện tại kết thúc.",
+  "codeErrorAlreadyRedeemed": "Mã này đã được sử dụng.",
+  "codeErrorAlreadyUsed": "Tài khoản của bạn đã nhận ưu đãi này rồi.",
+  "codeErrorExpired": "Mã này đã hết hạn hoặc đã hết lượt sử dụng.",
+  "codeErrorNotFound": "Không tìm thấy mã này. Hãy kiểm tra lại và thử lần nữa.",
+  "codeErrorOwnCode": "Đây là mã giới thiệu của chính bạn. Hãy chia sẻ mã này với bạn bè.",
+  "codeErrorTooManyAttempts": "Bạn đã thử quá nhiều lần. Hãy thử lại sau.",
+  "codeErrorUnavailable": "Hiện chưa thể đổi mã này. Mã vẫn còn hiệu lực: hãy liên hệ bộ phận hỗ trợ để được giúp đỡ.",
+  "codeErrorUnlimitedTraffic": "Gói của bạn đã có lưu lượng không giới hạn nên mã này không bổ sung thêm gì.",
+  "codePlaceholder": "Mã của bạn",
+  "codeRedeem": "Đổi mã",
+  "codeReferralApplied": "Đã áp dụng mã. Lưu lượng thưởng đã được cộng vào tài khoản của bạn.",
+  "codeTitle": "Nhập mã",
+  "codeVoucherRedeemed": "Đã đổi mã: {plan} đến {date}.",
+  "@codeVoucherRedeemed": {
+    "description": "Answer to a redeemed voucher key. %1$@ = the plan's name (Common.Premium or Account.Subscription.SubscriptionType.Basic), %2$@ = the access_until date, formatted by the app.",
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "commonApple": "Apple",
+  "commonCancel": "Hủy",
+  "commonConnected": "Đã kết nối",
+  "commonContinue": "Tiếp tục",
+  "commonDecline": "Từ chối",
+  "commonDelete": "Xóa",
+  "commonDisconnected": "Đã ngắt kết nối",
+  "commonDone": "Xong",
+  "commonEmail": "E-mail",
+  "commonGB": "GB",
+  "commonGoogle": "Google",
+  "commonMB": "MB",
+  "commonPremium": "Premium",
+  "commonRetry": "Thử lại",
+  "commonUpdate": "Cập nhật",
+  "customRoutingFirstStepDescription": "Chúng tôi khuyến nghị điền các trường theo từng bước khi tạo quy tắc — bắt đầu với tên và máy chủ chính, sau đó tiếp tục theo thứ tự",
+  "customRoutingFirstStepTitle": "Từng bước",
+  "customRoutingAddAnotherButtonTitle": "Thêm mục khác",
+  "customRoutingAllcountry": "Tất cả quốc gia",
+  "customRoutingBypassDescription": "Chọn các quốc gia không cần định tuyến qua VPN",
+  "customRoutingBypassTitle": "Bỏ qua",
+  "customRoutingCreateButtonTitle": "Tạo",
+  "customRoutingDirectionDescription": "Với tính năng «Hướng», bạn có thể chọn các quốc gia và máy chủ cụ thể để định tuyến",
+  "customRoutingDirectionTitle": "Hướng",
+  "customRoutingDirectionToastDescription": "Tạo quy tắc địa lý của riêng bạn: chọn quốc gia và máy chủ mà lưu lượng của quốc gia đó sẽ đi qua",
+  "customRoutingExclusionToastDescription": "Với tính năng «Bỏ qua», bạn có thể chọn các quốc gia có lưu lượng không đi qua VPN mà kết nối trực tiếp",
+  "customRoutingMainServerDescription": "Chọn máy chủ mặc định",
+  "customRoutingMainServerExcludeAllTitle": "Loại trừ tất cả",
+  "customRoutingMainServerTitle": "Máy chủ chính",
+  "customRoutingMainServerToastDescription": "Lựa chọn máy chủ mặc định xác định kết nối chính cho việc truyền dữ liệu.",
+  "customRoutingNamePlaceholder": "Nhập tên quy tắc",
+  "customRoutingNameTitle": "Tên",
+  "customRoutingRule": "Quy tắc",
+  "customRoutingSaveButtonTitle": "Lưu thay đổi",
+  "customRoutingSelectedCountry": "Chọn quốc gia",
+  "customRoutingSelectedServer": "Chọn máy chủ",
+  "customRoutingSettingsButton": "Cài đặt",
+  "customRoutingTitle": "Tạo quy tắc",
+  "dashboardButtonTitleChange": "Đổi",
+  "dashboardButtonTitleConnect": "Kết nối",
+  "dashboardButtonTitleConnecting": "Đang kết nối",
+  "dashboardButtonTitleDisconnect": "Ngắt kết nối",
+  "dashboardButtonTitleDisconnecting": "Đang ngắt kết nối",
+  "dashboardButtonTitleSettings": "Cài đặt cho quy tắc hiện tại",
+  "dashboardButtonTitleTryItNow": "Dùng thử ngay",
+  "dashboardConnectedInformationMBS": "Mb/s",
+  "dashboardConnectedInformationMs": "ms",
+  "dashboardConnectedInformationPing": "Ping",
+  "dashboardConnectedInformationPingMs": "{ping} ms",
+  "@dashboardConnectedInformationPingMs": {
+    "description": "Native ICU string; the app fills the placeholders at runtime.",
+    "placeholders": {
+      "ping": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardConnectedInformationSpeed": "Tốc độ",
+  "dashboardConnectedInformationSpeedKbps": "{speed} Kb/s",
+  "@dashboardConnectedInformationSpeedKbps": {
+    "description": "Native ICU string; the app fills the placeholders at runtime.",
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardLimitExhaustedButtonTitle": "Nâng cấp ngay",
+  "dashboardLimitExhaustedDescription": "Bạn đã dùng hết lưu lượng miễn phí. Lưu lượng sẽ được làm mới ở lần đặt lại tiếp theo, hoặc nâng cấp Premium để không có hạn mức lưu lượng.",
+  "dashboardLimitExhaustedTitle": "Đã hết hạn mức lưu lượng",
+  "dashboardTrafficAvailable": "Khả dụng",
+  "dashboardTrafficNextReset": "Đặt lại sau",
+  "dashboardTrafficNextResetDays": "Ngày",
+  "dashboardTrafficNextResetToday": "Đặt lại hôm nay",
+  "dashboardTrafficNextResetInDays": "Đặt lại sau {count} {count, plural, other {ngày}}",
+  "@dashboardTrafficNextResetInDays": {
+    "description": "Native ICU string; the app fills the placeholders at runtime.",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "dashboardTrafficNextResetInHours": "Đặt lại sau {count} {count, plural, other {giờ}}",
+  "@dashboardTrafficNextResetInHours": {
+    "description": "Native ICU string; the app fills the placeholders at runtime.",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "dashboardTrafficUsed": "Đã dùng",
+  "dashboardWelcomeTitle": "Chào mừng bạn đến với Duality VPN",
+  "debugAppVersion": "Phiên bản ứng dụng",
+  "debugBuildNumber": "Số bản dựng",
+  "errorsEmptySecureStorage": "Không tìm thấy đối tượng trong bộ nhớ bảo mật",
+  "errorsEmptyServerList": "Không tìm thấy máy chủ khả dụng",
+  "errorsNoVpnPrivacyPolicy": "Không có chính sách quyền riêng tư VPN",
+  "errorsTrafficNotAvailable": "Lưu lượng VPN không khả dụng",
+  "fieldsEmailTitle": "E-mail của bạn",
+  "fieldsPasswordTitle": "Mật khẩu của bạn",
+  "fieldsPasswordConfirmTitle": "Nhập lại mật khẩu",
+  "fieldsErrorsEmailIsEmpty": "Vui lòng nhập địa chỉ e-mail",
+  "fieldsErrorsEmailRegexFailed": "Vui lòng nhập e-mail hợp lệ",
+  "fieldsErrorsPasswordIsEmpty": "Vui lòng nhập mật khẩu",
+  "fieldsErrorsPasswordPasswordsDontMatch": "Mật khẩu không khớp",
+  "fieldsErrorsPasswordTooLong": "Mật khẩu quá dài",
+  "fieldsErrorsPasswordTooLowPrivacy": "Mật khẩu phải có ít nhất 8 ký tự",
+  "menuExit": "Thoát",
+  "navigationBack": "Quay lại",
+  "networkCustomRoutingDescription": "Chọn lưu lượng nào đi qua VPN",
+  "networkCustomRoutingTitle": "Định tuyến tùy chỉnh",
+  "networkRoutingDescription": "Khi bật, lưu lượng đến các trang web và dịch vụ trong quốc gia hiện tại của bạn sẽ không đi qua VPN. Dịch vụ trong nước mở nhanh hơn, còn lưu lượng đến các quốc gia khác vẫn đi qua VPN.",
+  "networkRoutingTitle": "Không dùng VPN cho lưu lượng trong quốc gia hiện tại",
+  "networkTitle": "Mạng",
+  "networkErrorTitle": "Lỗi kết nối",
+  "networkErrorInvalidResponse": "Phản hồi máy chủ không hợp lệ",
+  "networkErrorNoInternet": "Không có kết nối internet.",
+  "networkErrorSslError": "Lỗi kết nối máy chủ, vui lòng ngắt VPN",
+  "networkErrorTimeout": "Yêu cầu mất quá nhiều thời gian. Vui lòng kiểm tra kết nối internet và thử lại",
+  "networkErrorUnauthorized": "Chỉ người dùng đã đăng nhập mới dùng được tính năng này",
+  "networkErrorUnknown": "Đã có lỗi xảy ra",
+  "notificationMessageServerNoSelected": "Vui lòng chọn máy chủ",
+  "notificationRecommendationTitle": "Chúng tôi đặc biệt khuyên bạn bật thông báo vì:",
+  "notificationSwitchDescription": "Nhận thông báo kịp thời về mức sử dụng lưu lượng, trạng thái kết nối và cảnh báo bảo mật quan trọng.",
+  "notificationSwitchTitle": "Luôn nắm rõ trạng thái\nlưu lượng của bạn",
+  "notificationTitle": "Duality VPN",
+  "paywallCTASubscribe": "Đăng ký",
+  "paywallCTATrial": "Dùng thử miễn phí",
+  "paywallFeature1": "Máy chủ trên toàn thế giới",
+  "paywallFeature2": "Không có hạn mức lưu lượng",
+  "paywallFeature3": "Lên đến {premiumDevices} thiết bị",
+  "@paywallFeature3": {
+    "description": "%1$@ = maxDevices from plans.premium (marketing metadata, not backend-enforced).",
+    "placeholders": {
+      "premiumDevices": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallFeature4": "Định tuyến thông minh theo quốc gia",
+  "paywallOnboardingTitle": "Nâng cấp lên Duality Premium",
+  "paywallPlanMonthly": "Hàng tháng",
+  "paywallPlanPerMonth": "mỗi tháng",
+  "paywallPlanPerYear": "mỗi năm",
+  "paywallPlanSave": "Tiết kiệm {percent}",
+  "@paywallPlanSave": {
+    "description": "Badge on the yearly plan. %1$@ = the saving against twelve monthly payments, formatted by the app (e.g. 45%).",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallPlanYearly": "Hàng năm",
+  "paywallPrivacy": "Chính sách quyền riêng tư",
+  "paywallRenewal": "Tự động gia hạn. Hủy bất cứ lúc nào trong Cài đặt.",
+  "paywallRestore": "Khôi phục giao dịch mua",
+  "paywallSubtitle": "Chọn gói. Hủy bất cứ lúc nào.",
+  "paywallTerms": "Điều khoản dịch vụ",
+  "paywallTrafficOutTitle": "Bạn đã dùng hết lưu lượng miễn phí",
+  "paywallTrialLine": "Miễn phí {duration}, sau đó {price} {period}",
+  "@paywallTrialLine": {
+    "description": "%1$@ = trial length from the store offer (e.g. 7 days), %2$@ = billed price of the product, %3$@ = Paywall.Plan.PerYear or Paywall.Plan.PerMonth. Empty when the product has no trial in this store.",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallBuilderCTATrial": "Dùng thử miễn phí {days} ngày",
+  "@paywallBuilderCTATrial": {
+    "description": "Purchase button of the Adapty paywall when the selected plan has a free trial. %1$@ = trial length in days, from products.json (the paywall's plans share one length). The wording holds for 5 to 20 days in every locale.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "policyAcceptanceButtonAccept": "Chấp nhận",
+  "policyAcceptanceErrorDescription": "Bạn cần chấp nhận tất cả chính sách để tiếp tục sử dụng dịch vụ.",
+  "policyAcceptanceErrorTitle": "Chính sách chưa được chấp nhận",
+  "policyAcceptanceSuccessSubtitle": "Cảm ơn bạn đã chấp nhận các chính sách của chúng tôi. Bạn có thể tiếp tục sử dụng dịch vụ.",
+  "policyAcceptanceSuccessTitle": "Đã chấp nhận tất cả chính sách",
+  "policyAcceptanceVpnTitle": "Chấp nhận chính sách quyền riêng tư VPN",
+  "recoverAccountPrompt": "Nhập địa chỉ e-mail và chúng tôi sẽ gửi bạn liên kết để đặt lại mật khẩu",
+  "recoverAccountResendButton": "Gửi lại e-mail",
+  "recoverAccountResendPrompt": "Không nhận được e-mail?",
+  "recoverAccountSuccessTitle": "Chúng tôi sẽ gửi cho bạn liên kết để đổi mật khẩu.",
+  "recoverAccountTitleButton": "Đặt lại mật khẩu",
+  "recoverAccountWelcome": "Đặt lại mật khẩu",
+  "referralFreeGB": "{amount} GB miễn phí",
+  "@referralFreeGB": {
+    "description": "%1$@ = referral reward GB from plans.referral.rewardGb (15).",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "referralFreeTitle": "Giới thiệu ứng dụng và nhận",
+  "referralInvitedTitle": "Bạn đã mời",
+  "referralQRDescription": "Quét để giới thiệu bạn bè",
+  "referralQRGenerationFailed": "Không tạo được mã QR",
+  "referralQRLinkCopied": "Đã sao chép liên kết",
+  "referralQRReferralLink": "Liên kết giới thiệu của bạn",
+  "referralQRShare": "Chia sẻ",
+  "referralQRTitle": "Chia sẻ mã QR",
+  "referralQRUnavailable": "Mã QR không khả dụng",
+  "referralShareInvitationTitle": "Lời mời dùng Duality VPN",
+  "referralShareShareLink": "Chia sẻ liên kết",
+  "referralShareShareQR": "Chia sẻ QR",
+  "referralShareSubject": "Dùng thử Duality VPN",
+  "referralShareTitle": "Liên kết để chia sẻ",
+  "referralSubtitle": "Chia sẻ Duality VPN với bạn bè. Khi họ đăng ký, cả hai đều nhận được lưu lượng miễn phí.",
+  "referralTitle": "Giới thiệu bạn bè",
+  "routerComputer": "Router được thiết lập từ máy tính. Hãy gửi liên kết cho chính bạn và mở trên máy tính.",
+  "routerDescription": "Thiết lập VPN trên router một lần, mọi thiết bị trong nhà sẽ đi qua VPN, kể cả TV và máy chơi game.",
+  "routerOpenGuide": "Mở hướng dẫn",
+  "routerSendLink": "Gửi liên kết cho tôi",
+  "routerSupported": "Hiện tại hỗ trợ router chạy OpenWrt.",
+  "routerTitle": "Thiết lập router",
+  "routingCustomRoutingTailorVPNGiftDescription": "Nếu bạn bật thông báo ngay bây giờ",
+  "routingCustomRoutingTailorVPNGiftTitle": "Tặng {amount} GB",
+  "@routingCustomRoutingTailorVPNGiftTitle": {
+    "description": "%1$@ = free welcome gift GB from plans.free.welcomeGb (1).",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "routingCustomRoutingTailorVPNInstantlyDescription": "Nếu VPN đột ngột ngắt, bạn sẽ nhận được thông báo ngay",
+  "routingCustomRoutingTailorVPNInstantlyTitle": "Biết ngay khi có sự cố",
+  "routingCustomRoutingTailorVPNMonitorTrafficDescription": "Bạn luôn biết còn bao nhiêu lưu lượng",
+  "routingCustomRoutingTailorVPNMonitorTrafficTitle": "Theo dõi lưu lượng",
+  "routingCustomRoutingTailorVPNUpdatesDescription": "Không bỏ lỡ bản vá bảo mật hay tính năng mới nào",
+  "routingCustomRoutingTailorVPNUpdatesTitle": "Nhận cập nhật quan trọng",
+  "routingCustomRoutingCreateNewRule": "Tạo mới",
+  "routingCustomRoutingYourRulesBypass": "Bỏ qua:",
+  "routingCustomRoutingYourRulesDirection": "Hướng:",
+  "routingCustomRoutingYourRulesMainServer": "Máy chủ chính:",
+  "routingEmptyList": "Danh sách trống",
+  "routingEmptyStateFeature1Description": "Bỏ qua VPN cho các quốc gia cụ thể để truy cập trực tiếp nội dung địa phương",
+  "routingEmptyStateFeature1Title": "Loại trừ quốc gia",
+  "routingEmptyStateFeature2Description": "Định tuyến quốc gia cụ thể qua máy chủ đã chọn để truy cập tối ưu",
+  "routingEmptyStateFeature2Title": "Định hướng lưu lượng",
+  "routingEmptyStateFeature3Description": "Tạo cấu hình định tuyến tùy chỉnh không giới hạn cho các nhu cầu khác nhau",
+  "routingEmptyStateFeature3Title": "Nhiều quy tắc",
+  "routingEmptyStateFeature4Description": "Quản lý cách lưu lượng VPN được định tuyến cho từng đích đến",
+  "routingEmptyStateFeature4Title": "Toàn quyền kiểm soát",
+  "routingUnnamedRule": "Quy tắc chưa đặt tên",
+  "routingRoutingTitle": "Định tuyến",
+  "routingOnboardingButtonTitle": "Tạo quy tắc mới",
+  "routingOnboardingDirectTrafficDescription": "Đưa các tài nguyên trực tuyến yêu thích lại gần hơn bằng cách định tuyến qua quốc gia của bạn",
+  "routingOnboardingExcludeCountriesDescription": "Lưu lượng nội địa từ các quốc gia đã chọn sẽ không đi qua đường hầm VPN",
+  "routingOnboardingExcludeEverythingDescription": "Tùy chỉnh hướng nào sẽ dùng VPN",
+  "routingOnboardingExcludeEverythingTitle": "Loại trừ mọi thứ",
+  "selectedServerUpgradeButtonTitle": "Nâng cấp lên Premium",
+  "settingsAboutSection": "Giới thiệu",
+  "settingsKillSwitchDescription": "Chặn mọi lưu lượng ngoài VPN khi VPN đang bật, kể cả khi kết nối bị ngắt. Các thiết bị trong mạng cục bộ của bạn vẫn truy cập được.",
+  "settingsKillSwitchSystemDescription": "Android chỉ chặn lưu lượng ngoài VPN khi bạn bật \"VPN luôn bật\" và \"Chặn các kết nối không có VPN\" cho Duality VPN trong cài đặt VPN của hệ thống.",
+  "settingsKillSwitchTitle": "Kill switch",
+  "settingsNew": "Mới",
+  "settingsNotifications": "Thông báo",
+  "settingsPrivacyPolicy": "Chính sách quyền riêng tư",
+  "settingsProfileSection": "Cài đặt hồ sơ",
+  "settingsRateUs": "Đánh giá ứng dụng",
+  "settingsSelectServer": "Chọn máy chủ",
+  "settingsSubscriptions": "Gói đăng ký",
+  "settingsTermsOfService": "Điều khoản dịch vụ",
+  "settingsTitle": "Cài đặt",
+  "sigInContinue": "Tiếp tục với",
+  "sigInOr": "Hoặc",
+  "signInForgotPassword": "Quên mật khẩu?",
+  "signInNoAccountPrompt": "Chưa có tài khoản?",
+  "signInNoAccountSignUp": "Đăng ký",
+  "signInTitleButton": "Đăng nhập",
+  "signInWelcome": "Chào mừng trở lại",
+  "signInWelcomeSubtitle": "Hãy đăng nhập vào Duality VPN",
+  "signUpAccountPrompt": "Đã có tài khoản?",
+  "signUpAccountSignIn": "Đăng nhập",
+  "signUpRegistrationBandwidth": "Tôi đồng ý với {arg1}: dữ liệu băng thông được thu thập để cải thiện dịch vụ và mạng.",
+  "@signUpRegistrationBandwidth": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "signUpRegistrationBandwidthPolicy": "Chính sách thu thập băng thông",
+  "signUpRegistrationPrivacy": "Tôi đồng ý với {arg1}.",
+  "@signUpRegistrationPrivacy": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "signUpRegistrationPrivacyPolicy": "Chính sách quyền riêng tư",
+  "signUpRegistrationToC": "Tôi đồng ý với {arg1}: tôi sẽ không vi phạm pháp luật của quốc gia nơi tôi sử dụng dịch vụ và sẽ thanh toán cho dịch vụ.",
+  "@signUpRegistrationToC": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "signUpRegistrationWelcome": "Đăng ký",
+  "signUpSubtitle": "Tạo tài khoản để sử dụng Duality VPN.",
+  "signUpTitleButton": "Đăng ký",
+  "signUpWelcome": "Chào mừng",
+  "signUpWithApple": "Đăng ký bằng Apple",
+  "signUpWithEmail": "Đăng ký bằng e-mail",
+  "signUpWithGoogle": "Đăng ký bằng Google",
+  "subscriptionsBasicDescription": "Máy chủ trên toàn thế giới",
+  "subscriptionsBasicDescription2": "Tốc độ không giới hạn",
+  "subscriptionsBasicDescription3": "Giới hạn số người dùng trên mỗi máy chủ",
+  "subscriptionsFeatureNoLogs": "Không lưu nhật ký",
+  "subscriptionsFeatureUpTo": "Lên đến {count} thiết bị",
+  "@subscriptionsFeatureUpTo": {
+    "description": "%1$@ = maxDevices from plans (marketing metadata, not backend-enforced).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "subscriptionsFreeActiveUntil": "Hoạt động đến:",
+  "subscriptionsFreeLifetimeSubscription": "Gói trọn đời:",
+  "subscriptionsFreeRenewalDate": "Ngày gia hạn:",
+  "subscriptionsMonthlyLabel": "mỗi tháng",
+  "subscriptionsPackageUnlimited": "Không giới hạn",
+  "@subscriptionsPackageUnlimited": {
+    "description": "Basic monthly data grant. Paid tiers are unlimited (plans.basic bandwidthModel=unlimited)."
+  },
+  "subscriptionsPremiumDescription": "Tất cả tính năng của gói Basic",
+  "subscriptionsPremiumDescription3": "Định tuyến GeoIP",
+  "subscriptionsPurchasePending": "Giao dịch mua của bạn đang được xử lý. Gói sẽ được kích hoạt ngay khi thanh toán được xác nhận.",
+  "subscriptionsRenewalTerms": "{price} {period}, tự động gia hạn. Hủy bất cứ lúc nào trong Cài đặt.",
+  "@subscriptionsRenewalTerms": {
+    "description": "%1$@ = billed price of the selected subscription, %2$@ = Subscriptions.Monthly.label or Subscriptions.Yearly.label.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "subscriptionsSegmentMonthly": "Hàng tháng",
+  "subscriptionsSegmentYearly": "Hàng năm",
+  "subscriptionsSubscriptionsTitle": "Gói đăng ký",
+  "subscriptionsYearlyLabel": "mỗi năm",
+  "subscriptionsButtonTitle": "Mua",
+  "subscriptionsTitle": "Gói",
+  "vpnErrorConfigurationVerificationFailed": "Hiện không thể cung cấp dịch vụ do lỗi nội bộ.",
+  "vpnErrorExplicitlyCancelled": "Thao tác đã bị hủy.",
+  "vpnErrorFileWritingDenied": "Quyền ghi tệp bị từ chối.",
+  "windowActionCloseNoButtonTitle": "Không",
+  "windowActionCloseTitle": "Bạn có chắc muốn thoát Duality VPN? Kết nối VPN sẽ bị ngắt.",
+  "windowActionCloseYesButtonTitle": "Có",
+  "subscriptionErrorInvalidProduct": "Thông tin sản phẩm không hợp lệ.",
+  "subscriptionErrorNetwork": "Đã xảy ra lỗi mạng. Vui lòng kiểm tra kết nối.",
+  "@subscriptionErrorNetwork": {
+    "description": "Subscription error messages"
+  },
+  "subscriptionErrorPaymentFailed": "Thanh toán thất bại. Vui lòng thử lại.",
+  "subscriptionErrorProductFetchFailed": "Không thể lấy thông tin sản phẩm.",
+  "subscriptionErrorRestorePurchasesFailed": "Không thể khôi phục các giao dịch mua trước đó.",
+  "subscriptionErrorServer": "Đã xảy ra lỗi máy chủ. Vui lòng thử lại sau.",
+  "subscriptionErrorValidationFailed": "Xác thực thất bại. Vui lòng kiểm tra thông tin."
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and below. AppsFlyer and Adapty each ship their own rules and only one
+     file can be named in the manifest, so this is the union of both. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="appsflyer-data"/>
+    <exclude domain="sharedpref" path="appsflyer-purchase-data"/>
+    <exclude domain="database" path="afpurchases.db"/>
+    <exclude domain="sharedpref" path="AdaptySDKPrefs.xml"/>
+</full-backup-content>

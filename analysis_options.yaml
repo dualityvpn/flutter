@@ -1,0 +1,19 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  # What intl_utils writes, one file per language; lib/generated/product_config.dart is still analysed.
+  exclude:
+    - lib/generated/intl/**
+    - lib/generated/l10n.dart
+  errors:
+    library_private_types_in_public_api: ignore
+
+linter:
+  rules:
+    prefer_const_declarations: true
+    always_use_package_imports: true
+    prefer_const_constructors_in_immutables: true
+    prefer_const_constructors: true
+
+formatter:
+  trailing_commas: preserve

@@ -1,0 +1,463 @@
+{
+  "@@locale": "ar",
+  "accountChangePassword": "تغيير كلمة المرور",
+  "accountDeleteAlertDescription": "هل تريد حقاً حذف حسابك؟",
+  "accountDeleteAlertTitle": "حذف الحساب",
+  "accountDeleteAccount": "حذف الحساب",
+  "accountLogoutAlertButtonsLogout": "تسجيل الخروج",
+  "accountLogoutAlertTitle": "هل تريد تسجيل الخروج؟",
+  "accountNotVerified": "لم يتم التحقق من الحساب",
+  "accountRestoreAlertTitle": "تمت استعادة المشتريات بنجاح",
+  "accountRestorePurchases": "استعادة المشتريات",
+  "accountSubscriptionButtonPremium": "جرّب Premium",
+  "accountSubscriptionDescriptionNextReset": "إعادة التعيين التالية",
+  "accountSubscriptionDescriptionPackage": "الباقة",
+  "accountSubscriptionDescriptionRemaining": "المتبقي",
+  "accountSubscriptionDescriptionRenewalDate": "تاريخ التجديد",
+  "accountSubscriptionDescriptionStatus": "الحالة",
+  "accountSubscriptionDescriptionSubscriptionPlan": "خطة الاشتراك",
+  "accountSubscriptionSubscriptionTypeBasic": "أساسي",
+  "accountSubscriptionSubscriptionTypeFree": "مجاني",
+  "accountTitle": "حسابي",
+  "accountYourCurrentPassword": "كلمة المرور الحالية",
+  "accountYourNewEmail": "بريدك الإلكتروني الجديد",
+  "biometricButtonTitleLogout": "تسجيل الخروج تماماً",
+  "changeEmailAlertEmailHadChangedTitle": "تم تغيير عنوان بريدك الإلكتروني بنجاح",
+  "changeEmailTitle": "تغيير البريد الإلكتروني",
+  "changeLanguageArabic": "العربية",
+  "changeLanguageArmenian": "الأرمنية",
+  "changeLanguageEnglish": "الإنجليزية",
+  "changeLanguageFrench": "الفرنسية",
+  "changeLanguageGerman": "الألمانية",
+  "changeLanguageGreek": "اليونانية",
+  "changeLanguageHindi": "الهندية",
+  "changeLanguageIndonesian": "الإندونيسية",
+  "changeLanguageItalian": "الإيطالية",
+  "changeLanguageJapanese": "اليابانية",
+  "changeLanguageKazakh": "الكازاخية",
+  "changeLanguageKyrgyz": "القيرغيزية",
+  "changeLanguagePolish": "البولندية",
+  "changeLanguagePortuguese": "البرتغالية",
+  "changeLanguageRestartRequiredMessage": "لتطبيق لغة %@، يجب إعادة تشغيل التطبيق. هل تريد إعادة التشغيل الآن؟",
+  "changeLanguageRestartRequiredRestartNow": "إعادة التشغيل الآن",
+  "changeLanguageRestartRequiredTitle": "يلزم إعادة التشغيل",
+  "changeLanguageRomanian": "الرومانية",
+  "changeLanguageRussian": "الروسية",
+  "changeLanguageSpanish": "الإسبانية",
+  "changeLanguageTitle": "اللغة",
+  "changeLanguageTurkish": "التركية",
+  "changeLanguageUkrainian": "الأوكرانية",
+  "changeLanguageUzbek": "الأوزبكية",
+  "changeLanguageVietnamese": "الفيتنامية",
+  "changePasswordAlertPasswordHadChangedTitle": "تم تغيير كلمة المرور بنجاح",
+  "changePasswordNewPassword": "كلمة المرور الجديدة",
+  "changePasswordRepeatPassword": "أعد إدخال كلمة المرور الجديدة",
+  "changePasswordTitle": "تغيير كلمة المرور",
+  "clientVersionAlertTitle": "إصدار التطبيق لديك قديم.\nيرجى التحديث.",
+  "codeDescription": "مفتاح قسيمة أو رمز إحالة من صديق أو رمز ترويجي: اكتبه كما وصلك.",
+  "codeErrorActiveSubscription": "لديك اشتراك نشط بالفعل. احتفظ بالرمز: يمكنك استخدامه بعد انتهاء اشتراكك الحالي.",
+  "codeErrorAlreadyRedeemed": "تم استخدام هذا الرمز من قبل.",
+  "codeErrorAlreadyUsed": "حصل حسابك على هذه المكافأة من قبل.",
+  "codeErrorExpired": "انتهت صلاحية هذا الرمز أو استُنفد عدد مرات استخدامه.",
+  "codeErrorNotFound": "لم نعثر على هذا الرمز. تحقق منه وحاول مرة أخرى.",
+  "codeErrorOwnCode": "هذا رمز الإحالة الخاص بك. شاركه مع أصدقائك.",
+  "codeErrorTooManyAttempts": "محاولات كثيرة جداً. حاول مرة أخرى لاحقاً.",
+  "codeErrorUnavailable": "لا يمكن استخدام هذا الرمز الآن. سيبقى صالحاً: تواصل مع الدعم وسنساعدك.",
+  "codeErrorUnlimitedTraffic": "خطتك تتضمن بيانات غير محدودة بالفعل، لذا لن يضيف هذا الرمز شيئاً.",
+  "codePlaceholder": "رمزك",
+  "codeRedeem": "استخدام",
+  "codeReferralApplied": "تم تطبيق الرمز. أُضيفت بيانات إضافية إلى حسابك.",
+  "codeTitle": "أدخل رمزاً",
+  "codeVoucherRedeemed": "تم استخدام الرمز: {plan} حتى {date}.",
+  "@codeVoucherRedeemed": {
+    "description": "Answer to a redeemed voucher key. %1$@ = the plan's name (Common.Premium or Account.Subscription.SubscriptionType.Basic), %2$@ = the access_until date, formatted by the app.",
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "commonApple": "Apple",
+  "commonCancel": "إلغاء",
+  "commonConnected": "متصل",
+  "commonContinue": "متابعة",
+  "commonDecline": "رفض",
+  "commonDelete": "حذف",
+  "commonDisconnected": "غير متصل",
+  "commonDone": "تم",
+  "commonEmail": "البريد الإلكتروني",
+  "commonGB": "غ.ب",
+  "commonGoogle": "Google",
+  "commonMB": "م.ب",
+  "commonPremium": "Premium",
+  "commonRetry": "إعادة المحاولة",
+  "commonUpdate": "تحديث",
+  "customRoutingFirstStepDescription": "نوصي بملء الحقول خطوة بخطوة عند إنشاء القاعدة — ابدأ بالاسم والخادم الرئيسي، ثم تابع بالترتيب",
+  "customRoutingFirstStepTitle": "خطوة بخطوة",
+  "customRoutingAddAnotherButtonTitle": "إضافة المزيد",
+  "customRoutingAllcountry": "جميع البلدان",
+  "customRoutingBypassDescription": "اختر البلدان التي يجب عدم توجيهها عبر VPN",
+  "customRoutingBypassTitle": "تجاوز",
+  "customRoutingCreateButtonTitle": "إنشاء",
+  "customRoutingDirectionDescription": "باستخدام ميزة «الوجهة»، يمكنك اختيار بلدان وخوادم محددة لتوجيهها",
+  "customRoutingDirectionTitle": "الوجهة",
+  "customRoutingDirectionToastDescription": "أنشئ قواعدك الجغرافية باختيار البلد الهدف وبوابته المخصصة",
+  "customRoutingExclusionToastDescription": "باستخدام ميزة «التجاوز»، يمكنك اختيار البلدان التي ستتجاوز حركتها VPN وتذهب مباشرةً",
+  "customRoutingMainServerDescription": "اختر خادم البوابة الافتراضي",
+  "customRoutingMainServerExcludeAllTitle": "استثناء الكل",
+  "customRoutingMainServerTitle": "الخادم الرئيسي",
+  "customRoutingMainServerToastDescription": "يحدد اختيار الخادم الافتراضي الاتصال الأساسي لنقل البيانات.",
+  "customRoutingNamePlaceholder": "أدخل اسم القاعدة",
+  "customRoutingNameTitle": "الاسم",
+  "customRoutingRule": "قاعدة",
+  "customRoutingSaveButtonTitle": "حفظ التغييرات",
+  "customRoutingSelectedCountry": "اختر البلد",
+  "customRoutingSelectedServer": "اختر الخادم",
+  "customRoutingSettingsButton": "الإعدادات",
+  "customRoutingTitle": "إنشاء قاعدة",
+  "dashboardButtonTitleChange": "تغيير",
+  "dashboardButtonTitleConnect": "اتصال",
+  "dashboardButtonTitleConnecting": "جارٍ الاتصال",
+  "dashboardButtonTitleDisconnect": "قطع الاتصال",
+  "dashboardButtonTitleDisconnecting": "جارٍ قطع الاتصال",
+  "dashboardButtonTitleSettings": "إعدادات القاعدة الحالية",
+  "dashboardButtonTitleTryItNow": "جرّبها الآن",
+  "dashboardConnectedInformationMBS": "م.ب/ث",
+  "dashboardConnectedInformationMs": "م.ث",
+  "dashboardConnectedInformationPing": "البِنغ",
+  "dashboardConnectedInformationPingMs": "{ping} م.ث",
+  "@dashboardConnectedInformationPingMs": {
+    "description": "Native ICU string; the app fills the placeholders at runtime.",
+    "placeholders": {
+      "ping": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardConnectedInformationSpeed": "السرعة",
+  "dashboardConnectedInformationSpeedKbps": "{speed} ك.ب/ث",
+  "@dashboardConnectedInformationSpeedKbps": {
+    "description": "Native ICU string; the app fills the placeholders at runtime.",
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardLimitExhaustedButtonTitle": "الترقية الآن",
+  "dashboardLimitExhaustedDescription": "لقد استهلكت البيانات المجانية. ستتجدد عند إعادة التعيين التالية، أو اشترك في Premium بلا حد لحركة البيانات.",
+  "dashboardLimitExhaustedTitle": "تم استنفاد الحد",
+  "dashboardTrafficAvailable": "متاح",
+  "dashboardTrafficNextReset": "إعادة التعيين التالية خلال",
+  "dashboardTrafficNextResetDays": "أيام",
+  "dashboardTrafficNextResetToday": "إعادة التعيين التالية اليوم",
+  "dashboardTrafficNextResetInDays": "إعادة التعيين التالية خلال {count} {count, plural, zero {يوم} one {يوم} two {يومين} few {أيام} many {يومًا} other {يوم}}",
+  "@dashboardTrafficNextResetInDays": {
+    "description": "Native ICU string; the app fills the placeholders at runtime.",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "dashboardTrafficNextResetInHours": "إعادة التعيين التالية خلال {count} {count, plural, zero {ساعة} one {ساعة} two {ساعتين} few {ساعات} many {ساعة} other {ساعة}}",
+  "@dashboardTrafficNextResetInHours": {
+    "description": "Native ICU string; the app fills the placeholders at runtime.",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "dashboardTrafficUsed": "المستخدَم",
+  "dashboardWelcomeTitle": "مرحبًا بك في Duality VPN",
+  "debugAppVersion": "إصدار التطبيق",
+  "debugBuildNumber": "رقم البناء",
+  "errorsEmptySecureStorage": "لم يتم العثور على العنصر في التخزين الآمن",
+  "errorsEmptyServerList": "لم يتم العثور على خوادم متاحة",
+  "errorsNoVpnPrivacyPolicy": "لا توجد سياسة خصوصية لـ VPN",
+  "errorsTrafficNotAvailable": "حركة بيانات VPN غير متاحة",
+  "fieldsEmailTitle": "بريدك الإلكتروني",
+  "fieldsPasswordTitle": "كلمة المرور",
+  "fieldsPasswordConfirmTitle": "أعد إدخال كلمة المرور",
+  "fieldsErrorsEmailIsEmpty": "يرجى إدخال بريدك الإلكتروني",
+  "fieldsErrorsEmailRegexFailed": "يرجى إدخال بريد إلكتروني صالح",
+  "fieldsErrorsPasswordIsEmpty": "يرجى إدخال كلمة المرور",
+  "fieldsErrorsPasswordPasswordsDontMatch": "كلمات المرور غير متطابقة",
+  "fieldsErrorsPasswordTooLong": "كلمة المرور طويلة جداً",
+  "fieldsErrorsPasswordTooLowPrivacy": "يجب ألا تقل كلمة المرور عن 8 أحرف",
+  "menuExit": "خروج",
+  "navigationBack": "رجوع",
+  "networkCustomRoutingDescription": "اختر حركة البيانات التي تمر عبر VPN",
+  "networkCustomRoutingTitle": "التوجيه المخصص",
+  "networkRoutingDescription": "عند التفعيل، لا تمر حركة البيانات إلى المواقع والخدمات في بلدك الحالي عبر VPN. تفتح الخدمات المحلية أسرع، وتبقى حركة البيانات إلى البلدان الأخرى عبر VPN.",
+  "networkRoutingTitle": "استثناء حركة البيانات داخل بلدي الحالي من VPN",
+  "networkTitle": "الشبكة",
+  "networkErrorTitle": "خطأ في الاتصال",
+  "networkErrorInvalidResponse": "استجابة غير صحيحة من الخادم",
+  "networkErrorNoInternet": "لا يوجد اتصال بالإنترنت.",
+  "networkErrorSslError": "خطأ في الاتصال بالخادم، يرجى قطع اتصال VPN",
+  "networkErrorTimeout": "استغرق الطلب وقتاً طويلاً. يرجى التحقق من اتصالك بالإنترنت والمحاولة مجدداً",
+  "networkErrorUnauthorized": "هذه الوظيفة متاحة للمستخدمين المسجلين فقط",
+  "networkErrorUnknown": "حدث خطأ ما",
+  "notificationMessageServerNoSelected": "يرجى اختيار خادم",
+  "notificationRecommendationTitle": "ننصحك بشدة بتفعيل الإشعارات للأسباب التالية:",
+  "notificationSwitchDescription": "احصل على تحديثات في الوقت المناسب حول استخدام البيانات وحالة الاتصال والتنبيهات الأمنية المهمة.",
+  "notificationSwitchTitle": "ابقَ على اطلاع بحالة\nحركة بياناتك",
+  "notificationTitle": "Duality VPN",
+  "paywallCTASubscribe": "اشترك",
+  "paywallCTATrial": "ابدأ التجربة المجانية",
+  "paywallFeature1": "خوادم حول العالم",
+  "paywallFeature2": "لا حد لحركة البيانات",
+  "paywallFeature3": "عدد الأجهزة: حتى {premiumDevices}",
+  "@paywallFeature3": {
+    "description": "%1$@ = maxDevices from plans.premium (marketing metadata, not backend-enforced).",
+    "placeholders": {
+      "premiumDevices": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallFeature4": "توجيه ذكي حسب الدولة",
+  "paywallOnboardingTitle": "احصل على Duality Premium",
+  "paywallPlanMonthly": "شهري",
+  "paywallPlanPerMonth": "شهرياً",
+  "paywallPlanPerYear": "سنوياً",
+  "paywallPlanSave": "وفّر {percent}",
+  "@paywallPlanSave": {
+    "description": "Badge on the yearly plan. %1$@ = the saving against twelve monthly payments, formatted by the app (e.g. 45%).",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallPlanYearly": "سنوي",
+  "paywallPrivacy": "سياسة الخصوصية",
+  "paywallRenewal": "يتجدد تلقائياً. يمكنك الإلغاء في أي وقت من الإعدادات.",
+  "paywallRestore": "استعادة المشتريات",
+  "paywallSubtitle": "اختر خطة. يمكنك الإلغاء في أي وقت.",
+  "paywallTerms": "شروط الخدمة",
+  "paywallTrafficOutTitle": "لقد استهلكت البيانات المجانية",
+  "paywallTrialLine": "{duration} مجاناً، ثم {price} {period}",
+  "@paywallTrialLine": {
+    "description": "%1$@ = trial length from the store offer (e.g. 7 days), %2$@ = billed price of the product, %3$@ = Paywall.Plan.PerYear or Paywall.Plan.PerMonth. Empty when the product has no trial in this store.",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallBuilderCTATrial": "{days} أيام مجاناً",
+  "@paywallBuilderCTATrial": {
+    "description": "Purchase button of the Adapty paywall when the selected plan has a free trial. %1$@ = trial length in days, from products.json (the paywall's plans share one length). The wording holds for 5 to 20 days in every locale.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "policyAcceptanceButtonAccept": "أوافق",
+  "policyAcceptanceErrorDescription": "يجب قبول جميع السياسات لمتابعة استخدام الخدمة.",
+  "policyAcceptanceErrorTitle": "لم يتم قبول السياسات",
+  "policyAcceptanceSuccessSubtitle": "شكراً لقبولك سياساتنا. يمكنك الآن متابعة استخدام الخدمة.",
+  "policyAcceptanceSuccessTitle": "تم قبول جميع السياسات",
+  "policyAcceptanceVpnTitle": "قبول سياسة خصوصية VPN",
+  "recoverAccountPrompt": "أدخل بريدك الإلكتروني وسنرسل لك رابطاً لإعادة تعيين كلمة المرور",
+  "recoverAccountResendButton": "إعادة الإرسال",
+  "recoverAccountResendPrompt": "لم تصلك الرسالة؟",
+  "recoverAccountSuccessTitle": "سنرسل لك رابطاً يمكنك من خلاله تغيير كلمة المرور.",
+  "recoverAccountTitleButton": "إعادة تعيين كلمة المرور",
+  "recoverAccountWelcome": "إعادة تعيين كلمة المرور",
+  "referralFreeGB": "{amount} GB مجاناً",
+  "@referralFreeGB": {
+    "description": "%1$@ = referral reward GB from plans.referral.rewardGb (15).",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "referralFreeTitle": "أوصِ بالتطبيق واحصل على",
+  "referralInvitedTitle": "لقد دعوت",
+  "referralQRDescription": "امسح الرمز لدعوة صديق",
+  "referralQRGenerationFailed": "فشل إنشاء رمز QR",
+  "referralQRLinkCopied": "تم نسخ الرابط",
+  "referralQRReferralLink": "رابط الإحالة الخاص بك",
+  "referralQRShare": "مشاركة",
+  "referralQRTitle": "مشاركة رمز QR",
+  "referralQRUnavailable": "رمز QR غير متاح",
+  "referralShareInvitationTitle": "دعوة إلى Duality VPN",
+  "referralShareShareLink": "مشاركة الرابط",
+  "referralShareShareQR": "مشاركة QR",
+  "referralShareSubject": "جرّب Duality VPN",
+  "referralShareTitle": "روابط للمشاركة",
+  "referralSubtitle": "شارك Duality VPN مع أصدقائك، وستحصلون جميعاً على بيانات مجانية عند تسجيلهم.",
+  "referralTitle": "ادعُ صديقاً",
+  "routerComputer": "يُضبط الراوتر من جهاز كمبيوتر. أرسل الرابط إلى نفسك وافتحه هناك.",
+  "routerDescription": "اضبط VPN على الراوتر مرة واحدة، فتمر عبره كل أجهزة المنزل، بما فيها أجهزة التلفزيون وأجهزة الألعاب.",
+  "routerOpenGuide": "فتح الدليل",
+  "routerSendLink": "إرسال الرابط إليّ",
+  "routerSupported": "يعمل حاليًا مع أجهزة الراوتر التي تعمل بنظام OpenWrt.",
+  "routerTitle": "إعداد الراوتر",
+  "routingCustomRoutingTailorVPNGiftDescription": "إذا فعّلت الإشعارات الآن",
+  "routingCustomRoutingTailorVPNGiftTitle": "{amount} GB هدية",
+  "@routingCustomRoutingTailorVPNGiftTitle": {
+    "description": "%1$@ = free welcome gift GB from plans.free.welcomeGb (1).",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "routingCustomRoutingTailorVPNInstantlyDescription": "إذا انقطع VPN فجأةً، ستتلقى إشعاراً فورياً",
+  "routingCustomRoutingTailorVPNInstantlyTitle": "إشعار فوري بالأعطال",
+  "routingCustomRoutingTailorVPNMonitorTrafficDescription": "ستعرف دائماً حجم البيانات المتبقية",
+  "routingCustomRoutingTailorVPNMonitorTrafficTitle": "مراقبة استهلاك البيانات",
+  "routingCustomRoutingTailorVPNUpdatesDescription": "لا تفوّت تصحيحات أمان أو ميزات جديدة",
+  "routingCustomRoutingTailorVPNUpdatesTitle": "احصل على التحديثات المهمة",
+  "routingCustomRoutingCreateNewRule": "إنشاء قاعدة",
+  "routingCustomRoutingYourRulesBypass": "تجاوز:",
+  "routingCustomRoutingYourRulesDirection": "الوجهة:",
+  "routingCustomRoutingYourRulesMainServer": "الخادم الرئيسي:",
+  "routingEmptyList": "القائمة فارغة",
+  "routingEmptyStateFeature1Description": "تجاوز VPN لبلدان محددة للوصول إلى المحتوى المحلي مباشرةً",
+  "routingEmptyStateFeature1Title": "استثناء البلدان",
+  "routingEmptyStateFeature2Description": "وجّه بلداناً معينة عبر خوادم محددة لتحسين الوصول",
+  "routingEmptyStateFeature2Title": "توجيه مباشر",
+  "routingEmptyStateFeature3Description": "أنشئ ما تحتاجه من قواعد التوجيه لاحتياجات مختلفة",
+  "routingEmptyStateFeature3Title": "قواعد متعددة",
+  "routingEmptyStateFeature4Description": "تحكّم في كيفية توجيه حركة بيانات VPN لكل وجهة",
+  "routingEmptyStateFeature4Title": "تحكم كامل",
+  "routingUnnamedRule": "قاعدة بدون اسم",
+  "routingRoutingTitle": "التوجيه",
+  "routingOnboardingButtonTitle": "إنشاء قاعدة جديدة",
+  "routingOnboardingDirectTrafficDescription": "قرّب مواردك المفضلة بتوجيهها عبر بلدك",
+  "routingOnboardingExcludeCountriesDescription": "ستمر حركة البيانات المحلية للبلدان المختارة خارج نفق VPN",
+  "routingOnboardingExcludeEverythingDescription": "خصّص الوجهات التي تستخدم VPN",
+  "routingOnboardingExcludeEverythingTitle": "استثناء كل شيء",
+  "selectedServerUpgradeButtonTitle": "الترقية إلى Premium",
+  "settingsAboutSection": "حول",
+  "settingsKillSwitchDescription": "يحظر كل حركة البيانات خارج VPN ما دام VPN قيد التشغيل، حتى عند انقطاع الاتصال. تبقى الأجهزة على شبكتك المحلية متاحة.",
+  "settingsKillSwitchSystemDescription": "لا يحظر Android حركة البيانات خارج VPN إلا إذا فعّلت «شبكة VPN قيد التشغيل دائمًا» و«حظر الاتصالات بدون VPN» لتطبيق Duality VPN في إعدادات VPN في النظام.",
+  "settingsKillSwitchTitle": "مفتاح الإيقاف",
+  "settingsNew": "جديد",
+  "settingsNotifications": "الإشعارات",
+  "settingsPrivacyPolicy": "سياسة الخصوصية",
+  "settingsProfileSection": "إعدادات الملف الشخصي",
+  "settingsRateUs": "قيِّمنا",
+  "settingsSelectServer": "اختر خادماً",
+  "settingsSubscriptions": "الاشتراكات",
+  "settingsTermsOfService": "شروط الخدمة",
+  "settingsTitle": "الإعدادات",
+  "sigInContinue": "المتابعة باستخدام",
+  "sigInOr": "أو",
+  "signInForgotPassword": "هل نسيت كلمة المرور؟",
+  "signInNoAccountPrompt": "ليس لديك حساب؟",
+  "signInNoAccountSignUp": "إنشاء حساب",
+  "signInTitleButton": "تسجيل الدخول",
+  "signInWelcome": "مرحباً بعودتك",
+  "signInWelcomeSubtitle": "سجّل الدخول إلى Duality VPN",
+  "signUpAccountPrompt": "هل لديك حساب بالفعل؟",
+  "signUpAccountSignIn": "تسجيل الدخول",
+  "signUpRegistrationBandwidth": "أوافق على {arg1}: تُجمع هذه البيانات لتحسين الخدمة والشبكة.",
+  "@signUpRegistrationBandwidth": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "signUpRegistrationBandwidthPolicy": "سياسة جمع بيانات النطاق الترددي",
+  "signUpRegistrationPrivacy": "أوافق على {arg1}.",
+  "@signUpRegistrationPrivacy": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "signUpRegistrationPrivacyPolicy": "سياسة الخصوصية",
+  "signUpRegistrationToC": "أوافق على {arg1}، وألتزم بعدم مخالفة قوانين البلد الذي أستخدم فيه الخدمة وبالدفع مقابلها.",
+  "@signUpRegistrationToC": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "signUpRegistrationWelcome": "التسجيل",
+  "signUpSubtitle": "أنشئ حسابًا لاستخدام Duality VPN.",
+  "signUpTitleButton": "إنشاء حساب",
+  "signUpWelcome": "مرحباً",
+  "signUpWithApple": "التسجيل باستخدام Apple",
+  "signUpWithEmail": "التسجيل باستخدام البريد الإلكتروني",
+  "signUpWithGoogle": "التسجيل باستخدام Google",
+  "subscriptionsBasicDescription": "الوصول إلى خوادم حول العالم",
+  "subscriptionsBasicDescription2": "سرعة غير محدودة",
+  "subscriptionsBasicDescription3": "عدد محدود من المستخدمين على خادم واحد",
+  "subscriptionsFeatureNoLogs": "بدون سجلات",
+  "subscriptionsFeatureUpTo": "حتى {count} أجهزة",
+  "@subscriptionsFeatureUpTo": {
+    "description": "%1$@ = maxDevices from plans (marketing metadata, not backend-enforced).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "subscriptionsFreeActiveUntil": "نشط حتى:",
+  "subscriptionsFreeLifetimeSubscription": "اشتراك مدى الحياة:",
+  "subscriptionsFreeRenewalDate": "تاريخ التجديد:",
+  "subscriptionsMonthlyLabel": "شهرياً",
+  "subscriptionsPackageUnlimited": "غير محدود",
+  "@subscriptionsPackageUnlimited": {
+    "description": "Basic monthly data grant. Paid tiers are unlimited (plans.basic bandwidthModel=unlimited)."
+  },
+  "subscriptionsPremiumDescription": "جميع ميزات الخطة الأساسية",
+  "subscriptionsPremiumDescription3": "توجيه GeoIP",
+  "subscriptionsPurchasePending": "يتم الآن معالجة عملية الشراء. سيتم تفعيلها فور تأكيد الدفع.",
+  "subscriptionsRenewalTerms": "{price} {period}، يتجدد تلقائياً. يمكنك الإلغاء في أي وقت من الإعدادات.",
+  "@subscriptionsRenewalTerms": {
+    "description": "%1$@ = billed price of the selected subscription, %2$@ = Subscriptions.Monthly.label or Subscriptions.Yearly.label.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "subscriptionsSegmentMonthly": "شهري",
+  "subscriptionsSegmentYearly": "سنوي",
+  "subscriptionsSubscriptionsTitle": "الاشتراك",
+  "subscriptionsYearlyLabel": "سنوياً",
+  "subscriptionsButtonTitle": "شراء",
+  "subscriptionsTitle": "الخطط",
+  "vpnErrorConfigurationVerificationFailed": "لا يمكننا تقديم خدماتنا الآن بسبب خطأ داخلي.",
+  "vpnErrorExplicitlyCancelled": "تم إلغاء العملية.",
+  "vpnErrorFileWritingDenied": "تم رفض إذن الكتابة إلى الملف.",
+  "windowActionCloseNoButtonTitle": "لا",
+  "windowActionCloseTitle": "هل تريد حقاً الخروج من Duality VPN؟ سينقطع اتصال VPN.",
+  "windowActionCloseYesButtonTitle": "نعم",
+  "subscriptionErrorInvalidProduct": "معلومات المنتج غير صالحة.",
+  "subscriptionErrorNetwork": "حدث خطأ في الشبكة. يرجى التحقق من اتصالك.",
+  "@subscriptionErrorNetwork": {
+    "description": "Subscription error messages"
+  },
+  "subscriptionErrorPaymentFailed": "فشل الدفع. يرجى المحاولة مرة أخرى.",
+  "subscriptionErrorProductFetchFailed": "تعذّر جلب معلومات المنتج.",
+  "subscriptionErrorRestorePurchasesFailed": "فشل استعادة المشتريات السابقة.",
+  "subscriptionErrorServer": "حدث خطأ في الخادم. يرجى المحاولة لاحقاً.",
+  "subscriptionErrorValidationFailed": "فشل التحقق. يرجى مراجعة بياناتك."
+}

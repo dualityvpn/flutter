@@ -1,0 +1,55 @@
+# Checks of every push and pull request. They need no secret, so a pull request from a fork
+# runs them as they are (the artwork is replaced by the stand-ins from placeholders/). Every
+# step blocks: a failing analyse or test fails the check.
+
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    name: Flutter Checks
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          # Same version as .fvmrc (the local toolchain) and android-release.yml.
+          flutter-version: 3.35.7
+          cache: true
+
+      # What a build downloads is listed in downloads.lock. Without the private assets
+      # repository the script copies the stand-ins from placeholders/, so the asset
+      # folders named in pubspec.yaml exist for analyze and tests, and so does
+      # lib/generated/product_config.dart: the constants of the example catalogue.
+      - name: Fetch what the build downloads
+        run: sh scripts/fetch.sh
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      # Generated sources are gitignored (l10n, freezed, json_serializable,
+      # injectable); without them analyze reports ~1100 false errors.
+      - name: Generate localizations (intl_utils)
+        run: dart run intl_utils:generate
+
+      - name: Generate code (build_runner)
+        run: dart run build_runner build --delete-conflicting-outputs
+
+      - name: Analyze
+        # Errors fail the check. Warnings and infos do not yet: the tree has 13 warnings and about
+        # 210 infos (most in generated code); drop the two flags when they are fixed.
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+
+      - name: Test
+        run: flutter test

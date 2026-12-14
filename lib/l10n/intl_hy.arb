@@ -1,0 +1,463 @@
+{
+  "@@locale": "hy",
+  "accountChangePassword": "Փոխել գաղտնաբառը",
+  "accountDeleteAlertDescription": "Իսկապե՞ս ցանկանում եք ջնջել ձեր հաշիվը։",
+  "accountDeleteAlertTitle": "Ջնջել հաշիվը",
+  "accountDeleteAccount": "Ջնջել հաշիվը",
+  "accountLogoutAlertButtonsLogout": "Դուրս գալ",
+  "accountLogoutAlertTitle": "Դուրս գա՞լ հաշվից",
+  "accountNotVerified": "Հաշիվը հաստատված չէ",
+  "accountRestoreAlertTitle": "Գնումները հաջողությամբ վերականգնվել են",
+  "accountRestorePurchases": "Վերականգնել գնումները",
+  "accountSubscriptionButtonPremium": "Փորձել Premium",
+  "accountSubscriptionDescriptionNextReset": "Հաջորդ թարմացում",
+  "accountSubscriptionDescriptionPackage": "Փաթեթ",
+  "accountSubscriptionDescriptionRemaining": "Մնացորդ",
+  "accountSubscriptionDescriptionRenewalDate": "Թարմացման ամսաթիվ",
+  "accountSubscriptionDescriptionStatus": "Կարգավիճակ",
+  "accountSubscriptionDescriptionSubscriptionPlan": "Բաժանորդագրության պլան",
+  "accountSubscriptionSubscriptionTypeBasic": "Հիմնական",
+  "accountSubscriptionSubscriptionTypeFree": "Անվճար",
+  "accountTitle": "Իմ հաշիվը",
+  "accountYourCurrentPassword": "Ձեր ընթացիկ գաղտնաբառը",
+  "accountYourNewEmail": "Ձեր նոր էլ. փոստը",
+  "biometricButtonTitleLogout": "Ամբողջովին դուրս գալ",
+  "changeEmailAlertEmailHadChangedTitle": "Ձեր էլ. փոստի հասցեն հաջողությամբ փոխվել է",
+  "changeEmailTitle": "Փոխել էլ. փոստը",
+  "changeLanguageArabic": "Արաբերեն",
+  "changeLanguageArmenian": "Հայերեն",
+  "changeLanguageEnglish": "Անգլերեն",
+  "changeLanguageFrench": "Ֆրանսերեն",
+  "changeLanguageGerman": "Գերմաներեն",
+  "changeLanguageGreek": "Հունարեն",
+  "changeLanguageHindi": "Հինդի",
+  "changeLanguageIndonesian": "Ինդոնեզերեն",
+  "changeLanguageItalian": "Իտալերեն",
+  "changeLanguageJapanese": "Ճապոներեն",
+  "changeLanguageKazakh": "Ղազախերեն",
+  "changeLanguageKyrgyz": "Ղրղզերեն",
+  "changeLanguagePolish": "Լեհերեն",
+  "changeLanguagePortuguese": "Պորտուգալերեն",
+  "changeLanguageRestartRequiredMessage": "%@ լեզուն կիրառելու համար անհրաժեշտ է վերագործարկել հավելվածը։ Վերագործարկե՞լ հիմա։",
+  "changeLanguageRestartRequiredRestartNow": "Վերագործարկել հիմա",
+  "changeLanguageRestartRequiredTitle": "Անհրաժեշտ է վերագործարկում",
+  "changeLanguageRomanian": "Ռումիներեն",
+  "changeLanguageRussian": "Ռուսերեն",
+  "changeLanguageSpanish": "Իսպաներեն",
+  "changeLanguageTitle": "Լեզու",
+  "changeLanguageTurkish": "Թուրքերեն",
+  "changeLanguageUkrainian": "Ուկրաիներեն",
+  "changeLanguageUzbek": "Ուզբեկերեն",
+  "changeLanguageVietnamese": "Վիետնամերեն",
+  "changePasswordAlertPasswordHadChangedTitle": "Ձեր գաղտնաբառը հաջողությամբ փոխվել է",
+  "changePasswordNewPassword": "Նոր գաղտնաբառ",
+  "changePasswordRepeatPassword": "Կրկնեք նոր գաղտնաբառը",
+  "changePasswordTitle": "Փոխել գաղտնաբառը",
+  "clientVersionAlertTitle": "Ձեր հավելվածի տարբերակը հնացած է։\nԽնդրում ենք թարմացնել։",
+  "codeDescription": "Վաուչերի բանալի, ընկերոջ ուղղորդման կոդ կամ պրոմոկոդ․ մուտքագրեք այնպես, ինչպես ստացել եք։",
+  "codeErrorActiveSubscription": "Դուք արդեն ունեք ակտիվ բաժանորդագրություն։ Պահեք կոդը․ այն կարող եք ակտիվացնել, երբ ընթացիկ բաժանորդագրությունն ավարտվի։",
+  "codeErrorAlreadyRedeemed": "Այս կոդն արդեն ակտիվացվել է։",
+  "codeErrorAlreadyUsed": "Ձեր հաշիվն արդեն ստացել է այս բոնուսը։",
+  "codeErrorExpired": "Այս կոդի ժամկետն անցել է, կամ դրա օգտագործումների սահմանաչափը սպառվել է։",
+  "codeErrorNotFound": "Այդ կոդը չի գտնվել։ Ստուգեք այն և փորձեք կրկին։",
+  "codeErrorOwnCode": "Սա ձեր սեփական ուղղորդման կոդն է։ Կիսվեք դրանով ընկերների հետ։",
+  "codeErrorTooManyAttempts": "Չափազանց շատ փորձեր։ Փորձեք ավելի ուշ։",
+  "codeErrorUnavailable": "Այս կոդը հիմա հնարավոր չէ ակտիվացնել։ Այն մնում է վավեր․ գրեք աջակցության թիմին, և մենք կօգնենք։",
+  "codeErrorUnlimitedTraffic": "Ձեր պլանն արդեն ներառում է անսահմանափակ թրաֆիկ, ուստի այս կոդը ոչինչ չի ավելացնի։",
+  "codePlaceholder": "Ձեր կոդը",
+  "codeRedeem": "Ակտիվացնել",
+  "codeReferralApplied": "Կոդը կիրառվեց։ Բոնուսային թրաֆիկն ավելացվեց ձեր հաշվին։",
+  "codeTitle": "Մուտքագրել կոդը",
+  "codeVoucherRedeemed": "Կոդն ակտիվացվեց՝ {plan} մինչև {date}։",
+  "@codeVoucherRedeemed": {
+    "description": "Answer to a redeemed voucher key. %1$@ = the plan's name (Common.Premium or Account.Subscription.SubscriptionType.Basic), %2$@ = the access_until date, formatted by the app.",
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "commonApple": "Apple",
+  "commonCancel": "Չեղարկել",
+  "commonConnected": "Միացված է",
+  "commonContinue": "Շարունակել",
+  "commonDecline": "Մերժել",
+  "commonDelete": "Ջնջել",
+  "commonDisconnected": "Անջատված է",
+  "commonDone": "Պատրաստ է",
+  "commonEmail": "Էլ. փոստ",
+  "commonGB": "ԳԲ",
+  "commonGoogle": "Google",
+  "commonMB": "ՄԲ",
+  "commonPremium": "Premium",
+  "commonRetry": "Կրկին փորձել",
+  "commonUpdate": "Թարմացնել",
+  "customRoutingFirstStepDescription": "Կանոն ստեղծելիս խորհուրդ ենք տալիս դաշտերը լրացնել քայլ առ քայլ՝ սկսելով անունից և հիմնական սերվերից, այնուհետև շարունակել հաջորդաբար",
+  "customRoutingFirstStepTitle": "Քայլ առ քայլ",
+  "customRoutingAddAnotherButtonTitle": "Ավելացնել ևս մեկը",
+  "customRoutingAllcountry": "Բոլոր երկրները",
+  "customRoutingBypassDescription": "Ընտրեք երկրները, որոնց թրաֆիկը չպետք է ուղղվի VPN-ի միջով",
+  "customRoutingBypassTitle": "Շրջանցել",
+  "customRoutingCreateButtonTitle": "Ստեղծել",
+  "customRoutingDirectionDescription": "«Ուղղություն» գործառույթի օգնությամբ կարող եք ընտրել կոնկրետ երկրներ և սերվերներ դրանց երթուղավորման համար",
+  "customRoutingDirectionTitle": "Ուղղություն",
+  "customRoutingDirectionToastDescription": "Ստեղծեք ձեր սեփական աշխարհագրական կանոնները՝ ընտրելով նպատակային երկիրը և նրա նշանակված դարպասը",
+  "customRoutingExclusionToastDescription": "«Շրջանցել» գործառույթի օգնությամբ կարող եք ընտրել երկրները, որոնց թրաֆիկը կշրջանցի VPN-ը և կուղևորվի անմիջապես",
+  "customRoutingMainServerDescription": "Ընտրեք լռելյայն դարպասի սերվերը",
+  "customRoutingMainServerExcludeAllTitle": "Բացառել բոլորը",
+  "customRoutingMainServerTitle": "Հիմնական սերվեր",
+  "customRoutingMainServerToastDescription": "Ձեր լռելյայն սերվերի ընտրությունը որոշում է տվյալների փոխանցման հիմնական կապը։",
+  "customRoutingNamePlaceholder": "Մուտքագրեք կանոնի անունը",
+  "customRoutingNameTitle": "Անուն",
+  "customRoutingRule": "Կանոն",
+  "customRoutingSaveButtonTitle": "Պահպանել փոփոխությունները",
+  "customRoutingSelectedCountry": "Ընտրեք երկիր",
+  "customRoutingSelectedServer": "Ընտրեք սերվեր",
+  "customRoutingSettingsButton": "Կարգավորումներ",
+  "customRoutingTitle": "Կանոնի ստեղծում",
+  "dashboardButtonTitleChange": "Փոխել",
+  "dashboardButtonTitleConnect": "Միանալ",
+  "dashboardButtonTitleConnecting": "Միանում է",
+  "dashboardButtonTitleDisconnect": "Անջատել",
+  "dashboardButtonTitleDisconnecting": "Անջատվում է",
+  "dashboardButtonTitleSettings": "Ընթացիկ կանոնի կարգավորումներ",
+  "dashboardButtonTitleTryItNow": "Փորձեք հիմա",
+  "dashboardConnectedInformationMBS": "ՄԲ/վրկ",
+  "dashboardConnectedInformationMs": "մվ",
+  "dashboardConnectedInformationPing": "Պինգ",
+  "dashboardConnectedInformationPingMs": "{ping} մվ",
+  "@dashboardConnectedInformationPingMs": {
+    "description": "Native ICU string; the app fills the placeholders at runtime.",
+    "placeholders": {
+      "ping": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardConnectedInformationSpeed": "Արագություն",
+  "dashboardConnectedInformationSpeedKbps": "{speed} ԿԲ/վրկ",
+  "@dashboardConnectedInformationSpeedKbps": {
+    "description": "Native ICU string; the app fills the placeholders at runtime.",
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardLimitExhaustedButtonTitle": "Արդիականացնել հիմա",
+  "dashboardLimitExhaustedDescription": "Անվճար թրաֆիկը սպառվել է։ Այն կվերականգնվի հաջորդ թարմացմամբ, կամ ընտրեք Premium՝ առանց թրաֆիկի սահմանաչափի։",
+  "dashboardLimitExhaustedTitle": "Սահմանաչափը սպառվել է",
+  "dashboardTrafficAvailable": "Հասանելի է",
+  "dashboardTrafficNextReset": "Հաջորդ թարմացումը",
+  "dashboardTrafficNextResetDays": "Օրեր",
+  "dashboardTrafficNextResetToday": "Հաջորդ թարմացումն այսօր",
+  "dashboardTrafficNextResetInDays": "Հաջորդ թարմացումը {count} {count, plural, one {օրից} other {օրից}}",
+  "@dashboardTrafficNextResetInDays": {
+    "description": "Native ICU string; the app fills the placeholders at runtime.",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "dashboardTrafficNextResetInHours": "Հաջորդ թարմացումը {count} {count, plural, one {ժամից} other {ժամից}}",
+  "@dashboardTrafficNextResetInHours": {
+    "description": "Native ICU string; the app fills the placeholders at runtime.",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "dashboardTrafficUsed": "Օգտագործված",
+  "dashboardWelcomeTitle": "Բարի գալուստ Duality VPN",
+  "debugAppVersion": "Հավելվածի տարբերակ",
+  "debugBuildNumber": "Բիլդի համար",
+  "errorsEmptySecureStorage": "Օբյեկտը չի գտնվել անվտանգ պահոցում",
+  "errorsEmptyServerList": "Հասանելի սերվերներ չեն գտնվել",
+  "errorsNoVpnPrivacyPolicy": "VPN-ի գաղտնիության քաղաքականություն չկա",
+  "errorsTrafficNotAvailable": "VPN թրաֆիկը հասանելի չէ",
+  "fieldsEmailTitle": "Ձեր էլ. փոստը",
+  "fieldsPasswordTitle": "Ձեր գաղտնաբառը",
+  "fieldsPasswordConfirmTitle": "Կրկնեք գաղտնաբառը",
+  "fieldsErrorsEmailIsEmpty": "Մուտքագրեք ձեր էլ. փոստի հասցեն",
+  "fieldsErrorsEmailRegexFailed": "Մուտքագրեք վավեր էլ. փոստի հասցե",
+  "fieldsErrorsPasswordIsEmpty": "Մուտքագրեք ձեր գաղտնաբառը",
+  "fieldsErrorsPasswordPasswordsDontMatch": "Գաղտնաբառերը չեն համընկնում",
+  "fieldsErrorsPasswordTooLong": "Գաղտնաբառը շատ երկար է",
+  "fieldsErrorsPasswordTooLowPrivacy": "Գաղտնաբառը պետք է ունենա առնվազն 8 նիշ",
+  "menuExit": "Ելք",
+  "navigationBack": "Հետ",
+  "networkCustomRoutingDescription": "Ընտրեք, թե որ թրաֆիկն անցնի VPN-ով",
+  "networkCustomRoutingTitle": "Հատուկ երթուղավորում",
+  "networkRoutingDescription": "Միացված լինելու դեպքում ձեր ընթացիկ երկրի կայքերի և ծառայությունների թրաֆիկը չի անցնում VPN-ով։ Տեղական ծառայություններն ավելի արագ են բացվում, իսկ այլ երկրների թրաֆիկը շարունակում է անցնել VPN-ով։",
+  "networkRoutingTitle": "Իմ երկրի ներսում թրաֆիկը չուղարկել VPN-ով",
+  "networkTitle": "Ցանց",
+  "networkErrorTitle": "Կապի սխալ",
+  "networkErrorInvalidResponse": "Սերվերի սխալ պատասխան",
+  "networkErrorNoInternet": "Ինտերնետ կապ չկա։",
+  "networkErrorSslError": "Սերվերի կապի սխալ, անջատեք VPN-ը",
+  "networkErrorTimeout": "Հարցումը շատ երկար տևեց։ Ստուգեք ինտերնետ կապը և կրկին փորձեք",
+  "networkErrorUnauthorized": "Գործողությունը հասանելի է միայն մուտք գործած օգտատերերին",
+  "networkErrorUnknown": "Ինչ-որ բան սխալ ընթացավ",
+  "notificationMessageServerNoSelected": "Ընտրեք սերվեր",
+  "notificationRecommendationTitle": "Խստորեն խորհուրդ ենք տալիս միացնել ծանուցումները, քանի որ՝",
+  "notificationSwitchDescription": "Ստացեք ժամանակին թարմացումներ տվյալների օգտագործման, կապի կարգավիճակի և կարևոր անվտանգության ծանուցումների մասին։",
+  "notificationSwitchTitle": "Տեղեկացված մնացեք\nձեր թրաֆիկի կարգավիճակի մասին",
+  "notificationTitle": "Duality VPN",
+  "paywallCTASubscribe": "Բաժանորդագրվել",
+  "paywallCTATrial": "Փորձել անվճար",
+  "paywallFeature1": "Սերվերներ ամբողջ աշխարհում",
+  "paywallFeature2": "Թրաֆիկի սահմանաչափ չկա",
+  "paywallFeature3": "Մինչև {premiumDevices} սարք",
+  "@paywallFeature3": {
+    "description": "%1$@ = maxDevices from plans.premium (marketing metadata, not backend-enforced).",
+    "placeholders": {
+      "premiumDevices": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallFeature4": "Խելացի երթուղավորում ըստ երկրների",
+  "paywallOnboardingTitle": "Ստացեք Duality Premium",
+  "paywallPlanMonthly": "Ամսական",
+  "paywallPlanPerMonth": "ամսական",
+  "paywallPlanPerYear": "տարեկան",
+  "paywallPlanSave": "Խնայեք {percent}",
+  "@paywallPlanSave": {
+    "description": "Badge on the yearly plan. %1$@ = the saving against twelve monthly payments, formatted by the app (e.g. 45%).",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallPlanYearly": "Տարեկան",
+  "paywallPrivacy": "Գաղտնիության քաղաքականություն",
+  "paywallRenewal": "Երկարաձգվում է ավտոմատ։ Չեղարկեք ցանկացած պահի Կարգավորումներում։",
+  "paywallRestore": "Վերականգնել գնումները",
+  "paywallSubtitle": "Ընտրեք պլանը։ Չեղարկեք ցանկացած պահի։",
+  "paywallTerms": "Ծառայության պայմաններ",
+  "paywallTrafficOutTitle": "Անվճար թրաֆիկը սպառվել է",
+  "paywallTrialLine": "{duration} անվճար, ապա {period} {price}",
+  "@paywallTrialLine": {
+    "description": "%1$@ = trial length from the store offer (e.g. 7 days), %2$@ = billed price of the product, %3$@ = Paywall.Plan.PerYear or Paywall.Plan.PerMonth. Empty when the product has no trial in this store.",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallBuilderCTATrial": "{days} օր անվճար",
+  "@paywallBuilderCTATrial": {
+    "description": "Purchase button of the Adapty paywall when the selected plan has a free trial. %1$@ = trial length in days, from products.json (the paywall's plans share one length). The wording holds for 5 to 20 days in every locale.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "policyAcceptanceButtonAccept": "Ընդունել",
+  "policyAcceptanceErrorDescription": "Ծառայությունից օգտվելը շարունակելու համար անհրաժեշտ է ընդունել բոլոր քաղաքականությունները։",
+  "policyAcceptanceErrorTitle": "Քաղաքականությունները ընդունված չեն",
+  "policyAcceptanceSuccessSubtitle": "Շնորհակալություն մեր քաղաքականությունները ընդունելու համար։ Այժմ կարող եք շարունակել օգտվել ծառայությունից։",
+  "policyAcceptanceSuccessTitle": "Բոլոր քաղաքականությունները ընդունված են",
+  "policyAcceptanceVpnTitle": "Ընդունել VPN-ի գաղտնիության քաղաքականությունը",
+  "recoverAccountPrompt": "Մուտքագրեք ձեր էլ. փոստի հասցեն, և մենք կուղարկենք ձեզ գաղտնաբառը վերականգնելու հղում",
+  "recoverAccountResendButton": "Կրկին ուղարկել",
+  "recoverAccountResendPrompt": "Նամակը չե՞ք ստացել",
+  "recoverAccountSuccessTitle": "Մենք կուղարկենք ձեզ հղում, որով կարող եք փոխել ձեր գաղտնաբառը։",
+  "recoverAccountTitleButton": "Վերականգնել գաղտնաբառը",
+  "recoverAccountWelcome": "Վերականգնել գաղտնաբառը",
+  "referralFreeGB": "Անվճար {amount} ԳԲ",
+  "@referralFreeGB": {
+    "description": "%1$@ = referral reward GB from plans.referral.rewardGb (15).",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "referralFreeTitle": "Խորհուրդ տվեք հավելվածը և ստացեք",
+  "referralInvitedTitle": "Դուք հրավիրել եք",
+  "referralQRDescription": "Սկանավորեք ընկեր հրավիրելու համար",
+  "referralQRGenerationFailed": "Չհաջողվեց ստեղծել QR ծածկագիրը",
+  "referralQRLinkCopied": "Հղումը պատճենվեց",
+  "referralQRReferralLink": "Ձեր հրավերի հղումը",
+  "referralQRShare": "Կիսվել",
+  "referralQRTitle": "Կիսվել QR ծածկագրով",
+  "referralQRUnavailable": "QR ծածկագիրը հասանելի չէ",
+  "referralShareInvitationTitle": "Հրավեր Duality VPN-ին",
+  "referralShareShareLink": "Կիսվել հղումով",
+  "referralShareShareQR": "Կիսվել QR-ով",
+  "referralShareSubject": "Փորձեք Duality VPN-ը",
+  "referralShareTitle": "Կիսվելու հղումներ",
+  "referralSubtitle": "Կիսվեք Duality VPN-ով ձեր ընկերների հետ, և երբ նրանք գրանցվեն, երկուսդ էլ կստանաք անվճար թրաֆիկ։",
+  "referralTitle": "Ընկեր հրավիրել",
+  "routerComputer": "Երթուղիչը կարգավորվում է համակարգչից։ Ուղարկեք հղումն ինքներդ ձեզ և բացեք այնտեղ։",
+  "routerDescription": "Մեկ անգամ կարգավորեք VPN-ը երթուղիչի վրա, և տան բոլոր սարքերը կաշխատեն դրա միջոցով, այդ թվում՝ հեռուստացույցներն ու խաղային կոնսոլները։",
+  "routerOpenGuide": "Բացել ուղեցույցը",
+  "routerSendLink": "Ուղարկել հղումն ինձ",
+  "routerSupported": "Առայժմ աշխատում է OpenWrt-ով երթուղիչների հետ։",
+  "routerTitle": "Կարգավորել երթուղիչը",
+  "routingCustomRoutingTailorVPNGiftDescription": "Եթե հիմա միացնեք ծանուցումները",
+  "routingCustomRoutingTailorVPNGiftTitle": "{amount} ԳԲ նվեր",
+  "@routingCustomRoutingTailorVPNGiftTitle": {
+    "description": "%1$@ = free welcome gift GB from plans.free.welcomeGb (1).",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "routingCustomRoutingTailorVPNInstantlyDescription": "Եթե VPN-ը հանկարծ անջատվի, դուք անհապաղ ծանուցում կստանաք",
+  "routingCustomRoutingTailorVPNInstantlyTitle": "Անհապաղ իմացեք խափանումների մասին",
+  "routingCustomRoutingTailorVPNMonitorTrafficDescription": "Միշտ կիմանաք, թե որքան թրաֆիկ է մնացել",
+  "routingCustomRoutingTailorVPNMonitorTrafficTitle": "Հետևել թրաֆիկին",
+  "routingCustomRoutingTailorVPNUpdatesDescription": "Բաց չեք թողնի անվտանգության թարմացումներն ու նոր գործառույթները",
+  "routingCustomRoutingTailorVPNUpdatesTitle": "Ստացեք կարևոր թարմացումներ",
+  "routingCustomRoutingCreateNewRule": "Ստեղծել նոր",
+  "routingCustomRoutingYourRulesBypass": "Շրջանցել՝",
+  "routingCustomRoutingYourRulesDirection": "Ուղղություն՝",
+  "routingCustomRoutingYourRulesMainServer": "Հիմնական սերվեր՝",
+  "routingEmptyList": "Ցանկը դատարկ է",
+  "routingEmptyStateFeature1Description": "Շրջանցեք VPN-ը կոնկրետ երկրների համար՝ տեղական բովանդակությանը ուղղակիորեն մուտք գործելու համար",
+  "routingEmptyStateFeature1Title": "Բացառել երկրները",
+  "routingEmptyStateFeature2Description": "Ուղղեք կոնկրետ երկրները ընտրված սերվերների միջով՝ օպտիմիզացված մուտքի համար",
+  "routingEmptyStateFeature2Title": "Ուղղորդված թրաֆիկ",
+  "routingEmptyStateFeature3Description": "Ստեղծեք անսահմանափակ հատուկ երթուղավորման կազմաձևեր տարբեր կարիքների համար",
+  "routingEmptyStateFeature3Title": "Բազմաթիվ կանոններ",
+  "routingEmptyStateFeature4Description": "Կառավարեք, թե ինչպես է երթուղավորվում ձեր VPN թրաֆիկը յուրաքանչյուր նպատակակետի համար",
+  "routingEmptyStateFeature4Title": "Լիարժեք վերահսկողություն",
+  "routingUnnamedRule": "Անանուն կանոն",
+  "routingRoutingTitle": "Երթուղավորում",
+  "routingOnboardingButtonTitle": "Ստեղծել նոր կանոն",
+  "routingOnboardingDirectTrafficDescription": "Մոտեցրեք ձեր սիրելի առցանց ռեսուրսները՝ ուղղորդելով ձեր սեփական երկրի միջով",
+  "routingOnboardingExcludeCountriesDescription": "Ընտրված երկրների տեղական թրաֆիկը կանցնի VPN թունելից դուրս",
+  "routingOnboardingExcludeEverythingDescription": "Ընտրեք, թե որ ուղղություններն օգտագործեն VPN-ը",
+  "routingOnboardingExcludeEverythingTitle": "Բացառել ամեն ինչ",
+  "selectedServerUpgradeButtonTitle": "Անցնել Premium-ի",
+  "settingsAboutSection": "Մասին",
+  "settingsKillSwitchDescription": "Քանի դեռ VPN-ը միացված է, արգելափակում է VPN-ից դուրս ամբողջ թրաֆիկը, նաև կապի խզման դեպքում։ Տեղական ցանցի սարքերը մնում են հասանելի։",
+  "settingsKillSwitchSystemDescription": "Android-ը VPN-ից դուրս թրաֆիկը արգելափակում է միայն այն դեպքում, երբ համակարգի VPN կարգավորումներում Duality VPN-ի համար միացված են «Միշտ միացված VPN» և «Արգելափակել կապերն առանց VPN-ի»։",
+  "settingsKillSwitchTitle": "Kill switch",
+  "settingsNew": "Նոր",
+  "settingsNotifications": "Ծանուցումներ",
+  "settingsPrivacyPolicy": "Գաղտնիության քաղաքականություն",
+  "settingsProfileSection": "Պրոֆիլի կարգավորումներ",
+  "settingsRateUs": "Գնահատեք մեզ",
+  "settingsSelectServer": "Ընտրել սերվեր",
+  "settingsSubscriptions": "Բաժանորդագրություններ",
+  "settingsTermsOfService": "Ծառայության պայմաններ",
+  "settingsTitle": "Կարգավորումներ",
+  "sigInContinue": "Շարունակել՝",
+  "sigInOr": "Կամ",
+  "signInForgotPassword": "Մոռացե՞լ եք գաղտնաբառը",
+  "signInNoAccountPrompt": "Հաշիվ չունե՞ք",
+  "signInNoAccountSignUp": "Գրանցվել",
+  "signInTitleButton": "Մուտք",
+  "signInWelcome": "Բարի վերադարձ",
+  "signInWelcomeSubtitle": "Մուտք գործեք Duality VPN",
+  "signUpAccountPrompt": "Արդեն ունե՞ք հաշիվ",
+  "signUpAccountSignIn": "Մուտք",
+  "signUpRegistrationBandwidth": "Ընդունում եմ {arg1}ը։ Այս տվյալները հավաքվում են ծառայությունն ու ցանցը բարելավելու համար։",
+  "@signUpRegistrationBandwidth": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "signUpRegistrationBandwidthPolicy": "Թողունակության հավաքագրման քաղաքականություն",
+  "signUpRegistrationPrivacy": "Ընդունում եմ {arg1}ը։",
+  "@signUpRegistrationPrivacy": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "signUpRegistrationPrivacyPolicy": "Գաղտնիության քաղաքականություն",
+  "signUpRegistrationToC": "Ընդունում եմ {arg1}ը և պարտավորվում եմ չխախտել այն երկրի օրենքները, որտեղ օգտվում եմ ծառայությունից, և վճարել դրա համար։",
+  "@signUpRegistrationToC": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "signUpRegistrationWelcome": "Գրանցում",
+  "signUpSubtitle": "Ստեղծեք հաշիվ՝ Duality VPN-ից օգտվելու համար։",
+  "signUpTitleButton": "Գրանցվել",
+  "signUpWelcome": "Բարի գալուստ",
+  "signUpWithApple": "Գրանցվել Apple-ով",
+  "signUpWithEmail": "Գրանցվել էլ. փոստով",
+  "signUpWithGoogle": "Գրանցվել Google-ով",
+  "subscriptionsBasicDescription": "Սերվերներ ամբողջ աշխարհում",
+  "subscriptionsBasicDescription2": "Անսահմանափակ արագություն",
+  "subscriptionsBasicDescription3": "Սահմանափակ թվով օգտատերեր 1 սերվերի վրա",
+  "subscriptionsFeatureNoLogs": "Առանց լոգերի",
+  "subscriptionsFeatureUpTo": "Մինչև {count} սարք",
+  "@subscriptionsFeatureUpTo": {
+    "description": "%1$@ = maxDevices from plans (marketing metadata, not backend-enforced).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "subscriptionsFreeActiveUntil": "Ակտիվ մինչև՝",
+  "subscriptionsFreeLifetimeSubscription": "Ցմահ բաժանորդագրություն՝",
+  "subscriptionsFreeRenewalDate": "Թարմացման ամսաթիվ՝",
+  "subscriptionsMonthlyLabel": "ամսական",
+  "subscriptionsPackageUnlimited": "Անսահմանափակ",
+  "@subscriptionsPackageUnlimited": {
+    "description": "Basic monthly data grant. Paid tiers are unlimited (plans.basic bandwidthModel=unlimited)."
+  },
+  "subscriptionsPremiumDescription": "Հիմնական պլանի բոլոր գործառույթները",
+  "subscriptionsPremiumDescription3": "GeoIP երթուղավորում",
+  "subscriptionsPurchasePending": "Ձեր գնումը մշակվում է։ Այն կակտիվացվի վճարումը հաստատվելուն պես։",
+  "subscriptionsRenewalTerms": "{price} {period}, երկարաձգվում է ավտոմատ։ Չեղարկեք ցանկացած պահի Կարգավորումներում։",
+  "@subscriptionsRenewalTerms": {
+    "description": "%1$@ = billed price of the selected subscription, %2$@ = Subscriptions.Monthly.label or Subscriptions.Yearly.label.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "subscriptionsSegmentMonthly": "Ամսական",
+  "subscriptionsSegmentYearly": "Տարեկան",
+  "subscriptionsSubscriptionsTitle": "Բաժանորդագրություն",
+  "subscriptionsYearlyLabel": "տարեկան",
+  "subscriptionsButtonTitle": "Գնել",
+  "subscriptionsTitle": "Պլաններ",
+  "vpnErrorConfigurationVerificationFailed": "Ներքին սխալի պատճառով այս պահին չենք կարող մատուցել մեր ծառայությունները։",
+  "vpnErrorExplicitlyCancelled": "Գործողությունը չեղարկվել է։",
+  "vpnErrorFileWritingDenied": "Ֆայլի գրման թույլտվությունը մերժված է։",
+  "windowActionCloseNoButtonTitle": "Ոչ",
+  "windowActionCloseTitle": "Իսկապե՞ս ցանկանում եք դուրս գալ Duality VPN-ից։ VPN կապը կդադարեցվի։",
+  "windowActionCloseYesButtonTitle": "Այո",
+  "subscriptionErrorInvalidProduct": "Ապրանքի տեղեկությունները անվավեր են։",
+  "subscriptionErrorNetwork": "Տեղի է ունեցել ցանցային սխալ։ Ստուգեք ձեր կապը։",
+  "@subscriptionErrorNetwork": {
+    "description": "Subscription error messages"
+  },
+  "subscriptionErrorPaymentFailed": "Վճարումը ձախողվեց։ Կրկին փորձեք։",
+  "subscriptionErrorProductFetchFailed": "Հնարավոր չէ ստանալ ապրանքի տեղեկությունները։",
+  "subscriptionErrorRestorePurchasesFailed": "Չհաջողվեց վերականգնել նախորդ գնումները։",
+  "subscriptionErrorServer": "Տեղի է ունեցել սերվերի սխալ։ Կրկին փորձեք ավելի ուշ։",
+  "subscriptionErrorValidationFailed": "Վավերացումը ձախողվեց։ Ստուգեք ձեր տեղեկությունները։"
+}

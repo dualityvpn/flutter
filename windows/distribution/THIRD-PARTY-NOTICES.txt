@@ -1,0 +1,28 @@
+Third-party components of Duality VPN for Windows
+==================================================
+
+Xray-core
+  The proxy core (xray.exe).
+  Licence: Mozilla Public License 2.0 (LICENSE-xray-core.txt).
+  Source: https://github.com/XTLS/Xray-core (the release named in downloads.lock).
+
+Wintun
+  The network adapter driver library (wintun.dll), shipped unmodified as it is
+  in the Xray-core release.
+  Licence: Prebuilt Binaries License of WireGuard LLC (LICENSE-wintun.txt).
+  Website: https://www.wintun.net
+
+geoip.dat
+  IP ranges by country, from the Xray-core release.
+  Source: https://github.com/v2fly/geoip
+  Licence: Creative Commons Attribution-ShareAlike 4.0
+  (https://creativecommons.org/licenses/by-sa/4.0/). Contains data from
+  the sources named in that repository.
+
+geosite.dat
+  Domain lists, from the Xray-core release.
+  Source: https://github.com/v2fly/domain-list-community
+  Licence: MIT.
+
+Flutter and Dart packages
+  Their licences are in data\flutter_assets\NOTICES.Z.

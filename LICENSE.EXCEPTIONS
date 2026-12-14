@@ -1,0 +1,30 @@
+Duality VPN for Android and Windows
+Additional permissions under GNU GPL version 3 section 7
+
+These permissions are granted by the licensors of this Program (Duality VPN)
+in addition to the terms of the GNU General Public License version 3 in the
+file LICENSE.
+
+1. If you modify this Program, or any covered work, by linking or combining it
+   with the following libraries (or a modified version of them), containing
+   parts covered by the terms of their own licences, the licensors of this
+   Program grant you additional permission to convey the resulting work:
+
+   - AppsFlyer SDK
+   - Firebase SDKs (Core, Authentication, Analytics, Crashlytics, Cloud
+     Messaging) and the Google Play services libraries they depend on
+   - Google Sign-In (Google Play services)
+   - Google Play Billing Library
+   - Google Play Install Referrer Library
+   - Google Play In-App Review Library
+   - Adapty SDK
+
+   Corresponding Source for a non-source form of such a combination shall not
+   include the source code for the parts of those libraries.
+
+2. The licensors of this Program grant you additional permission to convey
+   this Program, or any covered work, through an application store or
+   distribution service (such as the Apple App Store or Google Play) whose
+   terms of use impose restrictions on the recipients beyond those of this
+   License, provided that the Corresponding Source remains available under
+   this License.

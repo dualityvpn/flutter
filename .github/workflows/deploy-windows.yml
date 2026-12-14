@@ -1,0 +1,326 @@
+name: Build and Deploy Windows
+
+# The Windows app for the CDN, as deploy-google-play.yml does for the APK (docs/WINDOWS_RELEASE.md).
+# Uploading replaces the zip the website links to, so it is a release: it runs when a version tag
+# is pushed or when started by hand on the default branch, never on an ordinary merge.
+#
+# A tag windows-v1.2.3 releases the zip alone; a common tag v1.2.3 releases the zip and the APK
+# (deploy-google-play.yml) at once and gives both a GitHub Release (docs/WINDOWS_RELEASE.md,
+# "Releasing both").
+on:
+  push:
+    tags:
+      - 'windows-v*'
+      - 'v[0-9]*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Two uploads must not overlap: the second waits for the first.
+concurrency:
+  group: deploy-windows-zip
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    # A release tag, or a manual run of the workflow file on the default branch. A run started
+    # from any other branch stops here, before any step can read a secret.
+    if: >-
+      startsWith(github.ref, 'refs/tags/windows-v')
+      || startsWith(github.ref, 'refs/tags/v')
+      || (github.event_name == 'workflow_dispatch'
+          && github.ref == format('refs/heads/{0}', github.event.repository.default_branch))
+    # Visual Studio 2022: the pinned Flutter does not find the 2026 edition on windows-latest.
+    runs-on: windows-2022
+    environment: prod
+    timeout-minutes: 60
+    env:
+      # The generators print check marks; a Windows runner's Python would otherwise write to the
+      # console in cp1252 and fail on them.
+      PYTHONUTF8: "1"
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      # A release tag names the version it publishes; it must be the versionName of
+      # pubspec.yaml (or the whole version with +build), or the job stops here.
+      - name: Check the tag against pubspec.yaml
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          tag_version="${TAG#windows-}"
+          tag_version="${tag_version#v}"
+          pubspec_version=$(grep '^version:' pubspec.yaml | awk '{print $2}')
+          if [ "$tag_version" != "${pubspec_version%%+*}" ] && [ "$tag_version" != "$pubspec_version" ]; then
+            echo "::error::The tag $TAG names version $tag_version, but pubspec.yaml has $pubspec_version. Tag the commit whose pubspec.yaml has that version."
+            exit 1
+          fi
+          echo "tag $TAG matches pubspec.yaml version $pubspec_version"
+
+      # The same secrets as the APK release except GOOGLE_SERVICES_JSON and the keystore, which
+      # the Windows build does not use (docs/WINDOWS_RELEASE.md).
+      - name: Check required secrets
+        env:
+          ENV_PROD_JSON: ${{ secrets.ENV_PROD_JSON }}
+          DO_SPACES_BUCKET: ${{ secrets.DO_SPACES_BUCKET }}
+          DO_SPACES_REGION: ${{ secrets.DO_SPACES_REGION }}
+          DO_SPACES_ACCESS_KEY: ${{ secrets.DO_SPACES_ACCESS_KEY }}
+          DO_SPACES_SECRET_KEY: ${{ secrets.DO_SPACES_SECRET_KEY }}
+          ASSETS_REPO_URL: ${{ secrets.ASSETS_REPO_URL }}
+        run: |
+          missing=0
+          for name in ENV_PROD_JSON DO_SPACES_BUCKET DO_SPACES_REGION DO_SPACES_ACCESS_KEY DO_SPACES_SECRET_KEY ASSETS_REPO_URL; do
+            if [ -z "${!name}" ]; then
+              echo "::error::The secret $name is empty (docs/WINDOWS_RELEASE.md, secrets)."
+              missing=1
+            fi
+          done
+          exit $missing
+
+      # The runner has `python`, not `python3`; the scripts take the interpreter from PYTHON.
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+
+      # downloads.lock: the geo data, the Xray-core release for Windows (FETCH_TARGET=windows)
+      # and, from the private assets repository at the tag of downloads.lock, the real artwork and
+      # the product catalogue. A missing real file fails the release (--require-real). The URL
+      # of the assets repository holds a read-only token and is never echoed.
+      - name: Fetch what the build downloads
+        env:
+          ASSETS_REPO_URL: ${{ secrets.ASSETS_REPO_URL }}
+          FETCH_TARGET: windows
+          PYTHON: python
+        run: sh scripts/fetch.sh --require-real
+
+      # As in deploy-google-play.yml: the config repository is public, so the submodule is checked
+      # out without a token.
+      - name: Generate the product constants from the catalogue
+        env:
+          PYTHON: python
+        run: |
+          set -euo pipefail
+          GIT_TERMINAL_PROMPT=0 git submodule update --init config
+          bash scripts/generate_l10n.sh --constants --require-real
+
+      # The app icon from the real launcher icon that the fetch put in place (the committed
+      # app_icon.ico is the stand-in). Only .NET, which the runner has.
+      - name: Make the app icon from the real artwork
+        shell: pwsh
+        run: ./scripts/make_windows_icon.ps1
+
+      # ENV_PROD_JSON holds the whole env/prod.json (keys: env/example.json). It is written to a
+      # file and never printed.
+      - name: Write env/prod.json from the secret
+        env:
+          ENV_PROD_JSON: ${{ secrets.ENV_PROD_JSON }}
+        run: |
+          set -euo pipefail
+          mkdir -p env
+          printf '%s' "$ENV_PROD_JSON" > env/prod.json
+          python - <<'PY'
+          import json, sys
+          try:
+              values = json.load(open("env/prod.json"))
+          except ValueError:
+              print("::error::The secret ENV_PROD_JSON is not valid JSON.")
+              sys.exit(1)
+          want = set(json.load(open("env/example.json")))
+          if set(values) != want:
+              print("::error::ENV_PROD_JSON does not have the keys of env/example.json. "
+                    f"Missing: {sorted(want - set(values))}. Unknown: {sorted(set(values) - want)}.")
+              sys.exit(1)
+          if not values["website_url"] or not values["api_endpoints"]:
+              print("::error::ENV_PROD_JSON has an empty website_url or api_endpoints.")
+              sys.exit(1)
+          PY
+
+      # The Windows runner image has no unzip, which flutter-action needs to unpack the SDK.
+      - name: Install unzip
+        shell: pwsh
+        run: choco install unzip --no-progress -y
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          # The same pin as main.yml and deploy-google-play.yml.
+          flutter-version: '3.35.3'
+          channel: 'stable'
+          cache: true
+
+      - name: Get Flutter dependencies
+        run: flutter pub get
+
+      - name: Generate localization files
+        run: dart run intl_utils:generate
+
+      - name: Generate code (freezed, json_serializable, injectable)
+        run: dart run build_runner build --delete-conflicting-outputs
+
+      - name: Get version from pubspec
+        id: version
+        run: |
+          VERSION=$(grep '^version:' pubspec.yaml | awk '{print $2}')
+          echo "VERSION=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Building version: $VERSION"
+
+      - name: Build
+        run: flutter build windows --release --dart-define-from-file env/prod.json
+
+      # The zip holds one folder, "Duality VPN": the app, xray.exe, wintun.dll, the geo data, the
+      # licences and README.txt. A .sha256 file goes next to it.
+      - name: Package
+        id: package
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.VERSION }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $bundle = 'build/windows/x64/runner/Release'
+          foreach ($file in 'duality.exe', 'xray.exe', 'wintun.dll', 'geoip.dat', 'geosite.dat', 'LICENSE-xray-core.txt', 'LICENSE-wintun.txt') {
+            if (-not (Test-Path "$bundle/$file")) { throw "missing in the bundle: $file" }
+          }
+          $stage = 'dist/Duality VPN'
+          New-Item -ItemType Directory -Force $stage | Out-Null
+          Copy-Item -Recurse "$bundle/*" $stage
+          # Build leftovers that are not part of the app.
+          Remove-Item "$stage/*.lib", "$stage/*.exp", "$stage/*.pdb" -ErrorAction SilentlyContinue
+          Copy-Item windows/distribution/README.txt, windows/distribution/THIRD-PARTY-NOTICES.txt $stage
+          Copy-Item LICENSE "$stage/LICENSE-duality.txt"
+          $name = "DualityVPN-windows-x64-$env:VERSION.zip"
+          Compress-Archive -Path 'dist/Duality VPN' -DestinationPath "dist/$name"
+          $hash = (Get-FileHash "dist/$name" -Algorithm SHA256).Hash.ToLower()
+          Set-Content -NoNewline -Encoding ascii "dist/$name.sha256" "$hash  $name"
+          New-Item -ItemType Directory -Force dist/latest | Out-Null
+          Copy-Item "dist/$name" dist/latest/DualityVPN-windows-x64.zip
+          Set-Content -NoNewline -Encoding ascii dist/latest/DualityVPN-windows-x64.zip.sha256 "$hash  DualityVPN-windows-x64.zip"
+          "name=$name" >> $env:GITHUB_OUTPUT
+          "size=$((Get-Item "dist/$name").Length)" >> $env:GITHUB_OUTPUT
+          "sha256=$hash" >> $env:GITHUB_OUTPUT
+
+      # The same layout as the APK: the versioned file under windows/, the stable name at the
+      # root of the Space (the APK's stable name is app-prod-release.apk at the root).
+      - name: Upload to DigitalOcean Spaces (versioned)
+        uses: BetaHuhn/do-spaces-action@47f34d70b97cced8e8dbb50e2ecfaaf4381593a7 # v2.0.146
+        with:
+          access_key: ${{ secrets.DO_SPACES_ACCESS_KEY }}
+          secret_key: ${{ secrets.DO_SPACES_SECRET_KEY }}
+          space_name: ${{ secrets.DO_SPACES_BUCKET }}
+          space_region: ${{ secrets.DO_SPACES_REGION }}
+          source: dist/${{ steps.package.outputs.name }}
+          out_dir: windows
+
+      - name: Upload the checksum to DigitalOcean Spaces (versioned)
+        uses: BetaHuhn/do-spaces-action@47f34d70b97cced8e8dbb50e2ecfaaf4381593a7 # v2.0.146
+        with:
+          access_key: ${{ secrets.DO_SPACES_ACCESS_KEY }}
+          secret_key: ${{ secrets.DO_SPACES_SECRET_KEY }}
+          space_name: ${{ secrets.DO_SPACES_BUCKET }}
+          space_region: ${{ secrets.DO_SPACES_REGION }}
+          source: dist/${{ steps.package.outputs.name }}.sha256
+          out_dir: windows
+
+      - name: Upload to DigitalOcean Spaces (latest)
+        uses: BetaHuhn/do-spaces-action@47f34d70b97cced8e8dbb50e2ecfaaf4381593a7 # v2.0.146
+        with:
+          access_key: ${{ secrets.DO_SPACES_ACCESS_KEY }}
+          secret_key: ${{ secrets.DO_SPACES_SECRET_KEY }}
+          space_name: ${{ secrets.DO_SPACES_BUCKET }}
+          space_region: ${{ secrets.DO_SPACES_REGION }}
+          source: dist/latest
+          out_dir: ""
+
+      # The CDN keeps a file for an hour; without the purge the site serves the previous zip
+      # until then. Needs DIGITALOCEAN_ACCESS_TOKEN, as the APK release.
+      - name: Purge the CDN cache for the stable name
+        env:
+          DO_TOKEN: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
+          CDN_ORIGIN: ${{ secrets.DO_SPACES_BUCKET }}.${{ secrets.DO_SPACES_REGION }}.digitaloceanspaces.com
+        run: |
+          set -euo pipefail
+          if [ -z "$DO_TOKEN" ]; then
+            echo "DIGITALOCEAN_ACCESS_TOKEN is not set: the CDN serves the previous zip for up to an hour."
+            exit 0
+          fi
+          api=https://api.digitalocean.com/v2/cdn/endpoints
+          id=$(curl -fsS -H "Authorization: Bearer $DO_TOKEN" "$api?per_page=200" \
+            | python -c 'import json, os, sys; print(next(e["id"] for e in json.load(sys.stdin)["endpoints"] if e["origin"] == os.environ["CDN_ORIGIN"]))')
+          curl -fsS -X DELETE -H "Authorization: Bearer $DO_TOKEN" -H "Content-Type: application/json" \
+            -d '{"files": ["DualityVPN-windows-x64.zip", "DualityVPN-windows-x64.zip.sha256"]}' "$api/$id/cache"
+          echo "purged the stable names from the CDN cache"
+
+      - name: Public URLs
+        env:
+          ORIGIN: https://${{ secrets.DO_SPACES_BUCKET }}.${{ secrets.DO_SPACES_REGION }}.digitaloceanspaces.com
+          NAME: ${{ steps.package.outputs.name }}
+          SIZE: ${{ steps.package.outputs.size }}
+          SHA256: ${{ steps.package.outputs.sha256 }}
+        run: |
+          set -euo pipefail
+          for path in "windows/$NAME" "DualityVPN-windows-x64.zip"; do
+            url="$ORIGIN/$path"
+            status=$(curl -s -o /dev/null -w '%{http_code}' -I "$url")
+            echo "$url  ($SIZE bytes, HTTP $status)"
+          done
+          echo "SHA-256: $SHA256"
+
+      # The zip is not kept as a workflow artifact for its own sake: the release is the copy on the
+      # CDN. A common tag hands it to the github-release job below for one day.
+      - name: Hand the zip to the GitHub Release job
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release-windows
+          path: |
+            dist/${{ steps.package.outputs.name }}
+            dist/${{ steps.package.outputs.name }}.sha256
+          retention-days: 1
+
+  # A common release tag (v1.2.3, docs/WINDOWS_RELEASE.md and docs/ANDROID_RELEASE.md, "Releasing
+  # both") also gets a GitHub Release with the files of both platforms. The Android and the
+  # Windows workflow run at the same time for the same tag, so the release is created by
+  # whichever gets there first and the other only adds its files.
+  github-release:
+    needs: build-and-deploy
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 10
+    # The Android and the Windows job of one tag add their files to the same draft, one at a time.
+    concurrency:
+      group: github-release-${{ github.ref_name }}
+      cancel-in-progress: false
+    steps:
+      - name: Checkout the release script
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/github_release.sh
+          sparse-checkout-cone-mode: false
+
+      - name: Download the build
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: release-windows
+          path: release
+
+      - name: Create or update the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd release
+          sh ../scripts/github_release.sh

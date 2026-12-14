@@ -1,0 +1,463 @@
+{
+  "@@locale": "uz",
+  "accountChangePassword": "Parolni o'zgartirish",
+  "accountDeleteAlertDescription": "Haqiqatan ham hisobingizni o'chirib tashlamoqchimisiz?",
+  "accountDeleteAlertTitle": "Hisobni o'chirish",
+  "accountDeleteAccount": "Hisobni o'chirish",
+  "accountLogoutAlertButtonsLogout": "Chiqish",
+  "accountLogoutAlertTitle": "Chiqishni tasdiqlaysizmi?",
+  "accountNotVerified": "Hisob tasdiqlanmagan",
+  "accountRestoreAlertTitle": "Xaridlar muvaffaqiyatli tiklandi",
+  "accountRestorePurchases": "Xaridlarni tiklash",
+  "accountSubscriptionButtonPremium": "Premium-ni sinab ko'ring",
+  "accountSubscriptionDescriptionNextReset": "Keyingi qayta tiklash",
+  "accountSubscriptionDescriptionPackage": "Paket",
+  "accountSubscriptionDescriptionRemaining": "Qoldi",
+  "accountSubscriptionDescriptionRenewalDate": "Yangilash sanasi",
+  "accountSubscriptionDescriptionStatus": "Holat",
+  "accountSubscriptionDescriptionSubscriptionPlan": "Tarif",
+  "accountSubscriptionSubscriptionTypeBasic": "Asosiy",
+  "accountSubscriptionSubscriptionTypeFree": "Bepul",
+  "accountTitle": "Mening hisobim",
+  "accountYourCurrentPassword": "Joriy parolingiz",
+  "accountYourNewEmail": "Yangi elektron pochtangiz",
+  "biometricButtonTitleLogout": "To'liq chiqish",
+  "changeEmailAlertEmailHadChangedTitle": "Elektron pochta manzilingiz muvaffaqiyatli o'zgartirildi",
+  "changeEmailTitle": "Elektron pochtani o'zgartirish",
+  "changeLanguageArabic": "Arabcha",
+  "changeLanguageArmenian": "Armancha",
+  "changeLanguageEnglish": "Inglizcha",
+  "changeLanguageFrench": "Fransuzcha",
+  "changeLanguageGerman": "Nemischa",
+  "changeLanguageGreek": "Yunoncha",
+  "changeLanguageHindi": "Hindi",
+  "changeLanguageIndonesian": "Indoneziyacha",
+  "changeLanguageItalian": "Italyancha",
+  "changeLanguageJapanese": "Yaponcha",
+  "changeLanguageKazakh": "Qozoqcha",
+  "changeLanguageKyrgyz": "Qirg'izcha",
+  "changeLanguagePolish": "Polyakcha",
+  "changeLanguagePortuguese": "Portugalcha",
+  "changeLanguageRestartRequiredMessage": "%@ tilini qo'llash uchun ilovani qayta ishga tushirish kerak. Hozir qayta ishga tushirasizmi?",
+  "changeLanguageRestartRequiredRestartNow": "Hozir qayta ishga tushirish",
+  "changeLanguageRestartRequiredTitle": "Qayta ishga tushirish talab qilinadi",
+  "changeLanguageRomanian": "Ruminiyacha",
+  "changeLanguageRussian": "Ruscha",
+  "changeLanguageSpanish": "Ispancha",
+  "changeLanguageTitle": "Til",
+  "changeLanguageTurkish": "Turkcha",
+  "changeLanguageUkrainian": "Ukraincha",
+  "changeLanguageUzbek": "O'zbekcha",
+  "changeLanguageVietnamese": "Vyetnamcha",
+  "changePasswordAlertPasswordHadChangedTitle": "Parolingiz muvaffaqiyatli o'zgartirildi",
+  "changePasswordNewPassword": "Yangi parol",
+  "changePasswordRepeatPassword": "Yangi parolni takrorlang",
+  "changePasswordTitle": "Parolni o'zgartirish",
+  "clientVersionAlertTitle": "Ilova versiyangiz eskirgan.\nIltimos, yangilang.",
+  "codeDescription": "Vaucher kaliti, do'stingizning referal kodi yoki promokod: uni qanday olgan bo'lsangiz, shunday kiriting.",
+  "codeErrorActiveSubscription": "Sizda faol obuna bor. Kodni saqlab qo'ying: joriy obuna tugagach, uni faollashtirishingiz mumkin.",
+  "codeErrorAlreadyRedeemed": "Bu kod avval faollashtirilgan.",
+  "codeErrorAlreadyUsed": "Hisobingiz bu bonusni allaqachon olgan.",
+  "codeErrorExpired": "Bu kodning muddati tugagan yoki foydalanish limiti tugagan.",
+  "codeErrorNotFound": "Bunday kod topilmadi. Tekshirib, qaytadan urinib ko'ring.",
+  "codeErrorOwnCode": "Bu sizning shaxsiy referal kodingiz. Uni do'stlaringiz bilan baham ko'ring.",
+  "codeErrorTooManyAttempts": "Urinishlar juda ko'p. Keyinroq qaytadan urinib ko'ring.",
+  "codeErrorUnavailable": "Bu kodni hozir faollashtirib bo'lmaydi. U amal qilishda davom etadi: qo'llab-quvvatlash xizmatiga yozing, yordam beramiz.",
+  "codeErrorUnlimitedTraffic": "Tarifingizda trafik allaqachon cheksiz, shuning uchun bu kod hech narsa qo'shmaydi.",
+  "codePlaceholder": "Kodingiz",
+  "codeRedeem": "Faollashtirish",
+  "codeReferralApplied": "Kod qo'llandi. Bonus trafik hisobingizga qo'shildi.",
+  "codeTitle": "Kodni kiritish",
+  "codeVoucherRedeemed": "Kod faollashtirildi: {plan}, {date} gacha.",
+  "@codeVoucherRedeemed": {
+    "description": "Answer to a redeemed voucher key. %1$@ = the plan's name (Common.Premium or Account.Subscription.SubscriptionType.Basic), %2$@ = the access_until date, formatted by the app.",
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "commonApple": "Apple",
+  "commonCancel": "Bekor qilish",
+  "commonConnected": "Ulangan",
+  "commonContinue": "Davom etish",
+  "commonDecline": "Rad etish",
+  "commonDelete": "O'chirish",
+  "commonDisconnected": "Uzilgan",
+  "commonDone": "Tayyor",
+  "commonEmail": "Elektron pochta",
+  "commonGB": "GB",
+  "commonGoogle": "Google",
+  "commonMB": "MB",
+  "commonPremium": "Premium",
+  "commonRetry": "Qayta urinish",
+  "commonUpdate": "Yangilash",
+  "customRoutingFirstStepDescription": "Qoida yaratayotganda maydonlarni bosqichma-bosqich to'ldirishni tavsiya etamiz — nom va asosiy server bilan boshlang, keyin ketma-ket davom ettiring",
+  "customRoutingFirstStepTitle": "Bosqichma-bosqich",
+  "customRoutingAddAnotherButtonTitle": "Yana bittasini qo'shish",
+  "customRoutingAllcountry": "Barcha davlatlar",
+  "customRoutingBypassDescription": "VPN orqali yo'naltirilmaydigan davlatlarni tanlang",
+  "customRoutingBypassTitle": "Chetlab o'tish",
+  "customRoutingCreateButtonTitle": "Yaratish",
+  "customRoutingDirectionDescription": "«Yo'nalish» funksiyasi yordamida aniq davlatlar va ularning trafigi uchun serverlarni tanlashingiz mumkin",
+  "customRoutingDirectionTitle": "Yo'nalish",
+  "customRoutingDirectionToastDescription": "Maqsadli davlat va belgilangan shlyuzni tanlash orqali o'z geo qoidalaringizni yarating",
+  "customRoutingExclusionToastDescription": "«Chetlab o'tish» funksiyasi yordamida trafigi VPN-ni chetlab o'tib, to'g'ridan-to'g'ri o'tadigan davlatlarni tanlashingiz mumkin",
+  "customRoutingMainServerDescription": "Standart shlyuz serverini tanlang",
+  "customRoutingMainServerExcludeAllTitle": "Barchasini chiqarib tashlash",
+  "customRoutingMainServerTitle": "Asosiy server",
+  "customRoutingMainServerToastDescription": "Standart server tanlovingiz ma'lumot uzatish uchun asosiy aloqani belgilaydi.",
+  "customRoutingNamePlaceholder": "Qoida nomini kiriting",
+  "customRoutingNameTitle": "Nomi",
+  "customRoutingRule": "Qoida",
+  "customRoutingSaveButtonTitle": "O'zgarishlarni saqlash",
+  "customRoutingSelectedCountry": "Davlatni tanlang",
+  "customRoutingSelectedServer": "Serverni tanlang",
+  "customRoutingSettingsButton": "Sozlamalar",
+  "customRoutingTitle": "Qoida yaratish",
+  "dashboardButtonTitleChange": "O'zgartirish",
+  "dashboardButtonTitleConnect": "Ulanish",
+  "dashboardButtonTitleConnecting": "Ulanmoqda",
+  "dashboardButtonTitleDisconnect": "Uzish",
+  "dashboardButtonTitleDisconnecting": "Uzilmoqda",
+  "dashboardButtonTitleSettings": "Joriy qoida sozlamalari",
+  "dashboardButtonTitleTryItNow": "Hozir sinab ko'ring",
+  "dashboardConnectedInformationMBS": "Mb/s",
+  "dashboardConnectedInformationMs": "ms",
+  "dashboardConnectedInformationPing": "Ping",
+  "dashboardConnectedInformationPingMs": "{ping} ms",
+  "@dashboardConnectedInformationPingMs": {
+    "description": "Native ICU string; the app fills the placeholders at runtime.",
+    "placeholders": {
+      "ping": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardConnectedInformationSpeed": "Tezlik",
+  "dashboardConnectedInformationSpeedKbps": "{speed} Kb/s",
+  "@dashboardConnectedInformationSpeedKbps": {
+    "description": "Native ICU string; the app fills the placeholders at runtime.",
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardLimitExhaustedButtonTitle": "Premium-ga o'tish",
+  "dashboardLimitExhaustedDescription": "Bepul trafik tugadi. U keyingi qayta tiklashda yangilanadi yoki trafik limiti yo'q Premium-ni oling.",
+  "dashboardLimitExhaustedTitle": "Limit tugadi",
+  "dashboardTrafficAvailable": "Mavjud",
+  "dashboardTrafficNextReset": "Keyingi qayta tiklashgacha",
+  "dashboardTrafficNextResetDays": "Kun",
+  "dashboardTrafficNextResetToday": "Keyingi qayta tiklash bugun",
+  "dashboardTrafficNextResetInDays": "Keyingi qayta tiklash {count} {count, plural, one {kundan} other {kundan}} keyin",
+  "@dashboardTrafficNextResetInDays": {
+    "description": "Native ICU string; the app fills the placeholders at runtime.",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "dashboardTrafficNextResetInHours": "Keyingi qayta tiklash {count} {count, plural, one {soatdan} other {soatdan}} keyin",
+  "@dashboardTrafficNextResetInHours": {
+    "description": "Native ICU string; the app fills the placeholders at runtime.",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "dashboardTrafficUsed": "Ishlatilgan",
+  "dashboardWelcomeTitle": "Duality VPN-ga xush kelibsiz",
+  "debugAppVersion": "Ilova versiyasi",
+  "debugBuildNumber": "Build raqami",
+  "errorsEmptySecureStorage": "Xavfsiz xotirada obyekt topilmadi",
+  "errorsEmptyServerList": "Mavjud serverlar topilmadi",
+  "errorsNoVpnPrivacyPolicy": "VPN maxfiylik siyosati yo'q",
+  "errorsTrafficNotAvailable": "VPN trafigi mavjud emas",
+  "fieldsEmailTitle": "Elektron pochtangiz",
+  "fieldsPasswordTitle": "Parolingiz",
+  "fieldsPasswordConfirmTitle": "Parolni takrorlang",
+  "fieldsErrorsEmailIsEmpty": "Elektron pochta manzilini kiriting",
+  "fieldsErrorsEmailRegexFailed": "Iltimos, haqiqiy elektron pochta manzilini kiriting",
+  "fieldsErrorsPasswordIsEmpty": "Parolni kiriting",
+  "fieldsErrorsPasswordPasswordsDontMatch": "Parollar mos kelmaydi",
+  "fieldsErrorsPasswordTooLong": "Parol juda uzun",
+  "fieldsErrorsPasswordTooLowPrivacy": "Parol kamida 8 ta belgidan iborat bo'lishi kerak",
+  "menuExit": "Chiqish",
+  "navigationBack": "Orqaga",
+  "networkCustomRoutingDescription": "Qaysi trafik VPN orqali o'tishini tanlang",
+  "networkCustomRoutingTitle": "Maxsus marshrutlash",
+  "networkRoutingDescription": "Yoqilganda, joriy mamlakatingizdagi saytlar va xizmatlarga boradigan trafik VPN orqali o'tmaydi. Mahalliy xizmatlar tezroq ochiladi, boshqa mamlakatlarga boradigan trafik esa avvalgidek VPN orqali o'tadi.",
+  "networkRoutingTitle": "Joriy mamlakatimdagi trafikni VPN orqali yo'naltirmaslik",
+  "networkTitle": "Tarmoq",
+  "networkErrorTitle": "Ulanish xatosi",
+  "networkErrorInvalidResponse": "Server javobi noto'g'ri",
+  "networkErrorNoInternet": "Internet aloqasi yo'q.",
+  "networkErrorSslError": "Server aloqa xatosi, VPN-ni uzing",
+  "networkErrorTimeout": "So'rov juda uzoq vaqt oldi. Internet aloqangizni tekshiring va qayta urinib ko'ring",
+  "networkErrorUnauthorized": "Usul faqat avtorizatsiyadan o'tgan foydalanuvchilar uchun mavjud",
+  "networkErrorUnknown": "Nimadir noto'g'ri ketdi",
+  "notificationMessageServerNoSelected": "Server tanlang",
+  "notificationRecommendationTitle": "Bildirishnomalarni yoqishni tavsiya qilamiz, chunki:",
+  "notificationSwitchDescription": "Trafik sarfi, ulanish holati va muhim xavfsizlik ogohlantirishlari haqida o'z vaqtida xabar oling.",
+  "notificationSwitchTitle": "Trafik holatingiz haqida\nxabardor bo'ling",
+  "notificationTitle": "Duality VPN",
+  "paywallCTASubscribe": "Obuna bo'lish",
+  "paywallCTATrial": "Bepul sinab ko'rish",
+  "paywallFeature1": "Butun dunyo bo'ylab serverlar",
+  "paywallFeature2": "Trafik limiti yo'q",
+  "paywallFeature3": "{premiumDevices} ta qurilmagacha",
+  "@paywallFeature3": {
+    "description": "%1$@ = maxDevices from plans.premium (marketing metadata, not backend-enforced).",
+    "placeholders": {
+      "premiumDevices": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallFeature4": "Davlatlar bo'yicha aqlli marshrutlash",
+  "paywallOnboardingTitle": "Duality Premium oling",
+  "paywallPlanMonthly": "Oylik",
+  "paywallPlanPerMonth": "oyiga",
+  "paywallPlanPerYear": "yiliga",
+  "paywallPlanSave": "{percent} tejang",
+  "@paywallPlanSave": {
+    "description": "Badge on the yearly plan. %1$@ = the saving against twelve monthly payments, formatted by the app (e.g. 45%).",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallPlanYearly": "Yillik",
+  "paywallPrivacy": "Maxfiylik siyosati",
+  "paywallRenewal": "Avtomatik yangilanadi. Istalgan vaqtda Sozlamalarda bekor qiling.",
+  "paywallRestore": "Xaridlarni tiklash",
+  "paywallSubtitle": "Tarifni tanlang. Istalgan vaqtda bekor qiling.",
+  "paywallTerms": "Shartlar va qoidalar",
+  "paywallTrafficOutTitle": "Bepul trafik tugadi",
+  "paywallTrialLine": "{duration} bepul, so'ngra {period} {price}",
+  "@paywallTrialLine": {
+    "description": "%1$@ = trial length from the store offer (e.g. 7 days), %2$@ = billed price of the product, %3$@ = Paywall.Plan.PerYear or Paywall.Plan.PerMonth. Empty when the product has no trial in this store.",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallBuilderCTATrial": "{days} kun bepul",
+  "@paywallBuilderCTATrial": {
+    "description": "Purchase button of the Adapty paywall when the selected plan has a free trial. %1$@ = trial length in days, from products.json (the paywall's plans share one length). The wording holds for 5 to 20 days in every locale.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "policyAcceptanceButtonAccept": "Qabul qilish",
+  "policyAcceptanceErrorDescription": "Xizmatdan foydalanishni davom ettirish uchun barcha siyosatlarni qabul qilishingiz kerak.",
+  "policyAcceptanceErrorTitle": "Siyosatlar qabul qilinmadi",
+  "policyAcceptanceSuccessSubtitle": "Bizning siyosatlarimizni qabul qilganingiz uchun rahmat. Endi xizmatdan foydalanishni davom ettirishingiz mumkin.",
+  "policyAcceptanceSuccessTitle": "Barcha siyosatlar qabul qilindi",
+  "policyAcceptanceVpnTitle": "VPN maxfiylik siyosatini qabul qilish",
+  "recoverAccountPrompt": "Elektron pochta manzilingizni kiriting, biz sizga parolni tiklash havolasini yuboramiz",
+  "recoverAccountResendButton": "Qayta yuborish",
+  "recoverAccountResendPrompt": "Xat kelmadimi?",
+  "recoverAccountSuccessTitle": "Biz sizga parolingizni o'zgartirishingiz mumkin bo'lgan havolani yuboramiz.",
+  "recoverAccountTitleButton": "Parolni tiklash",
+  "recoverAccountWelcome": "Parolni tiklash",
+  "referralFreeGB": "Bepul {amount} GB",
+  "@referralFreeGB": {
+    "description": "%1$@ = referral reward GB from plans.referral.rewardGb (15).",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "referralFreeTitle": "Ilovani tavsiya eting va oling",
+  "referralInvitedTitle": "Siz taklif qildingiz",
+  "referralQRDescription": "Do'stga tavsiya etish uchun skanerlang",
+  "referralQRGenerationFailed": "QR kodni yaratish muvaffaqiyatsiz",
+  "referralQRLinkCopied": "Havola nusxalandi",
+  "referralQRReferralLink": "Sizning tavsiya havolangiz",
+  "referralQRShare": "Baham ko'rish",
+  "referralQRTitle": "QR kodni baham ko'rish",
+  "referralQRUnavailable": "QR kod mavjud emas",
+  "referralShareInvitationTitle": "Duality VPN-ga taklif",
+  "referralShareShareLink": "Havolani baham ko'rish",
+  "referralShareShareQR": "QR-ni baham ko'rish",
+  "referralShareSubject": "Duality VPN-ni sinab ko'ring",
+  "referralShareTitle": "Baham ko'rish havolalari",
+  "referralSubtitle": "Duality VPN-ni do'stlaringiz bilan baham ko'ring va ular ro'yxatdan o'tganda ikkalangiz ham bepul trafik olasiz.",
+  "referralTitle": "Do'stga tavsiya etish",
+  "routerComputer": "Router kompyuterdan sozlanadi. Havolani o'zingizga yuboring va uni o'sha yerda oching.",
+  "routerDescription": "VPN'ni routerda bir marta sozlang, shunda uydagi barcha qurilmalar, jumladan televizorlar va o'yin konsollari ham, u orqali ishlaydi.",
+  "routerOpenGuide": "Qo'llanmani ochish",
+  "routerSendLink": "Havolani o'zimga yuborish",
+  "routerSupported": "Hozircha OpenWrt o'rnatilgan routerlarda ishlaydi.",
+  "routerTitle": "Routerni sozlash",
+  "routingCustomRoutingTailorVPNGiftDescription": "Agar bildirishnomalarni hozir yoqsangiz",
+  "routingCustomRoutingTailorVPNGiftTitle": "Sovg'a sifatida {amount}GB",
+  "@routingCustomRoutingTailorVPNGiftTitle": {
+    "description": "%1$@ = free welcome gift GB from plans.free.welcomeGb (1).",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "routingCustomRoutingTailorVPNInstantlyDescription": "Agar VPN to'satdan uzilsa, darhol bildirishnoma olasiz",
+  "routingCustomRoutingTailorVPNInstantlyTitle": "Nosozliklar haqida darhol bilib oling",
+  "routingCustomRoutingTailorVPNMonitorTrafficDescription": "Qancha trafik qolganini har doim bilasiz",
+  "routingCustomRoutingTailorVPNMonitorTrafficTitle": "Trafikni kuzatish",
+  "routingCustomRoutingTailorVPNUpdatesDescription": "Xavfsizlik tuzatishlari va yangi funksiyalarni o'tkazib yubormaysiz",
+  "routingCustomRoutingTailorVPNUpdatesTitle": "Muhim yangilanishlarni oling",
+  "routingCustomRoutingCreateNewRule": "Yangisini yaratish",
+  "routingCustomRoutingYourRulesBypass": "Chetlab o'tish:",
+  "routingCustomRoutingYourRulesDirection": "Yo'nalish:",
+  "routingCustomRoutingYourRulesMainServer": "Asosiy server:",
+  "routingEmptyList": "Ro'yxat bo'sh",
+  "routingEmptyStateFeature1Description": "Mahalliy kontentga to'g'ridan-to'g'ri kirish uchun aniq davlatlar uchun VPN-ni chetlab o'ting",
+  "routingEmptyStateFeature1Title": "Davlatlarni chiqarib tashlash",
+  "routingEmptyStateFeature2Description": "Optimallashtirilgan kirish uchun aniq davlatlarni tanlangan serverlar orqali yo'naltiring",
+  "routingEmptyStateFeature2Title": "To'g'ridan-to'g'ri trafik",
+  "routingEmptyStateFeature3Description": "Turli ehtiyojlar uchun cheksiz maxsus marshrutlash konfiguratsiyalarini yarating",
+  "routingEmptyStateFeature3Title": "Bir nechta qoidalar",
+  "routingEmptyStateFeature4Description": "VPN trafigingiz har bir manzilga qanday yo'naltirilishini boshqaring",
+  "routingEmptyStateFeature4Title": "To'liq nazorat",
+  "routingUnnamedRule": "Nomsiz qoida",
+  "routingRoutingTitle": "Marshrutlash",
+  "routingOnboardingButtonTitle": "Yangi qoida yaratish",
+  "routingOnboardingDirectTrafficDescription": "Sevimli onlayn resurslaringizni o'z davlatingiz orqali yo'naltirish bilan yaqinlashtiring",
+  "routingOnboardingExcludeCountriesDescription": "Tanlangan davlatlardan mahalliy trafik VPN tunnelidan tashqariga chiqadi",
+  "routingOnboardingExcludeEverythingDescription": "Qaysi yo'nalishlar VPN-dan foydalanishini moslashtiring",
+  "routingOnboardingExcludeEverythingTitle": "Barchasini chiqarib tashlash",
+  "selectedServerUpgradeButtonTitle": "Premium-ga o'tish",
+  "settingsAboutSection": "Ilova haqida",
+  "settingsKillSwitchDescription": "VPN yoniq turganda, aloqa uzilsa ham, VPN'dan tashqaridagi barcha trafikni bloklaydi. Mahalliy tarmoqdagi qurilmalar ochiq qoladi.",
+  "settingsKillSwitchSystemDescription": "Android VPN'dan tashqaridagi trafikni faqat tizimning VPN sozlamalarida Duality VPN uchun \"Doimiy VPN\" va \"VPN'siz ulanishlarni bloklash\" yoqilgan bo'lsa bloklaydi.",
+  "settingsKillSwitchTitle": "Kill switch",
+  "settingsNew": "Yangi",
+  "settingsNotifications": "Bildirishnomalar",
+  "settingsPrivacyPolicy": "Maxfiylik siyosati",
+  "settingsProfileSection": "Profil sozlamalari",
+  "settingsRateUs": "Bizni baholang",
+  "settingsSelectServer": "Server tanlash",
+  "settingsSubscriptions": "Obunalar",
+  "settingsTermsOfService": "Shartlar va qoidalar",
+  "settingsTitle": "Sozlamalar",
+  "sigInContinue": "Quyidagilar orqali davom eting",
+  "sigInOr": "Yoki",
+  "signInForgotPassword": "Parolni unutdingizmi?",
+  "signInNoAccountPrompt": "Hisobingiz yo'qmi?",
+  "signInNoAccountSignUp": "Ro'yxatdan o'tish",
+  "signInTitleButton": "Kirish",
+  "signInWelcome": "Qaytib kelganingizdan xursandmiz",
+  "signInWelcomeSubtitle": "Duality VPN-ga kiring",
+  "signUpAccountPrompt": "Sizda allaqachon hisob bormi?",
+  "signUpAccountSignIn": "Kirish",
+  "signUpRegistrationBandwidth": "{arg1}ga roziman: bu ma'lumotlar xizmat va tarmoqni yaxshilash uchun yig'iladi.",
+  "@signUpRegistrationBandwidth": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "signUpRegistrationBandwidthPolicy": "Tarmoq o'tkazish qobiliyati ma'lumotlarini yig'ish siyosati",
+  "signUpRegistrationPrivacy": "{arg1}ga roziman.",
+  "@signUpRegistrationPrivacy": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "signUpRegistrationPrivacyPolicy": "Maxfiylik siyosati",
+  "signUpRegistrationToC": "{arg1}ga roziman: xizmatdan qaysi mamlakatda foydalansam, o'sha mamlakat qonunlarini buzmayman va xizmat uchun to'layman.",
+  "@signUpRegistrationToC": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "signUpRegistrationWelcome": "Ro'yxatdan o'tish",
+  "signUpSubtitle": "Duality VPN-dan foydalanish uchun hisob yarating.",
+  "signUpTitleButton": "Ro'yxatdan o'tish",
+  "signUpWelcome": "Xush kelibsiz",
+  "signUpWithApple": "Apple orqali ro'yxatdan o'tish",
+  "signUpWithEmail": "Elektron pochta orqali ro'yxatdan o'tish",
+  "signUpWithGoogle": "Google orqali ro'yxatdan o'tish",
+  "subscriptionsBasicDescription": "Butun dunyo bo'ylab serverlarga kirish",
+  "subscriptionsBasicDescription2": "Cheksiz tezlik",
+  "subscriptionsBasicDescription3": "1 serverda cheklangan miqdordagi foydalanuvchilar",
+  "subscriptionsFeatureNoLogs": "Loglarsiz",
+  "subscriptionsFeatureUpTo": "{count} ta qurilmagacha",
+  "@subscriptionsFeatureUpTo": {
+    "description": "%1$@ = maxDevices from plans (marketing metadata, not backend-enforced).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "subscriptionsFreeActiveUntil": "Faol:",
+  "subscriptionsFreeLifetimeSubscription": "Umrbod obuna:",
+  "subscriptionsFreeRenewalDate": "Yangilash sanasi:",
+  "subscriptionsMonthlyLabel": "oyiga",
+  "subscriptionsPackageUnlimited": "Cheksiz trafik",
+  "@subscriptionsPackageUnlimited": {
+    "description": "Basic monthly data grant. Paid tiers are unlimited (plans.basic bandwidthModel=unlimited)."
+  },
+  "subscriptionsPremiumDescription": "Barcha asosiy xususiyatlar",
+  "subscriptionsPremiumDescription3": "GeoIP marshrutlash",
+  "subscriptionsPurchasePending": "Xaridingiz qayta ishlanmoqda. To'lov tasdiqlanishi bilan u faollashtiriladi.",
+  "subscriptionsRenewalTerms": "{price} {period}, avtomatik yangilanadi. Istalgan vaqtda Sozlamalarda bekor qiling.",
+  "@subscriptionsRenewalTerms": {
+    "description": "%1$@ = billed price of the selected subscription, %2$@ = Subscriptions.Monthly.label or Subscriptions.Yearly.label.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "subscriptionsSegmentMonthly": "Oylik",
+  "subscriptionsSegmentYearly": "Yillik",
+  "subscriptionsSubscriptionsTitle": "Obuna",
+  "subscriptionsYearlyLabel": "yiliga",
+  "subscriptionsButtonTitle": "Sotib olish",
+  "subscriptionsTitle": "Tariflar",
+  "vpnErrorConfigurationVerificationFailed": "Ichki xato tufayli xizmatlarimizni hozir taqdim eta olmaymiz.",
+  "vpnErrorExplicitlyCancelled": "Operatsiya bekor qilindi.",
+  "vpnErrorFileWritingDenied": "Fayl yozish ruxsati rad etildi.",
+  "windowActionCloseNoButtonTitle": "Yo'q",
+  "windowActionCloseTitle": "Haqiqatan ham Duality VPN-dan chiqmoqchimisiz? VPN aloqasi to'xtatiladi.",
+  "windowActionCloseYesButtonTitle": "Ha",
+  "subscriptionErrorInvalidProduct": "Mahsulot ma'lumotlari yaroqsiz.",
+  "subscriptionErrorNetwork": "Tarmoq xatosi yuz berdi. Aloqani tekshiring.",
+  "@subscriptionErrorNetwork": {
+    "description": "Subscription error messages"
+  },
+  "subscriptionErrorPaymentFailed": "To'lov muvaffaqiyatsiz. Qayta urinib ko'ring.",
+  "subscriptionErrorProductFetchFailed": "Mahsulot ma'lumotlarini olish mumkin emas.",
+  "subscriptionErrorRestorePurchasesFailed": "Oldingi xaridlarni tiklash muvaffaqiyatsiz.",
+  "subscriptionErrorServer": "Server xatosi yuz berdi. Keyinroq qayta urinib ko'ring.",
+  "subscriptionErrorValidationFailed": "Tekshirish muvaffaqiyatsiz. Ma'lumotlaringizni tekshiring."
+}

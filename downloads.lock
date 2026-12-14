@@ -1,0 +1,48 @@
+# What a build of this repository takes from outside it. scripts/fetch.sh (`make fetch`, and
+# Gradle before every build) puts each block in place. Format: see the top of scripts/fetch.sh.
+
+[geoip.dat]
+what    = IP ranges by country, for routing rules
+source  = v2fly/geoip
+licence = CC BY-SA 4.0
+url     = https://github.com/v2fly/geoip/releases/download/202602050222/geoip.dat
+sha256  = 838ab094bc01b9bafc849ce70c6f439dcb158d0c0dd41441ddb3c38d4d9ef563
+to      = android/app/src/main/assets/geo/geoip.dat
+
+[geosite.dat]
+what    = domain lists, for routing rules (published there as dlc.dat)
+source  = v2fly/domain-list-community
+licence = MIT
+url     = https://github.com/v2fly/domain-list-community/releases/download/20260210190702/dlc.dat
+sha256  = 62db36a9cd8ceccc5ef972f6d5e34bf07b0cde1bfa884ed7afc36da50004edf6
+to      = android/app/src/main/assets/geo/geosite.dat
+
+[libxray.aar]
+what    = tunnel library, built from android/xray/libxray-src
+source  = dualityvpn/artifacts
+licence = Xray-core MPL-2.0, tun2socks MIT
+url     = https://github.com/dualityvpn/artifacts/releases/download/libxray-android-2026.12/libxray.aar
+sha256  = 9b5b1bad2c3907d5e4ee0c167fec246b48da7fa5a80e54499d52737ed0006989
+to      = android/xray/libXray/libxray.aar
+
+# Illustrations and launcher icon: the operator's private assets repository. The artwork is
+# licensed from a third party; the licence does not allow redistribution. Also the product
+# catalogue (catalog/), from which scripts/generate_l10n.sh generates product_config.dart.
+# Without access the stand-ins from placeholders/ are copied, product_config.dart among them.
+[private assets]
+platform = android
+tag      = v31
+
+# The Windows tunnel (README, "Windows"): the official release of Xray-core for Windows x64, at
+# the version of the Android tunnel library (android/xray/libxray-src/go.mod). The archive holds
+# xray.exe, wintun.dll (the Wintun driver library of WireGuard LLC, which Xray-core loads for its
+# `tun` inbound), geoip.dat, geosite.dat and the licences; windows/CMakeLists.txt installs them
+# next to duality.exe. Taken only with FETCH_TARGET=windows.
+[xray-windows]
+what    = Xray-core for Windows x64: xray.exe, wintun.dll, geoip.dat, geosite.dat, licences
+source  = XTLS/Xray-core v26.2.6
+licence = Xray-core MPL-2.0; wintun.dll Wintun prebuilt binaries licence (LICENSE-wintun.txt: may be redistributed with software that uses it only through its API); geoip.dat CC BY-SA 4.0; geosite.dat MIT
+url     = https://github.com/XTLS/Xray-core/releases/download/v26.2.6/Xray-windows-64.zip
+sha256  = 50e0e08032f3ff4d14c46c9adb3edc7a969fbbbc54a9188cce71378e23ed3eaa
+unpack  = windows/tunnel
+target  = windows

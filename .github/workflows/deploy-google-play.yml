@@ -1,0 +1,307 @@
+name: Build and Deploy APK
+
+# Uploading replaces the APK that dualityvpn.io links to, so it is a release: it runs
+# when started by hand or when a version tag is pushed, never on an ordinary merge.
+# (On 12 Oct 2026 two merges to develop put a second, different "1.1.20 (29)" on the
+# CDN an hour after the release.)
+#
+# A tag android-v1.2.3 releases the APK alone; a common tag v1.2.3 releases the APK and the
+# Windows zip (deploy-windows.yml) at once and gives both a GitHub Release
+# (docs/ANDROID_RELEASE.md, "Releasing both").
+on:
+  push:
+    tags:
+      - 'android-v*'
+      - 'v[0-9]*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Two uploads must not overlap: the second waits for the first.
+concurrency:
+  group: deploy-android-apk
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    # A release tag, or a manual run of the workflow file on the default branch (or on a release
+    # tag). A run started from any other branch stops here, before any step can read a secret.
+    if: >-
+      startsWith(github.ref, 'refs/tags/android-v')
+      || startsWith(github.ref, 'refs/tags/v')
+      || (github.event_name == 'workflow_dispatch'
+          && github.ref == format('refs/heads/{0}', github.event.repository.default_branch))
+    runs-on: ubuntu-latest
+    environment: prod
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      # A release tag names the version it publishes; it must be the versionName of
+      # pubspec.yaml (or the whole version with +build), or the job stops here.
+      - name: Check the tag against pubspec.yaml
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          tag_version="${TAG#android-}"
+          tag_version="${tag_version#v}"
+          pubspec_version=$(grep '^version:' pubspec.yaml | awk '{print $2}')
+          if [ "$tag_version" != "${pubspec_version%%+*}" ] && [ "$tag_version" != "$pubspec_version" ]; then
+            echo "::error::The tag $TAG names version $tag_version, but pubspec.yaml has $pubspec_version. Tag the commit whose pubspec.yaml has that version."
+            exit 1
+          fi
+          echo "tag $TAG matches pubspec.yaml version $pubspec_version"
+
+      # Nothing of the project's configuration is in the repository: the build-time
+      # values, the Firebase project file and the addresses of the build assets come
+      # from repository secrets (docs/ANDROID_RELEASE.md, "GitHub Actions secrets").
+      - name: Check required secrets
+        env:
+          ENV_PROD_JSON: ${{ secrets.ENV_PROD_JSON }}
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+          DO_SPACES_BUCKET: ${{ secrets.DO_SPACES_BUCKET }}
+          DO_SPACES_REGION: ${{ secrets.DO_SPACES_REGION }}
+          ASSETS_REPO_URL: ${{ secrets.ASSETS_REPO_URL }}
+        run: |
+          missing=0
+          for name in ENV_PROD_JSON GOOGLE_SERVICES_JSON DO_SPACES_BUCKET DO_SPACES_REGION ASSETS_REPO_URL; do
+            if [ -z "${!name}" ]; then
+              echo "::error::The secret $name is empty (docs/ANDROID_RELEASE.md, GitHub Actions secrets)."
+              missing=1
+            fi
+          done
+          exit $missing
+
+      # Everything the build takes from outside the repository is listed in downloads.lock:
+      # the geo databases and the tunnel library (public files, checked by SHA-256) and the
+      # artwork and the product catalogue (README, "What a build downloads"). ASSETS_REPO_URL is an https URL of the
+      # private assets repository with a read-only token; the script clones the tag named in
+      # downloads.lock into .assets-cache/ and copies the files in. The Gradle build runs the
+      # same script again and finds everything in place. The URL is never echoed.
+      - name: Fetch what the build downloads
+        env:
+          ASSETS_REPO_URL: ${{ secrets.ASSETS_REPO_URL }}
+        run: sh scripts/fetch.sh --require-real
+
+      # The product constants (lib/generated/product_config.dart) are generated from the
+      # catalogue the step above put in catalog/, by the generator of the `config` submodule
+      # (README, "Strings and product constants"). The config repository is public, so the
+      # submodule is checked out without a token. The Gradle build runs the generator again and
+      # finds the file up to date.
+      - name: Generate the product constants from the catalogue
+        run: |
+          set -euo pipefail
+          GIT_TERMINAL_PROMPT=0 git submodule update --init config
+          bash scripts/generate_l10n.sh --constants --require-real
+
+      # ENV_PROD_JSON holds the whole env/prod.json (keys: env/example.json),
+      # GOOGLE_SERVICES_JSON the whole android/app/google-services.json.
+      - name: Write env/prod.json and google-services.json from secrets
+        env:
+          ENV_PROD_JSON: ${{ secrets.ENV_PROD_JSON }}
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          set -euo pipefail
+          mkdir -p env
+          printf '%s' "$ENV_PROD_JSON" > env/prod.json
+          printf '%s' "$GOOGLE_SERVICES_JSON" > android/app/google-services.json
+          for pair in ENV_PROD_JSON:env/prod.json GOOGLE_SERVICES_JSON:android/app/google-services.json; do
+            if ! python3 -c 'import json, sys; json.load(open(sys.argv[1]))' "${pair#*:}" 2>/dev/null; then
+              echo "::error::The secret ${pair%%:*} is not valid JSON."
+              exit 1
+            fi
+          done
+          # A build with the keys of an older env file would have no backend address.
+          python3 - <<'PY'
+          import json, sys
+          have = set(json.load(open("env/prod.json")))
+          want = set(json.load(open("env/example.json")))
+          if have != want:
+              print("::error::ENV_PROD_JSON does not have the keys of env/example.json. "
+                    f"Missing: {sorted(want - have)}. Unknown: {sorted(have - want)}.")
+              sys.exit(1)
+          # The App Links of AndroidManifest.xml take their hosts and path prefix from these
+          # (android/app/build.gradle.kts); without them the release claims example hosts.
+          values = json.load(open("env/prod.json"))
+          empty = [k for k in ("website_url", "appsflyer_one_link_domain", "appsflyer_one_link_id") if not values[k]]
+          if empty:
+              print(f"::error::ENV_PROD_JSON has empty values for {empty}.")
+              sys.exit(1)
+          PY
+
+      # The runner starts with about 14 GB free; the release build (Gradle caches,
+      # NDK, a 91 MB native library, four ABIs) needs more and died with
+      # "No space left on device". These preinstalled toolchains are not used here.
+      - name: Free disk space
+        run: |
+          df -h / | tail -1
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift \
+            /usr/local/share/boost /opt/hostedtoolcache/CodeQL /usr/local/lib/node_modules
+          sudo docker image prune --all --force >/dev/null 2>&1 || true
+          df -h / | tail -1
+
+      - name: Setup Java
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version: '3.35.3'
+          channel: 'stable'
+          cache: true
+
+      - name: Get Flutter dependencies
+        run: flutter pub get
+
+      - name: Generate localization files
+        run: flutter pub run intl_utils:generate
+
+      - name: Generate code (freezed, json_serializable)
+        run: flutter pub run build_runner build --delete-conflicting-outputs
+
+      # The action's default package list still names 'tools', which sdkmanager no
+      # longer has; that failed this step on every run.
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3.2.2
+        with:
+          packages: 'platform-tools'
+
+      - name: Setup Android keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_STORE_PASSWORD: ${{ secrets.KEYSTORE_STORE_PASSWORD }}
+          KEYSTORE_KEY_PASSWORD: ${{ secrets.KEYSTORE_KEY_PASSWORD }}
+          KEYSTORE_KEY_ALIAS: ${{ secrets.KEYSTORE_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > android/app/upload-keystore.jks
+          {
+            echo "storePassword=$KEYSTORE_STORE_PASSWORD"
+            echo "keyPassword=$KEYSTORE_KEY_PASSWORD"
+            echo "keyAlias=$KEYSTORE_KEY_ALIAS"
+            echo "storeFile=upload-keystore.jks"
+          } > android/key.properties
+
+      - name: Get version from pubspec
+        id: version
+        run: |
+          VERSION=$(grep '^version:' pubspec.yaml | awk '{print $2}')
+          echo "VERSION=$VERSION" >> $GITHUB_OUTPUT
+          echo "Building version: $VERSION"
+
+      - name: Configure Gradle for CI
+        run: |
+          mkdir -p ~/.gradle
+          echo "org.gradle.daemon=false" >> ~/.gradle/gradle.properties
+          echo "org.gradle.parallel=false" >> ~/.gradle/gradle.properties
+          echo "org.gradle.workers.max=2" >> ~/.gradle/gradle.properties
+          echo "org.gradle.jvmargs=-Xmx3g -XX:+HeapDumpOnOutOfMemoryError" >> ~/.gradle/gradle.properties
+
+      - name: Clean and Build APK
+        run: |
+          flutter clean
+          flutter pub get
+          flutter build apk --flavor prod -t lib/main.dart --dart-define-from-file=env/prod.json --release
+
+      - name: Upload APK to DigitalOcean Spaces (versioned)
+        uses: BetaHuhn/do-spaces-action@47f34d70b97cced8e8dbb50e2ecfaaf4381593a7 # v2.0.146
+        with:
+          access_key: ${{ secrets.DO_SPACES_ACCESS_KEY }}
+          secret_key: ${{ secrets.DO_SPACES_SECRET_KEY }}
+          space_name: ${{ secrets.DO_SPACES_BUCKET }}
+          space_region: ${{ secrets.DO_SPACES_REGION }}
+          source: build/app/outputs/flutter-apk/app-prod-release.apk
+          out_dir: android/duality-${{ steps.version.outputs.VERSION }}.apk
+
+      - name: Upload APK to DigitalOcean Spaces (latest)
+        uses: BetaHuhn/do-spaces-action@47f34d70b97cced8e8dbb50e2ecfaaf4381593a7 # v2.0.146
+        with:
+          access_key: ${{ secrets.DO_SPACES_ACCESS_KEY }}
+          secret_key: ${{ secrets.DO_SPACES_SECRET_KEY }}
+          space_name: ${{ secrets.DO_SPACES_BUCKET }}
+          space_region: ${{ secrets.DO_SPACES_REGION }}
+          source: build/app/outputs/flutter-apk/app-prod-release.apk
+          out_dir: ""
+
+      # The CDN keeps a file for an hour (cache-control: max-age=3600), so without this
+      # the site serves the previous APK until the cache expires. Needs the repository
+      # secret DIGITALOCEAN_ACCESS_TOKEN (a DigitalOcean API token that may purge the
+      # CDN); without it the step says so and the old behaviour remains.
+      - name: Purge the CDN cache for the APK
+        env:
+          DO_TOKEN: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
+          CDN_ORIGIN: ${{ secrets.DO_SPACES_BUCKET }}.${{ secrets.DO_SPACES_REGION }}.digitaloceanspaces.com
+        run: |
+          set -euo pipefail
+          if [ -z "$DO_TOKEN" ]; then
+            echo "DIGITALOCEAN_ACCESS_TOKEN is not set: the CDN serves the previous APK for up to an hour."
+            exit 0
+          fi
+          api=https://api.digitalocean.com/v2/cdn/endpoints
+          id=$(curl -fsS -H "Authorization: Bearer $DO_TOKEN" "$api?per_page=200" \
+            | python3 -c 'import json, os, sys; print(next(e["id"] for e in json.load(sys.stdin)["endpoints"] if e["origin"] == os.environ["CDN_ORIGIN"]))')
+          curl -fsS -X DELETE -H "Authorization: Bearer $DO_TOKEN" -H "Content-Type: application/json" \
+            -d '{"files": ["app-prod-release.apk"]}' "$api/$id/cache"
+          echo "purged app-prod-release.apk from the CDN cache"
+
+      # The signed APK is not kept as a workflow artifact for its own sake: the release is the copy
+      # on the CDN. A common tag hands it to the github-release job below for one day.
+      - name: Hand the APK to the GitHub Release job
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release-android
+          path: build/app/outputs/flutter-apk/app-prod-release.apk
+          retention-days: 1
+
+  # A common release tag (v1.2.3, docs/WINDOWS_RELEASE.md and docs/ANDROID_RELEASE.md, "Releasing
+  # both") also gets a GitHub Release with the files of both platforms. The Android and the
+  # Windows workflow run at the same time for the same tag, so the release is created by
+  # whichever gets there first and the other only adds its files.
+  github-release:
+    needs: build-and-deploy
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 10
+    # The Android and the Windows job of one tag add their files to the same draft, one at a time.
+    concurrency:
+      group: github-release-${{ github.ref_name }}
+      cancel-in-progress: false
+    steps:
+      - name: Checkout the release script
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/github_release.sh
+          sparse-checkout-cone-mode: false
+
+      - name: Download the build
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: release-android
+          path: release
+
+      - name: Create or update the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd release
+          name="DualityVPN-android-${TAG#v}.apk"
+          mv app-prod-release.apk "$name"
+          sha256sum "$name" > "$name.sha256"
+          sh ../scripts/github_release.sh
