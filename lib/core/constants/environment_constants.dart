@@ -1,5 +1,5 @@
-/// Build-time values: `--dart-define-from-file env/<env>.json`. The keys are listed in
-/// `env/example.json`; the key names are shared with the iOS app. A value the build did not get is
+/// Build-time values: `--dart-define-from-file deps/env/<env>.json`. The keys are listed in
+/// `deps/env/example.json`; the key names are shared with the iOS app. A value the build did not get is
 /// an empty string.
 abstract class EnvironmentConstants {
   static const environment = String.fromEnvironment('env');

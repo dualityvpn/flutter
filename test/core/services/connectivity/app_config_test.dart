@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('AppConfig', () {
-    // What env/dev.json and env/prod.json give a build, with example hosts.
+    // What deps/env/dev.json and deps/env/prod.json give a build, with example hosts.
     final staging = AppConfig.fromBuildValues(
       environment: 'dev',
       touchEndpoint: 'https://api.example.com',

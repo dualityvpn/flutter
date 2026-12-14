@@ -59,7 +59,7 @@ class AppConfigServiceImpl implements AppConfigService {
     if (_defaultEndpoint.isEmpty) {
       debugPrint(
         'AppConfigService: no API endpoint. api_endpoints is absent from the '
-        'build-time values (env/example.json lists the keys)',
+        'build-time values (deps/env/example.json lists the keys)',
       );
     }
   }

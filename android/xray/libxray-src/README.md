@@ -37,7 +37,7 @@ gomobile bind -v -target=android -androidapi=21 -o ../libXray/libxray.aar .
 ```
 
 The output path `android/xray/libXray/libxray.aar` is the one Gradle reads; a release build of
-the library is pinned there in `downloads.lock` (see the README of the repository). There is no
+the library is pinned there in `deps/downloads.lock` (see the README of the repository). There is no
 `-javapkg`: the Kotlin code imports the classes as `libXray.LibXray`, the Java package gomobile
 derives from the Go package name.
 

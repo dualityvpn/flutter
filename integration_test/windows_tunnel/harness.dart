@@ -2,9 +2,9 @@ import 'dart:io';
 
 import 'scenarios.dart';
 
-/// The Windows tunnel test, run by `tools/windows_tunnel_test/run.ps1` (README, "Windows"):
+/// The Windows tunnel test, run by `integration_test/windows_tunnel/run.ps1` (README, "Windows"):
 ///
-///     dart run tools/windows_tunnel_test/harness.dart --bin=windows\tunnel --work=C:\duality-tunnel-test
+///     dart run integration_test/windows_tunnel/harness.dart --bin=windows\tunnel --work=C:\duality-tunnel-test
 ///         [--app=build\windows\x64\runner\Debug\duality.exe] [--hold-minutes=10] [--cycles=20]
 ///         [--only=a,b,g] [--network-change=route|adapter]
 ///

@@ -1,5 +1,5 @@
 # Checks of every push and pull request. They need no secret, so a pull request from a fork
-# runs them as they are (the artwork is replaced by the stand-ins from placeholders/). Every
+# runs them as they are (the artwork is replaced by the stand-ins from deps/placeholders/). Every
 # step blocks: a failing analyse or test fails the check.
 
 name: CI
@@ -28,12 +28,12 @@ jobs:
           flutter-version: 3.35.7
           cache: true
 
-      # What a build downloads is listed in downloads.lock. Without the private assets
-      # repository the script copies the stand-ins from placeholders/, so the asset
+      # What a build downloads is listed in deps/downloads.lock. Without the private assets
+      # repository the script copies the stand-ins from deps/placeholders/, so the asset
       # folders named in pubspec.yaml exist for analyze and tests, and so does
       # lib/generated/product_config.dart: the constants of the example catalogue.
       - name: Fetch what the build downloads
-        run: sh scripts/fetch.sh
+        run: sh deps/fetch.sh
 
       - name: Install dependencies
         run: flutter pub get

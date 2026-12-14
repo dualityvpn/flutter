@@ -60,10 +60,10 @@ app.*.map.json
 *.g.dart
 lib/core/di/injectable.config.dart
 # lib/generated/ is written by intl_utils, and product_config.dart by scripts/generate_l10n.sh from
-# the product catalogue (its stand-in is in placeholders/).
+# the product catalogue (its stand-in is in deps/placeholders/).
 lib/generated/*
 
-# The tunnel library: put in place by scripts/fetch.sh (downloads.lock) or built by
+# The tunnel library: put in place by deps/fetch.sh (deps/downloads.lock) or built by
 # `make libxray` (gomobile also writes the sources jar).
 /android/xray/libXray/libxray.aar
 /android/xray/libXray/libxray-sources.jar
@@ -71,13 +71,13 @@ lib/generated/*
 # Auto-generated Linux Flutter files
 /linux/
 
-# The geo databases, put in place by scripts/fetch.sh (downloads.lock).
+# The geo databases, put in place by deps/fetch.sh (deps/downloads.lock).
 /android/app/src/main/assets/geo
 
 # Environment and secrets
-# Build-time values (--dart-define-from-file). env/example.json lists the keys.
-/env/*.json
-!/env/example.json
+# Build-time values (--dart-define-from-file). deps/env/example.json lists the keys.
+/deps/env/*.json
+!/deps/env/example.json
 # Firebase project. android/app/google-services.example.json stands in for the real
 # file (android/app/build.gradle.kts); firebase.json is written by `make firebase-init`.
 /firebase.json
@@ -102,15 +102,15 @@ server_configs/
 obj/
 
 # Licensed artwork and the launcher icon: not in the repository (README, "What a build
-# downloads"). scripts/fetch.sh puts the real files or the stand-ins from placeholders/ here.
+# downloads"). deps/fetch.sh puts the real files or the stand-ins from deps/placeholders/ here.
 /.assets-cache/
-# The product catalogue, put here by scripts/fetch.sh from the private assets.
+# The product catalogue, put here by deps/fetch.sh from the private assets.
 /catalog/
 /assets/images/*.png
 /assets/images/2.0x/*.png
 /assets/images/3.0x/*.png
 /android/app/src/main/ic_launcher-playstore.png
 /android/app/src/main/res/mipmap-*dpi/ic_launcher*.webp
-# The application id on Google Play, put here by scripts/fetch.sh from the private assets
+# The application id on Google Play, put here by deps/fetch.sh from the private assets
 # (android/identity.example.properties stands in for it).
 /android/identity.properties

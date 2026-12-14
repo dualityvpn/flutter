@@ -43,9 +43,9 @@ lib/
 - Build-time via `String.fromEnvironment()` (`env`, `api_endpoints`, `adapty_api_key`,
   encryption creds, `firebase_*`) in `core/constants/environment_constants.dart`. Backend
   addresses, keys and ids of the project are read from there and never written as literals;
-  the key names are shared with the iOS app (`env/example.json`).
+  the key names are shared with the iOS app (`deps/env/example.json`).
 - **No `.env` committed**; secrets passed at build time by CI. The `--dart-define-from-file`
-  inputs `env/dev.json` / `env/prod.json` are gitignored; `env/example.json` lists the keys.
+  inputs `deps/env/dev.json` / `deps/env/prod.json` are gitignored; `deps/env/example.json` lists the keys.
 
 ## Naming
 
@@ -58,8 +58,8 @@ lib/
 
 - Heavy codegen: `flutter pub run build_runner build --delete-conflicting-outputs`,
   `intl_utils:generate`. Run before build; don't commit stale generated output.
-- Tests: `test/` (unit — HTTP interceptors, connectivity), `integration_test/` + `test_driver/`
-  (E2E with screenshots). Localized user strings via `S.current.key`.
+- Tests: `test/` (unit — HTTP interceptors, connectivity), `integration_test/`
+  (E2E with screenshots; driver `integration_test/driver.dart`). Localized user strings via `S.current.key`.
 - CI: `main.yml` (analyze + test on every push and pull request), `android-release.yml`
   (manual release, see `docs/ANDROID_RELEASE.md`), `deploy-google-play.yml` (build+sign+upload of the
   APK to the CDN: started by hand or by an `android-v*` tag, never by a merge), `build-windows.yml`

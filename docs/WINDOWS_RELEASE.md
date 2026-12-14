@@ -15,16 +15,16 @@ How the Windows app reaches the website's download: the same model as the Androi
    both") or by hand on the default branch, before any step reads a secret; for a tag, checks the
    tag's version against `pubspec.yaml`.
 2. Checks the secrets (below).
-3. `FETCH_TARGET=windows sh scripts/fetch.sh --require-real` (Git Bash): the Xray-core release for
+3. `FETCH_TARGET=windows sh deps/fetch.sh --require-real` (Git Bash): the Xray-core release for
    Windows, the geo data, and from the private assets repository the real artwork and the product
    catalogue. A missing real file fails the release.
 4. Checks out the `config` submodule (a public repository, no token) and generates the product
    constants (`scripts/generate_l10n.sh --constants --require-real`).
 5. Makes `windows/runner/resources/app_icon.ico` from the real launcher icon
    (`scripts/make_windows_icon.ps1`, .NET only). The committed icon is made from the stand-in.
-6. Writes `env/prod.json` from `ENV_PROD_JSON` (never printed) and fails when its keys differ from
-   `env/example.json`.
-7. `flutter build windows --release --dart-define-from-file env/prod.json` (Flutter 3.35.3, the
+6. Writes `deps/env/prod.json` from `ENV_PROD_JSON` (never printed) and fails when its keys differ from
+   `deps/env/example.json`.
+7. `flutter build windows --release --dart-define-from-file deps/env/prod.json` (Flutter 3.35.3, the
    pin of the other workflows). `flutter test` is not run here: CI (`main.yml`) runs it on every
    push.
 8. Packages `DualityVPN-windows-x64-<versionName>+<build>.zip` (version from `pubspec.yaml`) with

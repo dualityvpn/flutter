@@ -61,14 +61,14 @@ void main() {
 
     test('env files share one set of keys', () {
       final envs = [
-        'env/example.json',
-        ...['env/prod.json', 'env/dev.json'].where((path) => File(path).existsSync()),
+        'deps/env/example.json',
+        ...['deps/env/prod.json', 'deps/env/dev.json'].where((path) => File(path).existsSync()),
       ];
       Set<String> keysOf(String path) =>
           (jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>).keys.toSet();
 
       for (final env in envs) {
-        expect(keysOf(env), keysOf('env/example.json'), reason: env);
+        expect(keysOf(env), keysOf('deps/env/example.json'), reason: env);
       }
     });
   });

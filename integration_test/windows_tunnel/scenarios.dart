@@ -69,7 +69,7 @@ final class TestOptions {
   /// How many times the connect-disconnect scenario cycles.
   final int cycles;
 
-  /// The test build of the app (tools/windows_tunnel_test/app_main.dart), for the scenario
+  /// The test build of the app (integration_test/windows_tunnel/app_main.dart), for the scenario
   /// that kills the app. Null skips it.
   final String? appExecutable;
 

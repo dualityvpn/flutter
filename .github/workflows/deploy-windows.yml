@@ -97,8 +97,8 @@ jobs:
         with:
           python-version: '3.12'
 
-      # downloads.lock: the geo data, the Xray-core release for Windows (FETCH_TARGET=windows)
-      # and, from the private assets repository at the tag of downloads.lock, the real artwork and
+      # deps/downloads.lock: the geo data, the Xray-core release for Windows (FETCH_TARGET=windows)
+      # and, from the private assets repository at the tag of deps/downloads.lock, the real artwork and
       # the product catalogue. A missing real file fails the release (--require-real). The URL
       # of the assets repository holds a read-only token and is never echoed.
       - name: Fetch what the build downloads
@@ -106,7 +106,7 @@ jobs:
           ASSETS_REPO_URL: ${{ secrets.ASSETS_REPO_URL }}
           FETCH_TARGET: windows
           PYTHON: python
-        run: sh scripts/fetch.sh --require-real
+        run: sh deps/fetch.sh --require-real
 
       # As in deploy-google-play.yml: the config repository is public, so the submodule is checked
       # out without a token.
@@ -124,25 +124,25 @@ jobs:
         shell: pwsh
         run: ./scripts/make_windows_icon.ps1
 
-      # ENV_PROD_JSON holds the whole env/prod.json (keys: env/example.json). It is written to a
+      # ENV_PROD_JSON holds the whole deps/env/prod.json (keys: deps/env/example.json). It is written to a
       # file and never printed.
-      - name: Write env/prod.json from the secret
+      - name: Write deps/env/prod.json from the secret
         env:
           ENV_PROD_JSON: ${{ secrets.ENV_PROD_JSON }}
         run: |
           set -euo pipefail
           mkdir -p env
-          printf '%s' "$ENV_PROD_JSON" > env/prod.json
+          printf '%s' "$ENV_PROD_JSON" > deps/env/prod.json
           python - <<'PY'
           import json, sys
           try:
-              values = json.load(open("env/prod.json"))
+              values = json.load(open("deps/env/prod.json"))
           except ValueError:
               print("::error::The secret ENV_PROD_JSON is not valid JSON.")
               sys.exit(1)
-          want = set(json.load(open("env/example.json")))
+          want = set(json.load(open("deps/env/example.json")))
           if set(values) != want:
-              print("::error::ENV_PROD_JSON does not have the keys of env/example.json. "
+              print("::error::ENV_PROD_JSON does not have the keys of deps/env/example.json. "
                     f"Missing: {sorted(want - set(values))}. Unknown: {sorted(set(values) - want)}.")
               sys.exit(1)
           if not values["website_url"] or not values["api_endpoints"]:
@@ -180,7 +180,7 @@ jobs:
           echo "Building version: $VERSION"
 
       - name: Build
-        run: flutter build windows --release --dart-define-from-file env/prod.json
+        run: flutter build windows --release --dart-define-from-file deps/env/prod.json
 
       # The zip holds one folder, "Duality VPN": the app, xray.exe, wintun.dll, the geo data, the
       # licences and README.txt. A .sha256 file goes next to it.

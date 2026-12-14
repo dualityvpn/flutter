@@ -5,7 +5,7 @@ import 'package:duality/core/services/vpn/windows/windows_tunnel_platform.dart';
 import 'package:duality/features/service_plan/domain/entities/connection_status.dart';
 
 /// The entry point of the test build of the app (`flutter build windows --debug
-/// -t tools/windows_tunnel_test/app_main.dart`): the same runner as the app (duality.exe, its
+/// -t integration_test/windows_tunnel/app_main.dart`): the same runner as the app (duality.exe, its
 /// manifest and the job object of child_process_job.cpp) and the same tunnel
 /// ([WindowsTunnelPlatform.forApp], xray.exe next to the executable), without sign-in and
 /// without a window. The tunnel test starts it with

@@ -1,12 +1,12 @@
 # The Windows build (README, "Windows"). Started by hand only (Actions > Windows > Run workflow):
 # hosted Windows runners are billed, so no push or pull request starts it.
 #
-# It needs no secret: the artwork is the stand-ins from placeholders/ and the build-time values
-# are env/example.json (example hosts, a fake Firebase project), so the app starts but cannot
+# It needs no secret: the artwork is the stand-ins from deps/placeholders/ and the build-time values
+# are deps/env/example.json (example hosts, a fake Firebase project), so the app starts but cannot
 # sign in to a real backend. The tunnel binaries come from the pinned Xray-core release in
-# downloads.lock. The artefact is the folder of duality.exe, unsigned, kept for 7 days.
+# deps/downloads.lock. The artefact is the folder of duality.exe, unsigned, kept for 7 days.
 #
-# `tunnel_test` also runs the tunnel test of tools/windows_tunnel_test (a local Xray server,
+# `tunnel_test` also runs the tunnel test of integration_test/windows_tunnel (a local Xray server,
 # no outside server) on the runner, which has administrator rights.
 
 name: Windows
@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       tunnel_test:
-        description: Also run the tunnel test (tools/windows_tunnel_test), about 25 minutes
+        description: Also run the tunnel test (integration_test/windows_tunnel), about 25 minutes
         type: boolean
         default: false
 
@@ -53,7 +53,7 @@ jobs:
       # Git Bash runs the script; FETCH_TARGET=windows adds the Xray-core release for Windows
       # (windows/tunnel), which windows/CMakeLists.txt installs next to duality.exe.
       - name: Fetch what the build downloads
-        run: FETCH_TARGET=windows sh scripts/fetch.sh
+        run: FETCH_TARGET=windows sh deps/fetch.sh
 
       - name: Install dependencies
         run: flutter pub get
@@ -68,7 +68,7 @@ jobs:
         run: flutter test
 
       - name: Build
-        run: flutter build windows --release --dart-define-from-file env/example.json
+        run: flutter build windows --release --dart-define-from-file deps/env/example.json
 
       - name: Check the bundle
         run: |
@@ -116,11 +116,11 @@ jobs:
 
       - name: Fetch what the build downloads
         shell: bash
-        run: FETCH_TARGET=windows sh scripts/fetch.sh
+        run: FETCH_TARGET=windows sh deps/fetch.sh
 
       - name: Tunnel test
         shell: pwsh
-        run: tools/windows_tunnel_test/run.ps1 -Work "$env:RUNNER_TEMP\tunnel-test"
+        run: integration_test/windows_tunnel/run.ps1 -Work "$env:RUNNER_TEMP\tunnel-test"
 
       # run.ps1 restores the network itself; this makes sure of it when the job was cut short.
       - name: Restore the network

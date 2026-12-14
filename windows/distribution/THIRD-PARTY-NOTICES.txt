@@ -4,7 +4,7 @@ Third-party components of Duality VPN for Windows
 Xray-core
   The proxy core (xray.exe).
   Licence: Mozilla Public License 2.0 (LICENSE-xray-core.txt).
-  Source: https://github.com/XTLS/Xray-core (the release named in downloads.lock).
+  Source: https://github.com/XTLS/Xray-core (the release named in deps/downloads.lock).
 
 Wintun
   The network adapter driver library (wintun.dll), shipped unmodified as it is

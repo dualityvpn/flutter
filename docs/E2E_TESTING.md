@@ -7,14 +7,14 @@ The app is always started with a **flavor** (Android build variant) and an **env
 
 | Flavor | Env file        | API stack | Used for |
 |--------|-----------------|-----------|----------|
-| `dev`  | `env/dev.json`  | **Test**: the staging API and connectivity config named in that file | development, **all E2E runs** |
-| `prod` | `env/prod.json` | **Production**: the API named in that file | releases only |
+| `dev`  | `deps/env/dev.json`  | **Test**: the staging API and connectivity config named in that file | development, **all E2E runs** |
+| `prod` | `deps/env/prod.json` | **Production**: the API named in that file | releases only |
 
 The backend addresses are the `api_touch_endpoint`, `api_endpoints` and
 `connectivity_config_url` values of the env file; the code holds none.
 
-Neither env file is in the repository. Copy `env/example.json` (the keys the code
-reads) to `env/dev.json` / `env/prod.json` and fill in the values; the Makefile
+Neither env file is in the repository. Copy `deps/env/example.json` (the keys the code
+reads) to `deps/env/dev.json` / `deps/env/prod.json` and fill in the values; the Makefile
 targets stop with a message when the file they need is missing.
 
 E2E always runs the `dev` pair (hardcoded in the `test-ui` Makefile target).
@@ -179,9 +179,9 @@ from two `--dart-define` values and fails at its first step when either is absen
 Pass them to `flutter drive`:
 
 ```bash
-flutter drive --driver=test_driver/integration_test.dart \
+flutter drive --driver=integration_test/driver.dart \
   --target=integration_test/login_flow_test.dart \
-  --flavor=dev --dart-define-from-file=env/dev.json \
+  --flavor=dev --dart-define-from-file=deps/env/dev.json \
   --dart-define=E2E_EMAIL="$E2E_EMAIL" --dart-define=E2E_PASSWORD="$E2E_PASSWORD"
 ```
 
@@ -228,7 +228,7 @@ confirm-mailbox gate as a state.
 A debug build can open one placement's Adapty paywall on start, without login:
 
 ```bash
-flutter run --debug --flavor prod --dart-define-from-file env/prod.json \
+flutter run --debug --flavor prod --dart-define-from-file deps/env/prod.json \
   --dart-define=SHOW_PAYWALL_QA=paywall_qa
 ```
 

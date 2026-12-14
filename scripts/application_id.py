@@ -3,7 +3,7 @@
 
     python3 scripts/application_id.py
 
-The file is not in the repository: scripts/fetch.sh puts it in place from the private assets
+The file is not in the repository: deps/fetch.sh puts it in place from the private assets
 (README, "What a build downloads"). The scripts that talk to Google Play or to a device import
 application_id() from here. Fails when the file is missing: the stand-in
 android/identity.example.properties names no published app.

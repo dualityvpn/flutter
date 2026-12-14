@@ -5,11 +5,11 @@
 # This wraps the pieces that already work locally so the owner can cut a
 # Google Play release from this machine without GitHub CI / secrets:
 #   * local keystore   : android/key.properties + android/app/upload-keystore.jks
-#   * downloads.lock    : geo DBs, libxray.aar, the real artwork and the product
-#                         catalogue (scripts/fetch.sh)
+#   * deps/downloads.lock    : geo DBs, libxray.aar, the real artwork and the product
+#                         catalogue (deps/fetch.sh)
 #   * product constants : lib/generated/product_config.dart from the catalogue, by the
 #                         config/ submodule (scripts/generate_l10n.sh --constants)
-#   * build-time values : env/prod.json (gitignored; keys in env/example.json)
+#   * build-time values : deps/env/prod.json (gitignored; keys in deps/env/example.json)
 #   * Firebase project  : android/app/google-services.json (gitignored)
 #   * Play toolkit      : ../../Services (play_read_versioncodes / play_upload_aab /
 #                         play_promote_production)
@@ -40,13 +40,13 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 # Override with SERVICES_DIR=... if it lives elsewhere.
 SERVICES_DIR="${SERVICES_DIR:-$(cd "$REPO_ROOT/.." && pwd)/Services}"
 
-# The "main checkout" that holds env/prod.json and google-services.json. This fresh
+# The "main checkout" that holds deps/env/prod.json and google-services.json. This fresh
 # worktree (or a clean clone) won't have them; we copy from here when missing.
 # By default the first worktree of this repository. Override with MAIN_CHECKOUT=...
 MAIN_CHECKOUT="${MAIN_CHECKOUT:-$(git -C "$REPO_ROOT" worktree list --porcelain | sed -n '1s/^worktree //p')}"
 
 PYTHON="${PYTHON:-python3}"
-PKG="$("$PYTHON" "$REPO_ROOT/scripts/application_id.py")"  # android/identity.properties (scripts/fetch.sh)
+PKG="$("$PYTHON" "$REPO_ROOT/scripts/application_id.py")"  # android/identity.properties (deps/fetch.sh)
 
 AAB_OUT="build/app/outputs/bundle/prodRelease/app-prod-release.aab"
 
@@ -84,9 +84,9 @@ read_play_max_versioncode() {
 #   android/xray/libXray/libxray.aar
 #   the real artwork and the product catalogue (catalog/)
 #   lib/generated/product_config.dart, generated from catalog/
-#   env/prod.json (the --dart-define-from-file input of `make aab-prod`)
+#   deps/env/prod.json (the --dart-define-from-file input of `make aab-prod`)
 #   android/app/google-services.json
-# The first four are listed in downloads.lock: scripts/fetch.sh --require-real puts
+# The first four are listed in deps/downloads.lock: deps/fetch.sh --require-real puts
 # them in place (public files checked by SHA-256, the artwork and the catalogue from
 # the private assets repository), and the product constants are generated from the
 # catalogue; the geo DBs and the .aar are then HARD-VERIFIED (missing
@@ -95,9 +95,9 @@ read_play_max_versioncode() {
 ensure_binaries() {
   say "Ensuring gitignored build inputs are present"
 
-  say "Putting the files of downloads.lock in place (scripts/fetch.sh --require-real)"
-  sh "$REPO_ROOT/scripts/fetch.sh" --require-real \
-    || die "scripts/fetch.sh failed: the files listed in downloads.lock are not in place."
+  say "Putting the files of deps/downloads.lock in place (deps/fetch.sh --require-real)"
+  sh "$REPO_ROOT/deps/fetch.sh" --require-real \
+    || die "deps/fetch.sh failed: the files listed in deps/downloads.lock are not in place."
 
   # The product constants from the catalogue fetch.sh put in catalog/, with the generator of
   # the config/ submodule (or DUALITY_CONFIG_DIR); Gradle runs the same step again.
@@ -110,7 +110,7 @@ ensure_binaries() {
     || die "lib/generated/product_config.dart could not be generated from the real catalogue."
 
   local rels=(
-    "env/prod.json"
+    "deps/env/prod.json"
     "android/app/google-services.json"
   )
 
@@ -136,8 +136,8 @@ ensure_binaries() {
   require_file "$REPO_ROOT/android/app/upload-keystore.jks" "upload keystore"
 
   # Build-time values (not in the repository).
-  require_file "$REPO_ROOT/env/prod.json" \
-    "build-time values: copy env/example.json to env/prod.json and fill it in, or provide it in MAIN_CHECKOUT ($MAIN_CHECKOUT)"
+  require_file "$REPO_ROOT/deps/env/prod.json" \
+    "build-time values: copy deps/env/example.json to deps/env/prod.json and fill it in, or provide it in MAIN_CHECKOUT ($MAIN_CHECKOUT)"
 
   # Firebase project file (not in the repository). Gradle refuses a release build
   # with the example file, so only its presence is checked here.

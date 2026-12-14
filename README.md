@@ -104,12 +104,15 @@ android/
 └── xray/                   Kotlin wrapper (XrayNative.kt) and the Go source of the tunnel library
 windows/                    the Windows runner (C++): window, manifest, job object, single instance; tunnel/ is fetched
 config/                     git submodule: the shared configuration (strings, generators, example catalogue)
-env/example.json            keys of the build-time values
-downloads.lock              what a build downloads (scripts/fetch.sh puts it in place)
-placeholders/               stand-ins for the artwork and the product constants that are not in the repository
-scripts/                    fetch.sh, build_libxray.sh, generate_l10n.sh, release_android.sh
-test/, integration_test/    unit and bloc tests; end-to-end flows
-tools/                      windows_tunnel_test (tunnel test on Windows)
+assets/                     images (fetched), svg, fonts
+deps/
+├── env/example.json        keys of the build-time values
+├── downloads.lock          what a build downloads (fetch.sh puts it in place)
+├── fetch.sh                puts the files of downloads.lock in place
+└── placeholders/           stand-ins for the artwork and the product constants that are not in the repository
+scripts/                    build_libxray.sh, generate_l10n.sh, release_android.sh
+test/                       unit and bloc tests
+integration_test/           end-to-end flows (driver.dart drives them); windows_tunnel/ (tunnel test on Windows)
 ```
 
 The Kotlin code is in the package `app.duality` (the Gradle `namespace`). The application id the
@@ -169,7 +172,7 @@ class) is not committed, so it has to be generated after every checkout. These a
 CI (`.github/workflows/main.yml`); they need no env file:
 
 ```
-scripts/fetch.sh
+deps/fetch.sh
 flutter pub get
 dart run intl_utils:generate
 dart run build_runner build --delete-conflicting-outputs
@@ -177,7 +180,7 @@ flutter analyze
 flutter test
 ```
 
-`make fetch gen analyze test` runs the same steps. `make setup` runs `scripts/fetch.sh`, generates
+`make fetch gen analyze test` runs the same steps. `make setup` runs `deps/fetch.sh`, generates
 the product constants (`make constants`) and runs the generation steps. Without the private assets
 the analysis and the tests run on the stand-in product constants (the example catalogue).
 
@@ -185,23 +188,23 @@ the analysis and the tests run on the stand-in product constants (the example ca
 
 | Input | Path | How it is supplied |
 |---|---|---|
-| Tunnel library, geo data, artwork | `android/xray/libXray/libxray.aar`, `android/app/src/main/assets/geo/`, `assets/images/`, the launcher icon | Not committed. Listed in `downloads.lock`; `scripts/fetch.sh` puts them in place and Gradle runs it before every build. See [What a build downloads](#what-a-build-downloads). |
-| Application id | `android/identity.properties` (`applicationId=...`) | Not committed. The id the app is published under on Google Play, from the private assets repository (`scripts/fetch.sh`). Gradle reads it when it configures the build, before its own run of `scripts/fetch.sh`, so on a fresh clone run `make fetch` (or `make setup`) first. Without it the build uses `android/identity.example.properties` (`com.example.duality`, the package name of `android/app/google-services.example.json`); a release build is refused. The scripts that talk to Google Play or to a device read it through `scripts/application_id.py`. The launcher activity and the Quick Settings tile are declared under that id (`<id>.MainActivity`, `<id>.xray.DualityTileService`), the names a home screen icon or a tile added by a user refers to; Gradle generates those two subclasses of the classes in `app.duality` for every variant. |
-| Product catalogue | `catalog/` (`products.json`, `plans.json`, `paywalls.json`) | Not committed. The operator's products, store ids, trials and paywall placements, from the private assets repository (`scripts/fetch.sh`). Without access there is no `catalog/`. |
+| Tunnel library, geo data, artwork | `android/xray/libXray/libxray.aar`, `android/app/src/main/assets/geo/`, `assets/images/`, the launcher icon | Not committed. Listed in `deps/downloads.lock`; `deps/fetch.sh` puts them in place and Gradle runs it before every build. See [What a build downloads](#what-a-build-downloads). |
+| Application id | `android/identity.properties` (`applicationId=...`) | Not committed. The id the app is published under on Google Play, from the private assets repository (`deps/fetch.sh`). Gradle reads it when it configures the build, before its own run of `deps/fetch.sh`, so on a fresh clone run `make fetch` (or `make setup`) first. Without it the build uses `android/identity.example.properties` (`com.example.duality`, the package name of `android/app/google-services.example.json`); a release build is refused. The scripts that talk to Google Play or to a device read it through `scripts/application_id.py`. The launcher activity and the Quick Settings tile are declared under that id (`<id>.MainActivity`, `<id>.xray.DualityTileService`), the names a home screen icon or a tile added by a user refers to; Gradle generates those two subclasses of the classes in `app.duality` for every variant. |
+| Product catalogue | `catalog/` (`products.json`, `plans.json`, `paywalls.json`) | Not committed. The operator's products, store ids, trials and paywall placements, from the private assets repository (`deps/fetch.sh`). Without access there is no `catalog/`. |
 | Adapty fallback paywalls | none | Not bundled. Paywalls and products come from Adapty at run time, or from the SDK's cache of an earlier fetch; on a first launch without a connection no paywall is shown. A fallback file exported from the Adapty dashboard holds the operator's paywall and product ids, so it would be added as a private asset with a stand-in, not committed. |
-| Product constants | `lib/generated/product_config.dart` | Not committed. Generated from `catalog/` by `scripts/generate_l10n.sh --constants`, which Gradle runs before every build; without the catalogue it is the stand-in from `placeholders/`, the constants of the example catalogue of the config repository. A release build refuses the stand-in. See [Strings and product constants](#strings-and-product-constants). |
-| Build-time values | `env/dev.json`, `env/prod.json`, passed with `--dart-define-from-file` | Not committed (`.gitignore`). `env/example.json` is committed and lists the keys, with example hosts, a fake Firebase project and the secret values empty: copy it to `env/dev.json` or `env/prod.json` and fill it in. `make aab-prod` and `make apk-prod` stop with a message when `env/prod.json` is missing. The release workflows write `env/prod.json` from the secret `ENV_PROD_JSON` of the `prod` environment, which holds the whole file, and fail when its keys differ from `env/example.json`. |
+| Product constants | `lib/generated/product_config.dart` | Not committed. Generated from `catalog/` by `scripts/generate_l10n.sh --constants`, which Gradle runs before every build; without the catalogue it is the stand-in from `deps/placeholders/`, the constants of the example catalogue of the config repository. A release build refuses the stand-in. See [Strings and product constants](#strings-and-product-constants). |
+| Build-time values | `deps/env/dev.json`, `deps/env/prod.json`, passed with `--dart-define-from-file` | Not committed (`.gitignore`). `deps/env/example.json` is committed and lists the keys, with example hosts, a fake Firebase project and the secret values empty: copy it to `deps/env/dev.json` or `deps/env/prod.json` and fill it in. `make aab-prod` and `make apk-prod` stop with a message when `deps/env/prod.json` is missing. The release workflows write `deps/env/prod.json` from the secret `ENV_PROD_JSON` of the `prod` environment, which holds the whole file, and fail when its keys differ from `deps/env/example.json`. |
 | Firebase project | `android/app/google-services.json` and the `firebase_*` build-time values | Not committed. The google-services Gradle plugin needs the file; `lib/firebase_options.dart` builds the options from the build-time values. When the file is missing, Gradle copies `android/app/google-services.example.json` (fake values, the package name `com.example.duality` of `android/identity.example.properties`) to its place: the app builds and starts, Firebase calls fail. A release build with the example file is refused. The release workflows write the file from the secret `GOOGLE_SERVICES_JSON` of the `prod` environment. `firebase.json` (written by `make firebase-init`) is not committed either. |
 | Signing, release only | `android/key.properties` with `keyAlias`, `keyPassword`, `storeFile`, `storePassword` | Not committed. The release workflows write it and the keystore from the secrets `KEYSTORE_BASE64`, `KEYSTORE_STORE_PASSWORD`, `KEYSTORE_KEY_PASSWORD`, `KEYSTORE_KEY_ALIAS`. |
 | Backend | | Not part of this repository. The app does not work without a backend that implements the API in `lib/core/constants/api_routes.dart`: [dualityvpn/backend](https://github.com/dualityvpn/backend). |
 
 ### What a build downloads
 
-`scripts/fetch.sh` is a copy of `fetch/fetch.sh` in [dualityvpn/config](https://github.com/dualityvpn/config#fetchsh), the same in every repository that has it: edit it there and copy it here. The workflow `fetch.sh` fails when the two differ.
+`deps/fetch.sh` is a copy of `fetch/fetch.sh` in [dualityvpn/config](https://github.com/dualityvpn/config#fetchsh), the same in every repository that has it: edit it there and copy it here. The workflow `fetch.sh` fails when the two differ.
 
-`downloads.lock` is the one list of what a build takes from outside the repository. It is written
+`deps/downloads.lock` is the one list of what a build takes from outside the repository. It is written
 in named blocks (`[geoip.dat]`, ..., `[private assets]`), described at the top of
-`scripts/fetch.sh`. `scripts/fetch.sh` (`make fetch`) puts each block in place; Gradle runs it
+`deps/fetch.sh`. `deps/fetch.sh` (`make fetch`) puts each block in place; Gradle runs it
 before `preBuild` and before Flutter bundles the assets, so a clone builds with no extra step.
 Before `flutter analyze` or `flutter test` on a fresh clone, run it once by hand. With every file
 in place it uses no network.
@@ -212,23 +215,23 @@ in place it uses no network.
 | `geosite.dat` | `android/app/src/main/assets/geo/` | [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community), published there as `dlc.dat` | MIT |
 | `libxray.aar` | `android/xray/libXray/` | [dualityvpn/artifacts](https://github.com/dualityvpn/artifacts), built from `android/xray/libxray-src` | Xray-core MPL-2.0, tun2socks MIT |
 | `Xray-windows-64.zip`, unpacked (Windows only, `FETCH_TARGET=windows`) | `windows/tunnel/` | [XTLS/Xray-core v26.2.6](https://github.com/XTLS/Xray-core/releases/tag/v26.2.6) | Xray-core MPL-2.0; `wintun.dll` Wintun prebuilt binaries licence; geo data CC BY-SA 4.0 and MIT |
-| Artwork | `assets/images/`, `android/app/src/main/res/mipmap-*`, `ic_launcher-playstore.png` | the private assets repository, or the stand-ins in `placeholders/` | licensed from a third party, not redistributable |
+| Artwork | `assets/images/`, `android/app/src/main/res/mipmap-*`, `ic_launcher-playstore.png` | the private assets repository, or the stand-ins in `deps/placeholders/` | licensed from a third party, not redistributable |
 | Application id | `android/identity.properties` | the private assets repository; no stand-in (the build falls back to `android/identity.example.properties`) | the operator's own |
-| Product catalogue | `catalog/` | the private assets repository; no stand-in (the stand-in is the generated `lib/generated/product_config.dart` in `placeholders/`) | the operator's own |
+| Product catalogue | `catalog/` | the private assets repository; no stand-in (the stand-in is the generated `lib/generated/product_config.dart` in `deps/placeholders/`) | the operator's own |
 
 - A public file is pinned by its SHA-256. It is downloaded only when no destination holds a file
   with that checksum, and a download with another checksum is refused.
 - The illustrations are licensed from a third party; the licence does not allow redistribution,
-  so they are kept in a private repository; `placeholders/` holds a neutral stand-in for each
+  so they are kept in a private repository; `deps/placeholders/` holds a neutral stand-in for each
   file, at the same path, in the same format and size. The real files are taken from a checkout
   named by `DUALITY_ASSETS_DIR`, from a checkout next to this repository (`../assets` or
   `../duality-assets`), or, in CI, from a clone of `ASSETS_REPO_URL`, at the tag named in the
-  `[private assets]` block of `downloads.lock`. Without one of them the stand-ins are copied.
-- A release build (`scripts/fetch.sh --require-real`, `make fetch-real`) fails without the real
+  `[private assets]` block of `deps/downloads.lock`. Without one of them the stand-ins are copied.
+- A release build (`deps/fetch.sh --require-real`, `make fetch-real`) fails without the real
   artwork and catalogue, and Gradle refuses a release build without `android/identity.properties`.
 - `make libxray` replaces the pinned `libxray.aar` with a local build. Gradle runs
-  `scripts/fetch.sh` before every build, which puts the pinned file back unless the `sha256` of
-  the `[libxray.aar]` block in `downloads.lock` is changed to that of the new file.
+  `deps/fetch.sh` before every build, which puts the pinned file back unless the `sha256` of
+  the `[libxray.aar]` block in `deps/downloads.lock` is changed to that of the new file.
 
 ### Tunnel library
 
@@ -255,8 +258,8 @@ package as `libXray.LibXray` (`android/xray/src/main/kotlin/XrayNative.kt`), whi
 ### Run
 
 ```
-cp env/example.json env/dev.json      # then fill in the values
-flutter run --flavor dev --dart-define-from-file env/dev.json
+cp deps/env/example.json deps/env/dev.json      # then fill in the values
+flutter run --flavor dev --dart-define-from-file deps/env/dev.json
 ```
 
 `make run` runs the same command on the device named by `DEVICE` (default `emulator-5554`).
@@ -269,8 +272,8 @@ artwork and the product constants generated from the real catalogue (Gradle runs
 Python 3.10 or later):
 
 ```
-flutter build apk --flavor prod --dart-define-from-file env/prod.json --release
-flutter build appbundle --flavor prod --dart-define-from-file env/prod.json --release
+flutter build apk --flavor prod --dart-define-from-file deps/env/prod.json --release
+flutter build appbundle --flavor prod --dart-define-from-file deps/env/prod.json --release
 ```
 
 `make apk-prod` and `make aab-prod` run these two commands.
@@ -301,18 +304,18 @@ Texts, plan numbers and product facts come from the shared configuration reposit
 |---|---|---|---|
 | `lib/l10n/intl_*.arb`, the strings, one file per language | the strings of the config | yes | the committed files are used |
 | `lib/generated/product_config.dart`: products (store product id, period, traffic limit, Google Play trial), plan and referral numbers, paywall placements | the product catalogue in `catalog/` | no | the file in place is kept, or the stand-in is put there |
-| `placeholders/lib/generated/product_config.dart`, the stand-in of that file | the example catalogue of the config (`examples/minimal`) | yes | the committed file is used |
+| `deps/placeholders/lib/generated/product_config.dart`, the stand-in of that file | the example catalogue of the config (`examples/minimal`) | yes | the committed file is used |
 
-The product catalogue is the operator's and is not in this repository: `scripts/fetch.sh` copies
+The product catalogue is the operator's and is not in this repository: `deps/fetch.sh` copies
 it into `catalog/` from the private assets repository (see
 [What a build downloads](#what-a-build-downloads)). The app does not read it; it uses the
 generated constants.
 
 - `scripts/generate_l10n.sh --constants` writes the stand-in and, from `catalog/`,
-  `product_config.dart`. Gradle runs it before every build (after `scripts/fetch.sh`), and so does
+  `product_config.dart`. Gradle runs it before every build (after `deps/fetch.sh`), and so does
   `make setup` (`make constants`).
-- Without access to the private assets there is no `catalog/`: `scripts/fetch.sh` copies the
-  stand-in from `placeholders/` with the artwork, and the app builds, runs, is analysed and tested
+- Without access to the private assets there is no `catalog/`: `deps/fetch.sh` copies the
+  stand-in from `deps/placeholders/` with the artwork, and the app builds, runs, is analysed and tested
   with the example catalogue's ids and numbers (`example.premium.month`, placement
   `example_onboarding`). Purchases do not work with them. A `catalog/` left from an earlier fetch
   is used until it is deleted.
@@ -401,10 +404,10 @@ and `xray.log` (what xray.exe printed). The running configuration is
 
 ### Third-party components
 
-Not in the repository: `FETCH_TARGET=windows sh scripts/fetch.sh` (`make fetch-windows`) unpacks
+Not in the repository: `FETCH_TARGET=windows sh deps/fetch.sh` (`make fetch-windows`) unpacks
 the official release `Xray-windows-64.zip` of [Xray-core v26.2.6](https://github.com/XTLS/Xray-core/releases/tag/v26.2.6)
 (the version of the Android library) into `windows/tunnel/`, checked by its SHA-256
-(`[xray-windows]` in `downloads.lock`); `windows/CMakeLists.txt` installs these files next to
+(`[xray-windows]` in `deps/downloads.lock`); `windows/CMakeLists.txt` installs these files next to
 `duality.exe`:
 
 | File | What it is | Licence |
@@ -419,14 +422,14 @@ No binary is built by this project for Windows, so nothing has to be published t
 ### Build
 
 On Windows with Flutter 3.35, Visual Studio 2022 with "Desktop development with C++", and Git
-for Windows (its `sh` runs `scripts/fetch.sh`):
+for Windows (its `sh` runs `deps/fetch.sh`):
 
 ```
-sh scripts/fetch.sh                     # in Git Bash, with FETCH_TARGET=windows
+sh deps/fetch.sh                     # in Git Bash, with FETCH_TARGET=windows
 flutter pub get
 dart run intl_utils:generate
 dart run build_runner build --delete-conflicting-outputs
-flutter build windows --release --dart-define-from-file env/dev.json
+flutter build windows --release --dart-define-from-file deps/env/dev.json
 ```
 
 The app is `build\windows\x64\runner\Release\duality.exe` with the files next to it; the whole
@@ -434,7 +437,7 @@ folder is the app. `firebase_core` downloads the Firebase C++ SDK (about 800 MB,
 into the build folder; `FIREBASE_CPP_SDK_DIR` points it at an unpacked copy instead.
 
 The workflow `.github/workflows/build-windows.yml` (Actions > Windows > Run workflow) builds the
-same with `env/example.json` and the stand-in artwork, runs `flutter test`, and keeps a zip of the
+same with `deps/env/example.json` and the stand-in artwork, runs `flutter test`, and keeps a zip of the
 folder for 7 days. It is started by hand only and uploads nothing to the CDN.
 
 The release for the website is `.github/workflows/deploy-windows.yml`, run by a tag `windows-v*` (or `v[0-9]*` for Android and Windows at once):
@@ -446,11 +449,11 @@ stand-in.
 
 ### Tunnel test
 
-`tools/windows_tunnel_test/` tests the real tunnel code on a Windows computer against a local
+`integration_test/windows_tunnel/` tests the real tunnel code on a Windows computer against a local
 Xray server (no outside server, no secret). From the repository root, in an elevated PowerShell:
 
 ```
-powershell -ExecutionPolicy Bypass -File tools\windows_tunnel_test\run.ps1
+powershell -ExecutionPolicy Bypass -File integration_test\windows_tunnel\run.ps1
 ```
 
 It builds a test build of the app (`app_main.dart`: the same runner and tunnel, no sign-in, no
@@ -475,7 +478,7 @@ timeout; the report is `report.json` in the work folder (`-Work`):
 | n | second start | the test build runs (`--tunnel-test-idle`); a second start of it exits with code 0 within 10 s and one app remains |
 
 From a Mac with a Windows virtual machine in UTM, `make test-windows-tunnel-utm` runs the same
-through the guest agent (`tools/windows_tunnel_test/run_in_utm.sh`).
+through the guest agent (`integration_test/windows_tunnel/run_in_utm.sh`).
 
 ### If the network stays broken
 
@@ -512,11 +515,11 @@ A restart of Windows clears all of it too: nothing the tunnel sets is persistent
 |---|---|---|
 | Unit and bloc tests | `test/` | `flutter test` |
 | JUnit tests of the network change logic | `android/app/src/test` | `./gradlew :app:testDevDebugUnitTest` in `android/` |
-| Windows tunnel test (real tunnel, local server, administrator rights) | `tools/windows_tunnel_test` | `tools\windows_tunnel_test\run.ps1` on Windows (see [Tunnel test](#tunnel-test)) |
-| End-to-end flows on an emulator or device | `integration_test/`, `test_driver/` | `make test-ui TARGET=<file of integration_test/>` |
+| Windows tunnel test (real tunnel, local server, administrator rights) | `integration_test/windows_tunnel` | `integration_test\windows_tunnel\run.ps1` on Windows (see [Tunnel test](#tunnel-test)) |
+| End-to-end flows on an emulator or device | `integration_test/` (driver: `integration_test/driver.dart`) | `make test-ui TARGET=<file of integration_test/>` |
 
 The end-to-end flows need a running backend and register accounts on it. `make test-ui` runs
-the `dev` flavour and needs `env/dev.json`. See [docs/E2E_TESTING.md](docs/E2E_TESTING.md).
+the `dev` flavour and needs `deps/env/dev.json`. See [docs/E2E_TESTING.md](docs/E2E_TESTING.md).
 
 ## Configuration
 
@@ -592,7 +595,7 @@ Third-party services the code talks to:
 | Adapty | Paywalls, purchases, subscription state | Activated with IP address collection and advertising id collection disabled. The install source (`google_play` or `apk_direct`) is used for segmentation |
 | Google Play Billing | Purchases | `com.android.billingclient:billing` |
 | Google Play In-App Review | Review prompt | `in_app_review` |
-| GitHub releases | Geo databases, tunnel library | Build time only (`scripts/fetch.sh`); the app does not download them |
+| GitHub releases | Geo databases, tunnel library | Build time only (`deps/fetch.sh`); the app does not download them |
 
 The manifest removes the `AD_ID` and `ACCESS_ADSERVICES_AD_ID` permissions. There is no
 advertising SDK in the app.
@@ -668,5 +671,5 @@ which are under their own terms. [LICENSE.EXCEPTIONS](LICENSE.EXCEPTIONS) holds 
 permissions under section 7 of the GPL: linking with those SDKs, and distribution through an
 application store.
 
-Open Sans in `fonts/` is under the SIL Open Font License 1.1 ([fonts/OFL.txt](fonts/OFL.txt));
-`fonts/DualityIcons.ttf` is the app's own icon font ([fonts/README.md](fonts/README.md)).
+Open Sans in `assets/fonts/` is under the SIL Open Font License 1.1 ([assets/fonts/OFL.txt](assets/fonts/OFL.txt));
+`assets/fonts/DualityIcons.ttf` is the app's own icon font ([assets/fonts/README.md](assets/fonts/README.md)).
