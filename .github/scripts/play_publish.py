@@ -42,12 +42,17 @@ import os
 import sys
 from pathlib import Path
 
+import httplib2
 from google.oauth2 import service_account
+from google_auth_httplib2 import AuthorizedHttp
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
 SCOPES = ["https://www.googleapis.com/auth/androidpublisher"]
 TRACKS = ("internal", "alpha", "beta", "production")
+# Google answers the last upload request only after it has processed the bundle,
+# which takes longer than httplib2's default 60 s for a large AAB.
+HTTP_TIMEOUT_SECONDS = 600
 
 
 def _service(credentials_path: Path):
@@ -56,7 +61,8 @@ def _service(credentials_path: Path):
     creds = service_account.Credentials.from_service_account_file(
         str(credentials_path), scopes=SCOPES
     )
-    return build("androidpublisher", "v3", credentials=creds, cache_discovery=False)
+    http = AuthorizedHttp(creds, http=httplib2.Http(timeout=HTTP_TIMEOUT_SECONDS))
+    return build("androidpublisher", "v3", http=http, cache_discovery=False)
 
 
 def _github_output(pairs: dict) -> None:
