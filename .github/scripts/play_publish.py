@@ -139,9 +139,12 @@ def cmd_read(service, package: str) -> bool:
 
 def _build_release(version_code: int, status: str, rollout, notes_lang, notes_text):
     release: dict = {"versionCodes": [version_code]}
-    if rollout is not None:
+    # Play takes a staged rollout fraction only below 1; a full rollout is a completed release.
+    if rollout is not None and float(rollout) < 1:
         release["status"] = "inProgress"
         release["userFraction"] = float(rollout)
+    elif rollout is not None:
+        release["status"] = "completed"
     else:
         release["status"] = status
     if notes_lang and notes_text:
