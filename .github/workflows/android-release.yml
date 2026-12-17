@@ -202,6 +202,10 @@ jobs:
           # (android/app/build.gradle.kts); without them the release claims example hosts.
           values = json.load(open("deps/env/prod.json"))
           empty = [k for k in ("website_url", "appsflyer_one_link_domain", "appsflyer_one_link_id") if not values[k]]
+          # Without these the app cannot reach the backend, sell or sign in: an empty
+          # firebase_client_id fails Google sign-in on Android ("serverClientId must be provided").
+          empty += [k for k in ("api_touch_endpoint", "api_endpoints", "adapty_api_key") if not values[k]]
+          empty += [k for k in values if k.startswith("firebase_") and not values[k]]
           if empty:
               print(f"::error::ENV_PROD_JSON has empty values for {empty}.")
               sys.exit(1)
