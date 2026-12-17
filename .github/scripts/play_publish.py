@@ -42,11 +42,10 @@ import os
 import sys
 from pathlib import Path
 
-import httplib2
 from google.oauth2 import service_account
 from google_auth_httplib2 import AuthorizedHttp
 from googleapiclient.discovery import build
-from googleapiclient.http import MediaFileUpload
+from googleapiclient.http import MediaFileUpload, build_http
 
 SCOPES = ["https://www.googleapis.com/auth/androidpublisher"]
 TRACKS = ("internal", "alpha", "beta", "production")
@@ -61,7 +60,10 @@ def _service(credentials_path: Path):
     creds = service_account.Credentials.from_service_account_file(
         str(credentials_path), scopes=SCOPES
     )
-    http = AuthorizedHttp(creds, http=httplib2.Http(timeout=HTTP_TIMEOUT_SECONDS))
+    # build_http keeps 308 (the resumable upload's "continue") from being treated as a redirect.
+    http = build_http()
+    http.timeout = HTTP_TIMEOUT_SECONDS
+    http = AuthorizedHttp(creds, http=http)
     return build("androidpublisher", "v3", http=http, cache_discovery=False)
 
 
