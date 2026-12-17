@@ -75,9 +75,9 @@ on:
         required: false
         type: string
       rolloutFraction:
-        description: "promote-production: staged rollout fraction (0.0-1.0)."
+        description: "promote-production: rollout fraction (0.0-1.0); 1.0 releases to everyone."
         required: false
-        default: "0.1"
+        default: "1.0"
         type: string
 
 permissions:
