@@ -7,6 +7,8 @@
 The Android client of Duality VPN: a Flutter app, a Kotlin `VpnService` and a Go tunnel library
 built from Xray-core and tun2socks.
 
+<img src="docs/screenshots/android.png" alt="Duality VPN on Android: connected, server list, a routing rule, rule creation, menu and settings" width="100%">
+
 [![Licence: GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-blue.svg)](LICENSE)
 ![Dart 3.9](https://img.shields.io/badge/dart-3.9-0175C2.svg)
 ![Flutter 3.35](https://img.shields.io/badge/flutter-3.35-02569B.svg)
