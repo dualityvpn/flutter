@@ -20,7 +20,7 @@ abstract class ApiRoutes {
   static const String servers = '/v2/vpn/availability';
 
   // vpn
-  static const String config = '/v3/vpn/config';
+  static const String config = '/v4/vpn/config';
 
   // touch
   static const String touch = '/v1/client/connection/touch';

@@ -4,7 +4,7 @@ import 'package:duality/core/services/vpn/windows/windows_xray_config.dart';
 import 'package:duality/features/service_plan/domain/entities/connection_status.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// A configuration in the shape the backend issues (`/v3/vpn/config`): a direct Trojan
+/// A configuration in the shape the backend issues (`/v4/vpn/config`): a direct Trojan
 /// outbound with `ip_address`, one without it, one carried through a bridge, `direct_out`
 /// and `blackhole`.
 Map<String, dynamic> _backendConfig() => {
