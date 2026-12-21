@@ -4,7 +4,7 @@ import 'package:duality/features/service_plan/domain/entities/connection_status.
 
 /// The local Xray server of the test and the client configuration that points at it.
 ///
-/// The client configuration has the shape of the one the backend issues (`/v3/vpn/config`,
+/// The client configuration has the shape of the one the backend issues (`/v4/vpn/config`,
 /// `create_outbound_xray` and `create_xray_config_multi_region` of the backend): a Trojan
 /// outbound over WebSocket and TLS with mux, `ip_address` next to the host name, a leastPing
 /// balancer with an observatory, `direct_out` and `blackhole`, the torrent rule first. One
