@@ -166,7 +166,10 @@ class AuthHttpService implements HttpService {
         } catch (_) {}
       }
       if (error == null) {
-        throw HttpMethodException(message: response.data);
+        throw HttpMethodException(
+          message: response.data,
+          statusCode: response.statusCode,
+        );
       } else {
         throw ApiException(
           error.detail ?? error.title,

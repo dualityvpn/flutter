@@ -19,8 +19,9 @@ abstract class ApiRoutes {
   // servers
   static const String servers = '/v2/vpn/availability';
 
-  // vpn
-  static const String config = '/v4/vpn/config';
+  // vpn: the enhanced configuration, and the previous one the app falls back to
+  static const String configV4 = '/v4/vpn/config';
+  static const String configV3 = '/v3/vpn/config';
 
   // touch
   static const String touch = '/v1/client/connection/touch';

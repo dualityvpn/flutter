@@ -39,7 +39,7 @@ Windows, as an experimental second platform (see [Windows](#windows-experimental
 | Capability | Mechanism in the code | Windows (experimental) |
 |---|---|---|
 | Tunnel | [Xray-core](https://github.com/XTLS/Xray-core) and [tun2socks](https://github.com/xjasonlyu/tun2socks) in one Go library (`android/xray/libxray-src`), run by `DualityVpnService.kt` in its own process. | Xray-core for Windows with its Wintun adapter (see [Windows](#windows-experimental)) |
-| Wire protocol | Chosen by the server. The Xray configuration comes from the backend (`/v3/vpn/config`) and is passed through unchanged; the app only adds a local SOCKS inbound when the configuration has none (`XrayConfigBuilder.kt`). The library links every protocol and transport of Xray-core (`main/distro/all` in `libxray.go`). | Same (the configuration passes through; the tunnel adds a `tun` inbound and binds the outbounds to the physical adapter) |
+| Wire protocol | Chosen by the server. The Xray configuration comes from the backend (`/v4/vpn/config`, or `/v3/vpn/config` when that one does not connect) and is passed through unchanged; the app only adds a local SOCKS inbound when the configuration has none (`XrayConfigBuilder.kt`). The library links every protocol and transport of Xray-core (`main/distro/all` in `libxray.go`). | Same (the configuration passes through; the tunnel adds a `tun` inbound and binds the outbounds to the physical adapter) |
 | Reconnect on network change | The service restarts the tunnel when the device moves between networks, with a 1 s debounce and a restart rate cap (`NetworkChangeMonitor.kt`, `NetworkChangeDecider.kt`). | Xray is started again when the default route moves to another adapter; xray.exe is restarted when it ends on its own |
 | Kill switch | A system setting: Always-on VPN with "Block connections without VPN". The row "Kill switch" in Settings says so and opens the system VPN settings (`kill_switch_settings_item.dart`, `system_vpn_settings_service_impl.dart`, `MainActivity.kt`: `openVpnSettings`). See [Privacy and security facts](#privacy-and-security-facts). | Android only. Windows has none: when the tunnel is down, traffic goes out directly |
 | Quick Settings tile | Switches the VPN on and off with the last stored configuration (`DualityTileService.kt`, `DualityConfigStore.kt`). | Android only |
@@ -67,9 +67,13 @@ apps ──► TUN interface (VpnService.Builder: 10.0.0.2/24, route 0.0.0.0/0, 
          └──────────────── libxray.aar, process :dualityXrayService ───────────────┘
 ```
 
-1. The Dart side asks the backend for a configuration (`/v3/vpn/config`) and passes the JSON to
+1. The Dart side asks the backend for a configuration (`/v4/vpn/config`) and passes the JSON to
    Kotlin over the method channel `com.duality.vpn/tunnel` (`MainActivity.kt`: `connect`,
-   `disconnect`, `getStatus`, and others).
+   `disconnect`, `getStatus`, and others). When that configuration cannot be fetched past the
+   backend (no connection, an error page without the backend's error body) or its tunnel fails the
+   touch check or the 30 s connect limit, the app connects once with the previous configuration
+   (`/v3/vpn/config`) and keeps using it until the app process ends (`ConnectVpnUseCase`). The
+   configuration that connected is the one kept for the Quick Settings tile.
 2. `DualityVpnService` runs as a foreground service in the process `:dualityXrayService`.
    `VpnInterfaceManager.kt` creates the TUN interface: IPv4 only (no IPv6 address or route is
    added, so Android blocks IPv6 for the apps under the VPN), DNS server `8.8.8.8`, the app's own

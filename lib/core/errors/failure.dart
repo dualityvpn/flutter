@@ -79,6 +79,21 @@ class NoVpnPrivacyPolicyFailure extends Failure {
   String getMessage(BuildContext context) => S.of(context).errorsNoVpnPrivacyPolicy;
 }
 
+/// The VPN configuration could not be fetched and the backend did not refuse it: no connection,
+/// or an answer without the backend's error body (a gateway or proxy page). [cause] is what the
+/// screen shows.
+class ConfigUnreachableFailure extends Failure {
+  final Failure cause;
+
+  const ConfigUnreachableFailure(this.cause);
+
+  @override
+  List<Object?> get props => [cause];
+
+  @override
+  String getMessage(BuildContext context) => cause.getMessage(context);
+}
+
 /// HTTP 429: too many attempts in the backend's window.
 class TooManyAttemptsFailure extends Failure {
   const TooManyAttemptsFailure();

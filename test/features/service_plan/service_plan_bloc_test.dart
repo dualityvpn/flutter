@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:dartz/dartz.dart' show Right;
 import 'package:duality/core/enums/vpn_connection_type.dart';
+import 'package:duality/core/exceptions/vpn_exceptions.dart';
 import 'package:duality/core/navigation/app_routes.dart';
 import 'package:duality/core/services/app_review/app_review_service.dart';
 import 'package:duality/core/services/location/touch_service.dart';
@@ -72,7 +73,6 @@ void main() {
 
     final configEntity = MockConfigRequestEntity();
     final configRequest = MockConfigRequest();
-    const config = ConfigWithOutbound(outboundSettings: {});
     final connected = ConnectionStatusFactory.connected(
       VpnConnectionInfo(connectedDate: DateTime.now()),
     );
@@ -80,7 +80,6 @@ void main() {
     setUpAll(() {
       registerFallbackValue(VpnConnectionType.disconnected);
       registerFallbackValue(configRequest);
-      registerFallbackValue(config);
     });
 
     setUp(() {
@@ -103,7 +102,7 @@ void main() {
       when(() => mockTouchService.init()).thenAnswer((_) async {});
       when(() => mockInitInAppPurchaseUseCase(null)).thenAnswer((_) async => const Right(null));
       when(() => configEntity.toModel()).thenReturn(configRequest);
-      when(() => mockConnectVpnUseCase(any())).thenAnswer((_) async => config);
+      when(() => mockConnectVpnUseCase(any())).thenAnswer((_) async {});
       when(() => mockVpnInteractor.connectionStatus).thenReturn(ConnectionStatusFactory.disconnected);
       when(() => mockVpnInteractor.addListener(any())).thenAnswer((invocation) {
         vpnListener = invocation.positionalArguments.first as VoidCallback;
@@ -135,7 +134,7 @@ void main() {
 
     test('init on resume during a connect keeps the connecting state', () async {
       final connectFinished = Completer<void>();
-      when(() => mockVpnInteractor.connect(any())).thenAnswer((_) => connectFinished.future);
+      when(() => mockConnectVpnUseCase(any())).thenAnswer((_) => connectFinished.future);
 
       bloc.add(const ServicePlanEvent.init());
       await settle();
@@ -155,8 +154,6 @@ void main() {
     });
 
     test('init after a connect syncs with the VPN status again', () async {
-      when(() => mockVpnInteractor.connect(any())).thenAnswer((_) async {});
-
       bloc.add(const ServicePlanEvent.init());
       await settle();
       bloc.add(const ServicePlanEvent.connect());
@@ -231,7 +228,7 @@ void main() {
 
     test('while a connect is being validated, tunnel reports do not end it early', () async {
       final connectFinished = Completer<void>();
-      when(() => mockVpnInteractor.connect(any())).thenAnswer((_) => connectFinished.future);
+      when(() => mockConnectVpnUseCase(any())).thenAnswer((_) => connectFinished.future);
       bloc.add(const ServicePlanEvent.init());
       await settle();
       bloc.add(const ServicePlanEvent.connect());
@@ -244,6 +241,18 @@ void main() {
       connectFinished.complete();
       await settle();
       expect(bloc.state.vpnConnectionType, VpnConnectionType.connected);
+    });
+
+    test('a disconnect during the connect ends it as disconnected, without a message', () async {
+      when(() => mockConnectVpnUseCase(any())).thenThrow(ConnectionCancelledException('cancelled'));
+      bloc.add(const ServicePlanEvent.init());
+      await settle();
+
+      bloc.add(const ServicePlanEvent.connect());
+      await settle();
+      expect(bloc.state.vpnConnectionType, VpnConnectionType.disconnected);
+      expect(bloc.state.isLoading, isFalse);
+      expect(bloc.state.failure, isNull);
     });
 
     test('a tunnel that restarts by itself stays connected on the screen', () async {

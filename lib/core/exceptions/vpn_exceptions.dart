@@ -26,3 +26,13 @@ class AppBackgroundException implements Exception {
   @override
   String toString() => 'AppBackgroundException: $message';
 }
+
+/// The user disconnected while the connection was being set up.
+class ConnectionCancelledException implements Exception {
+  final String message;
+
+  ConnectionCancelledException(this.message);
+
+  @override
+  String toString() => 'ConnectionCancelledException: $message';
+}

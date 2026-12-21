@@ -7,14 +7,20 @@ class VpnRemoteDatasourceImpl implements VpnRemoteDatasource {
   VpnRemoteDatasourceImpl(this._authHttpService);
 
   @override
-  Future<ConfigWithOutbound> config(ConfigRequest configRequest) async {
+  Future<ConfigWithOutbound> config(ConfigRequest configRequest, VpnConfigVersion version) async {
     final Response response = await _authHttpService.post(
-      ApiRoutes.config,
+      switch (version) {
+        VpnConfigVersion.v4 => ApiRoutes.configV4,
+        VpnConfigVersion.v3 => ApiRoutes.configV3,
+      },
       data: configRequest.toJson(),
     );
 
-    // Parse response once, extract config_id immediately
-    final responseData = response.data as Map<String, dynamic>;
+    // A body that is not a JSON object did not come from the backend (a gateway or proxy page)
+    final Object? responseData = response.data;
+    if (responseData is! Map<String, dynamic>) {
+      throw BadResponseFormatException(message: 'The configuration answer is not a JSON object');
+    }
 
     // API returns: {data: {config_id, outbounds, ...}, meta: null}
     // OR: {config_id, outbounds, ...}

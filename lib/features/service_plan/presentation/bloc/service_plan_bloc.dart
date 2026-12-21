@@ -309,12 +309,7 @@ class ServicePlanBloc extends Bloc<ServicePlanEvent, ServicePlanState> {
 
     _isConnectInProgress = true;
     try {
-      // Datasource already returns ConfigWithOutbound with extracted config_id
-      final ConfigWithOutbound configWithOutbound = await _connectVpnUseCase.call(
-        configEntity.toModel(),
-      );
-
-      await _vpnInteractor.connect(configWithOutbound);
+      await _connectVpnUseCase(configEntity.toModel());
 
       if (!emit.isDone) {
         final connectionInfo = _vpnInteractor.connectionStatus.connectionInfo;
@@ -376,6 +371,16 @@ class ServicePlanBloc extends Bloc<ServicePlanEvent, ServicePlanState> {
               'Connection timed out after ${e.timeout.inSeconds} seconds. Please try again.',
             ),
             showMessage: true,
+          ),
+        );
+      }
+    } on ConnectionCancelledException {
+      // The user disconnected during the connect: nothing went wrong, no message
+      if (!emit.isDone) {
+        emit(
+          state.copyWith(
+            isLoading: false,
+            vpnConnectionType: VpnConnectionType.disconnected,
           ),
         );
       }
