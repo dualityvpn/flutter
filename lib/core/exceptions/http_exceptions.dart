@@ -32,6 +32,9 @@ class TooManyRequestsHttpException extends HttpException {
   TooManyRequestsHttpException({super.message});
 }
 
+/// An HTTP error answer without the backend's error body.
 class HttpMethodException extends HttpException {
-  HttpMethodException({super.message});
+  final int? statusCode;
+
+  HttpMethodException({super.message, this.statusCode});
 }

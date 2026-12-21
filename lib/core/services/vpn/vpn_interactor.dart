@@ -71,6 +71,10 @@ class VPNInteractor extends ChangeNotifier {
   StateApp _stateApp = StateApp.active;
   ConnectionStatus _connectionStatus = ConnectionStatusFactory.disconnected;
 
+  /// Fails with [ConnectionCancelledException] when [disconnect] is called during the connect
+  /// that set it.
+  Completer<void>? _connectCancel;
+
   StateApp get stateApp => _stateApp;
   ConnectionStatus get connectionStatus => _connectionStatus;
 
@@ -122,6 +126,11 @@ class VPNInteractor extends ChangeNotifier {
     _statusManager.resetConnectionTime();
 
     _logger.logVpn('Starting VPN connection process');
+
+    final Completer<void> cancel = Completer<void>();
+    // A disconnect before the race below has started is seen by the race, not reported unhandled
+    cancel.future.ignore();
+    _connectCancel = cancel;
 
     try {
       // Start native VPN connection
@@ -184,9 +193,9 @@ class VPNInteractor extends ChangeNotifier {
           }
         },
         task2: () async {
-          // Task 2: Monitor app state and cancel if backgrounded
+          // Task 2: Monitor app state and cancel if backgrounded or disconnected
           _logger.logVpn('Task 2: Monitoring app state');
-          await _monitorAppStateForBackground();
+          await Future.any([_monitorAppStateForBackground(), cancel.future]);
         },
       );
 
@@ -197,14 +206,22 @@ class VPNInteractor extends ChangeNotifier {
         level: 'ERROR',
       );
 
-      await disconnect();
+      await _disconnectTunnel();
       throw Exception('VPN connection failed: ${e.message}');
+    } on ConnectionCancelledException {
+      // The disconnect that cancelled the connect takes the tunnel down
+      _logger.logVpn('VPN connection cancelled by a disconnect');
+      rethrow;
     } catch (e) {
       _logger.logVpn('VPN connection failed: $e', level: 'ERROR');
 
       // Any error - disconnect and cleanup
-      await disconnect();
+      await _disconnectTunnel();
       rethrow;
+    } finally {
+      if (identical(_connectCancel, cancel)) {
+        _connectCancel = null;
+      }
     }
   }
 
@@ -223,7 +240,17 @@ class VPNInteractor extends ChangeNotifier {
     }
   }
 
+  /// Takes the tunnel down; a connect still being set up ends with [ConnectionCancelledException].
   Future<void> disconnect() async {
+    final Completer<void>? cancel = _connectCancel;
+    _connectCancel = null;
+    if (cancel != null && !cancel.isCompleted) {
+      cancel.completeError(ConnectionCancelledException('Disconnected during the connect'));
+    }
+    await _disconnectTunnel();
+  }
+
+  Future<void> _disconnectTunnel() async {
     try {
       _logger.logVpn('Starting VPN disconnection');
 
